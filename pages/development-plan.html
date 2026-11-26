@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="Build-DoDADocs 1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Development Plan - Unity-DoDA Design Documentation</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/theme-dos.css">
+<script src="../assets/site.js"></script>
+</head>
+<body class="doc-page">
+<header class="top"><a class="brand" href="../index.html">Unity-DoDA Design Documentation</a><button type="button" id="theme-toggle" class="theme-btn">Theme: Dark</button></header>
+<nav class="menu" aria-label="Site menu"><a class="menu-link" href="../index.html">Home</a><div class="dd"><button type="button" class="dd-btn">Design</button><div class="dd-menu"><a href="../pages/feature-map.html">Feature Map</a><a href="../pages/contents.html">GDD Contents</a></div></div><div class="dd"><button type="button" class="dd-btn">Planning</button><div class="dd-menu"><a href="../pages/development-plan.html">Development Plan</a><a href="../pages/tickets.html">Ticket Hub</a><a href="../pages/native-applications.html">Native Applications</a></div></div><div class="dd"><button type="button" class="dd-btn">Records</button><div class="dd-menu"><a href="../pages/scaffold-acceptance.html">Scaffold Acceptance</a><a href="../pages/documentation-policy.html">Documentation Policy</a></div></div><div class="dd"><button type="button" class="dd-btn">Unity Docs</button><div class="dd-menu"><a href="../pages/unity-docs.html">Unity Docs Home</a><a href="http://127.0.0.1:8765/unity/Manual/index.html">Unity 6.3 Manual</a><a href="http://127.0.0.1:8765/unity/ScriptReference/index.html">Unity 6.3 Scripting API</a></div></div></nav>
+<div class="layout no-toc">
+<details class="toc-top"><summary>On this page</summary><nav class="toc"><ul><li class="l2"><a href="#objective">Objective</a></li><li class="l2"><a href="#reported-setup-baseline">Reported setup baseline</a></li><li class="l2"><a href="#scope">Scope</a></li><li class="l2"><a href="#milestone-0-preserve-the-baseline">Milestone 0 - Preserve the baseline</a></li><li class="l2"><a href="#ticket-01-test-room-free-aim-and-sprite-import">Ticket 01 - Test room, free aim, and sprite import</a></li><li class="l2"><a href="#ticket-02-read-only-foims-x-proposed">Ticket 02 - Read-only FOIMS-X (proposed)</a></li><li class="l2"><a href="#ticket-03-one-persistent-task-proposed">Ticket 03 - One persistent task (proposed)</a></li><li class="l2"><a href="#ticket-04-bounded-workbench-import-proposed">Ticket 04 - Bounded Workbench import (proposed)</a></li><li class="l2"><a href="#decisions-and-limits">Decisions and limits</a></li><li class="l2"><a href="#export-and-implementation-status">Export and implementation status</a></li></ul></nav></details>
+<main>
+<p class="crumb"><a href="../index.html">Home</a> / Development Plan</p>
+<h1 id="unity-doda-development-plan">Unity-DoDA Development Plan</h1>
+<p>Date: November 23, 2026 Status: Reviewed planning baseline. Ticket 01 explicitly approved and scope-locked; later tickets remain proposed.</p>
+<h2 id="objective">Objective</h2>
+<p>Build a small playable loop: explore a test room, open FOIMS-X, inspect a facility and personnel, assign one eligible person to a task, advance simulation time, and observe the result. Save, relaunch the standalone player, and confirm persistence.</p>
+<h2 id="reported-setup-baseline">Reported setup baseline</h2>
+<ul><li>Unity 6.3 LTS, 6000.3.29f1, installed on E:.</li><li>Local Git checkout: E:\Dev\Unity-DoDA.</li><li>Origin: https://github.com/Goldmanvision/Unity-DoDA.git.</li><li>Existing local changes remain unstaged.</li><li>Editor smoke test, Rider integration, and Windows x64 Mono smoke build passed by the user&#39;s supplied conversation summary. These establish setup readiness, not DoDA feature acceptance.</li><li>No fresh local repository or package inspection was performed while drafting this plan. The Universal 3D template mentioned in the earlier draft is not independently verified here.</li></ul>
+<h2 id="scope">Scope</h2>
+<p>In scope: a small test environment, decoupled aiming, a repeatable sprite import recipe, FOIMS-X presentation, a minimal personnel/task simulation, persistence, and a later bounded Workbench import.</p>
+<p>Out of scope: VR, NPC AI, full campaign or content migration, and a Python Workbench rewrite.</p>
+<h2 id="milestone-0-preserve-the-baseline">Milestone 0 - Preserve the baseline</h2>
+<p>Review outstanding project changes before deciding what to stage. Keep build outputs outside the checkout. Preserve existing local changes. Verify current repository rules and project configuration before implementation. Git commit, push, branch changes, and cleanup are separate decisions.</p>
+<p>Acceptance: reviewed project files identified and baseline scene still opens and runs.</p>
+<h2 id="ticket-01-test-room-free-aim-and-sprite-import">Ticket 01 - Test room, free aim, and sprite import</h2>
+<p>Status: APPROVED / SCOPE LOCKED. Implementation not started; acceptance not tested.</p>
+<p>Deliver a separate test scene with movement and wall collision, bounded independent reticle movement, temporary field/UI input switching, and a documented sprite import recipe. Leave SampleScene unchanged. Verify both Editor Play Mode and a Windows x64 Mono standalone build.</p>
+<p>Reticle behavior: clamp at the boundary without camera rotation. This is a test condition, not the final aiming design.</p>
+<p>The accompanying Ticket 01 document contains the locked acceptance criteria and exclusions.</p>
+<h2 id="ticket-02-read-only-foims-x-proposed">Ticket 02 - Read-only FOIMS-X (proposed)</h2>
+<p>Display one facility, two personnel records, and one task template from a small fixture with stable IDs. Distinguish authored definitions from live state. Provide explicit empty and unavailable states. Replace the temporary input toggle with the real panel.</p>
+<p>Acceptance: panel opens and closes, each record is inspectable, input ownership remains exclusive, and unavailable data cannot be mistaken for a populated live record. No assignment or time advancement yet.</p>
+<h2 id="ticket-03-one-persistent-task-proposed">Ticket 03 - One persistent task (proposed)</h2>
+<p>Add an explicit assignment command, manual simulation time advancement, and one completion result. The simulation owns eligibility and mutations; FOIMS-X presents state and submits commands rather than directly editing authoritative records.</p>
+<p>Acceptance:</p>
+<ul><li>Eligible person can be assigned.</li><li>Ineligible person is rejected with a reason and no state mutation.</li><li>Advancing time completes the task once.</li><li>Save, exit, and relaunch in the Windows player preserves the result without a duplicate award.</li></ul>
+<p>Proposed fixture: one facility offering Signal Review, one qualified person, and one unqualified person. Names, durations, and final content remain undecided.</p>
+<h2 id="ticket-04-bounded-workbench-import-proposed">Ticket 04 - Bounded Workbench import (proposed)</h2>
+<p>Replace the hand-authored definition fixture with a validated subset of a Workbench export. Inspect the current export contract before choosing field mappings. Import only the IDs and fields consumed by the prototype. Keep authored definitions separate from runtime saves. No authoring write-back or unapproved schema changes.</p>
+<p>Acceptance: a valid export supports the same loop; duplicate IDs and missing required references produce clear errors without replacing the last valid imported data.</p>
+<h2 id="decisions-and-limits">Decisions and limits</h2>
+<ul><li>Manual Advance Time is proposed for the first simulation proof; final strategic-time policy is open.</li><li>Camera control beyond the fixed-orientation aim test is open.</li><li>Input package, Unity UI technology, sprite orientation implementation, save format, exact file layout, and numerical tuning require bounded project inspection and implementation review.</li><li>No schedule estimate is committed.</li><li>Installation, automated tests, manual checks, standalone checks, and acceptance must be recorded separately.</li></ul>
+<h2 id="export-and-implementation-status">Export and implementation status</h2>
+<p>This downloadable document does not install files on the workstation or constitute paired local Markdown/CSV integration.</p>
+<p>Confirmed intended local export root: E:\Dev\Unity Hub\Documentation\Unity-DoDA. Active batch, exact local filenames, CSV schemas, and existing target identities remain unconfirmed. Local export remains pending; preserve Unity&#39;s offline documentation outside the dedicated Unity-DoDA subfolder.</p>
+<p>Future CLI blocks must include a copy-to-clipboard step.</p>
+<footer>Source: <code>Unity-DoDA_Development_Plan.md</code> (content SHA256 738099CA5B2A). Edit the Markdown source and rerun <code>tools\Build-DoDADocs.ps1</code>; do not edit this generated page.</footer>
+</main>
+</div>
+<script type="application/json" id="doda-pages">{"sections":[{"title":"Home","pages":[{"title":"Home","href":"../index.html","seq":true}]},{"title":"Design","pages":[{"title":"Feature Map","href":"../pages/feature-map.html","seq":true},{"title":"GDD Contents","href":"../pages/contents.html","seq":true}]},{"title":"Planning","pages":[{"title":"Development Plan","href":"../pages/development-plan.html","seq":true},{"title":"Ticket Hub","href":"../pages/tickets.html","seq":true},{"title":"Native Applications","href":"../pages/native-applications.html","seq":true}]},{"title":"Records","pages":[{"title":"Scaffold Acceptance","href":"../pages/scaffold-acceptance.html","seq":true},{"title":"Documentation Policy","href":"../pages/documentation-policy.html","seq":true}]},{"title":"Unity Docs","pages":[{"title":"Unity Docs Home","href":"../pages/unity-docs.html","seq":true},{"title":"Unity 6.3 Manual","href":"http://127.0.0.1:8765/unity/Manual/index.html","seq":false},{"title":"Unity 6.3 Scripting API","href":"http://127.0.0.1:8765/unity/ScriptReference/index.html","seq":false}]}]}</script>
+<script src="../assets/reader.js"></script>
+<script src="../assets/readaloud.js"></script>
+</body>
+</html>

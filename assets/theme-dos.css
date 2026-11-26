@@ -1,0 +1,14 @@
+/* DoDA-docs asset: theme-dos.css (AS/400 and DOS style) */
+html.theme-dos{--bg:#000000;--panel:#001400;--panel2:#002200;--ink:#33ff33;--muted:#1fb81f;--line:#0f7a0f;--h1:#ffff55;--h2:#55ffff;--h3:#ffaa00;--h4:#ff5555;--link:#5f87ff;--link-hover:#9fb8ff;--strong:#ff5555;--em:#55ffff;--code-bg:#001000;--code-ink:#ffaa00;--accent:#ffff55;--notice-bg:#1a1000;--notice-line:#ffaa00;--font:Consolas,"Lucida Console","Courier New",monospace;--mono:Consolas,"Lucida Console","Courier New",monospace}
+html.theme-dos body{letter-spacing:.01em;text-shadow:0 0 2px rgba(51,255,51,.35)}
+html.theme-dos .brand{color:var(--h1);text-transform:uppercase;letter-spacing:.08em}
+html.theme-dos .brand::before{content:"> "}
+html.theme-dos h1::before{content:"== "}
+html.theme-dos h1::after{content:" =="}
+html.theme-dos h2::before{content:"# "}
+html.theme-dos h3::before{content:"## "}
+html.theme-dos .dd-menu,html.theme-dos .toc,html.theme-dos .ticket-view,html.theme-dos #ticket-md,html.theme-dos table,html.theme-dos th,html.theme-dos td,html.theme-dos pre,html.theme-dos code,html.theme-dos blockquote{border-radius:0}
+html.theme-dos .theme-btn,html.theme-dos .ticket-form button,html.theme-dos .ticket-form input{border-radius:0;border-color:var(--ink);color:var(--ink);background:#000000}
+html.theme-dos a{text-decoration:underline}
+html.theme-dos .toc a,html.theme-dos .menu-link,html.theme-dos .dd-menu a,html.theme-dos .brand{text-decoration:none}
+html.theme-dos ::selection{background:#33ff33;color:#000000}

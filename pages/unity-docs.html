@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="Build-DoDADocs 1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unity Docs - Unity-DoDA Design Documentation</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/theme-dos.css">
+<script src="../assets/site.js"></script>
+</head>
+<body class="doc-page">
+<header class="top"><a class="brand" href="../index.html">Unity-DoDA Design Documentation</a><button type="button" id="theme-toggle" class="theme-btn">Theme: Dark</button></header>
+<nav class="menu" aria-label="Site menu"><a class="menu-link" href="../index.html">Home</a><div class="dd"><button type="button" class="dd-btn">Design</button><div class="dd-menu"><a href="../pages/feature-map.html">Feature Map</a><a href="../pages/contents.html">GDD Contents</a></div></div><div class="dd"><button type="button" class="dd-btn">Planning</button><div class="dd-menu"><a href="../pages/development-plan.html">Development Plan</a><a href="../pages/tickets.html">Ticket Hub</a><a href="../pages/native-applications.html">Native Applications</a></div></div><div class="dd"><button type="button" class="dd-btn">Records</button><div class="dd-menu"><a href="../pages/scaffold-acceptance.html">Scaffold Acceptance</a><a href="../pages/documentation-policy.html">Documentation Policy</a></div></div><div class="dd"><button type="button" class="dd-btn">Unity Docs</button><div class="dd-menu"><a href="../pages/unity-docs.html">Unity Docs Home</a><a href="http://127.0.0.1:8765/unity/Manual/index.html">Unity 6.3 Manual</a><a href="http://127.0.0.1:8765/unity/ScriptReference/index.html">Unity 6.3 Scripting API</a></div></div></nav>
+<div class="layout no-toc">
+<details class="toc-top"><summary>On this page</summary><nav class="toc"><ul><li class="l2"><a href="#open">Open</a></li><li class="l2"><a href="#before-you-click">Before you click</a></li><li class="l2"><a href="#reader-features">Reader features</a></li><li class="l2"><a href="#status">Status</a></li><li class="l2"><a href="#reader-checkpoint-november-23-2026">Reader checkpoint - November 23, 2026</a></li><li class="l3"><a href="#controls-and-presentation">Controls and presentation</a></li><li class="l3"><a href="#evidence-and-verification-boundaries">Evidence and verification boundaries</a></li><li class="l3"><a href="#document-structure-and-fullscreen-limitation">Document structure and fullscreen limitation</a></li><li class="l3"><a href="#outstanding-checks">Outstanding checks</a></li><li class="l2"><a href="#scripting-api-copy-for-perplexity">Scripting API: Copy for Perplexity</a></li><li class="l2"><a href="#scripting-api-reader-navigation">Scripting API reader navigation</a></li></ul></nav></details>
+<main>
+<p class="crumb"><a href="../index.html">Home</a> / Unity Docs</p>
+<h1 id="unity-docs">Unity Docs</h1>
+<p>Local Unity 6.3 LTS (6000.3) documentation, read through the DoDA docs server. The original files in <code>en</code> are never modified.</p>
+<h2 id="open">Open</h2>
+<ul><li><a href="http://127.0.0.1:8765/unity/Manual/index.html">Unity Manual (reader)</a> - rendered with this site&#39;s themes, bookmarks and auto-scroll.</li><li><a href="http://127.0.0.1:8765/en/Manual/index.html">Unity Manual (original page, cleaned)</a> - Unity&#39;s own layout without the cookie banner or footer links.</li><li><a href="http://127.0.0.1:8765/unity/ScriptReference/index.html">Scripting API (reader)</a> - rendered with the DoDA theme and toolbar; links to Manual and Scripting API pages stay in the reader.</li><li><a href="http://127.0.0.1:8765/en/ScriptReference/index.html">Scripting API (original pages)</a> - Unity&#39;s own layout with the floating Copy for Perplexity button.</li></ul>
+<h2 id="before-you-click">Before you click</h2>
+<p>These links need the local server. Start it by double-clicking <code>tools\Start-DoDADocs.cmd</code>, and leave its console window open while you read.</p>
+<h2 id="reader-features">Reader features</h2>
+<ul><li>Bookmark button and a bookmarks list, stored in the browser for this server address.</li><li>Auto-scroll with a speed slider. It stops on touch, scroll, key press or click, and at the end of the page.</li><li>Open in window, for a separate popup with the DoDA header and menu hidden.</li><li>Original, a link to the unmodified Unity page.</li></ul>
+<h2 id="status">Status</h2>
+<ul><li>Manual and Scripting API pages render through the reader. Original Unity pages remain under /en/, and Scripting API pages there carry the floating Copy for Perplexity button.</li><li>Browser evidence is qualified by feature; see the reader checkpoint below.</li><li>Unity documentation is reference material and is not evidence of a DoDA design decision.</li></ul>
+<p>&lt;!-- reader-checkpoint-2026-11-23 --&gt;</p>
+<h2 id="reader-checkpoint-november-23-2026">Reader checkpoint - November 23, 2026</h2>
+<p>Editable source: <code>source/unity-docs.md</code>. Generated presentation: <code>pages/unity-docs.html</code>. Edit this Markdown and rebuild; do not hand-edit the generated HTML.</p>
+<p><a href="../records/unity-reader-register.csv">Structured reader evidence register</a></p>
+<h3 id="controls-and-presentation">Controls and presentation</h3>
+<p>The installed reader includes bookmarks, auto-scroll, page/topic selectors, Previous/Next controls, top/bottom toolbar docking, a hide-toolbar control, and a separate hide-navigation control. The navigation toggle hides the site header and menu, leaving a restore tab. Its saved state is independent of toolbar visibility.</p>
+<p>The contents panel is collapsed initially and toggled from its header. Refresh, fullscreen and separate-window controls are available. Themes include Dark, DOS, ASCII variants and FOIMS variants.</p>
+<p>The latest DOS patch specifies a green header title and cyan heading/accent variables. The installed indicator patch eases indicator movement rather than page scrolling. Native reader scrollbars are hidden by the installed CSS patch. These descriptions identify installed behavior, not blanket browser acceptance.</p>
+<h3 id="evidence-and-verification-boundaries">Evidence and verification boundaries</h3>
+<ul><li>Hide-navigation installation: verified by the user-supplied execution report, including JavaScript syntax checking and post-write byte checking.</li><li>Hide-navigation browser review: the user reported &quot;SUCCESS&quot; at 22:50 EST on November 23, 2026, following the requested navigation, persistence, restore-control and docking checks. This is user-reported acceptance, not independent browser automation.</li><li>DOS color patch: installation verified by the execution report. Explicit browser confirmation for these colors remains pending.</li><li>Eased indicator and FOIMS top-gap patch: installation and syntax checking were reported successful. Their specific visual results remain pending.</li><li>Earlier general reader feedback was positive. It does not establish acceptance of every subsequent patch or a cross-browser test.</li><li>No gameplay implementation, Ticket 01 acceptance, accessibility audit or comprehensive browser compatibility result is established here.</li></ul>
+<h3 id="document-structure-and-fullscreen-limitation">Document structure and fullscreen limitation</h3>
+<p>The local server constructs a complete reader document for each requested Unity Manual page using the generated reader shell. Content is inserted into that document; the current reader is not a persistent outer application that swaps only its central content.</p>
+<p>Reader page changes therefore replace the document. Fullscreen persistence across those changes remains unresolved. A persistent-shell redesign is a separate proposal and has not been approved or implemented by this checkpoint.</p>
+<h3 id="outstanding-checks">Outstanding checks</h3>
+<p>Verify DOS colors, eased indicator movement and the FOIMS top-gap result explicitly. Preserve any remaining layout limitations in the structured register. Scripting API pages remain outside this Manual-reader acceptance.</p>
+<p>This checkpoint concerns the documentation reader only. Unity reference material does not establish approval of a DoDA game-design decision.</p>
+<p>&lt;!-- NA-156..NA-161 --&gt;</p>
+<h2 id="scripting-api-copy-for-perplexity">Scripting API: Copy for Perplexity</h2>
+<p>Scripting API pages are served unchanged from /en/ScriptReference/ and are not rendered in the themed reader. The server adds a floating &quot;Copy for Perplexity&quot; button (assets/scriptapi-copy.js) to these pages only. It copies a pointer block: the Unity 6000.3 version line, page title, visible section, online 6000.3 URL, a note that the page is not in the project files, and an empty request line. No page text is copied.</p>
+<ul><li>Server injection: NA-156. Script and heading fix: NA-157, NA-158. Restart: NA-159.</li><li>Browser check: NA-160 (user-reported, two pages).</li><li>Open: NA-161 (cookielaw markup), launcher retest (TB-045).</li></ul>
+<p>Unity documentation is a reference only and is not evidence of a DoDA design decision.</p>
+<h2 id="scripting-api-reader-navigation">Scripting API reader navigation</h2>
+<p>Scripting API pages in the reader do not carry Unity&#39;s sidebar tree. Use the contents menu in the reader toolbar: the section selector lists namespaces and the page selector lists the classes in the chosen namespace. A member page selects its class. Use the search bar at the top of the page to find classes and members; results open in the reader. The Original button opens the unchanged Unity page with its own sidebar. Manual pages keep the On this page bar.</p>
+<p>Limits: the search bar reads the Unity page list on first use, and the reader view has no version switcher. See NA-169 to NA-172 in the Native Applications register.</p>
+<footer>Source: <code>source/unity-docs.md</code> (content SHA256 EBE90586BCD3). Edit the Markdown source and rerun <code>tools\Build-DoDADocs.ps1</code>; do not edit this generated page.</footer>
+</main>
+</div>
+<script type="application/json" id="doda-pages">{"sections":[{"title":"Home","pages":[{"title":"Home","href":"../index.html","seq":true}]},{"title":"Design","pages":[{"title":"Feature Map","href":"../pages/feature-map.html","seq":true},{"title":"GDD Contents","href":"../pages/contents.html","seq":true}]},{"title":"Planning","pages":[{"title":"Development Plan","href":"../pages/development-plan.html","seq":true},{"title":"Ticket Hub","href":"../pages/tickets.html","seq":true},{"title":"Native Applications","href":"../pages/native-applications.html","seq":true}]},{"title":"Records","pages":[{"title":"Scaffold Acceptance","href":"../pages/scaffold-acceptance.html","seq":true},{"title":"Documentation Policy","href":"../pages/documentation-policy.html","seq":true}]},{"title":"Unity Docs","pages":[{"title":"Unity Docs Home","href":"../pages/unity-docs.html","seq":true},{"title":"Unity 6.3 Manual","href":"http://127.0.0.1:8765/unity/Manual/index.html","seq":false},{"title":"Unity 6.3 Scripting API","href":"http://127.0.0.1:8765/unity/ScriptReference/index.html","seq":false}]}]}</script>
+<script src="../assets/reader.js"></script>
+<script src="../assets/readaloud.js"></script>
+</body>
+</html>

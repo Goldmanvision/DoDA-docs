@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="Build-DoDADocs 1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documentation Policy - Unity-DoDA Design Documentation</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/theme-dos.css">
+<script src="../assets/site.js"></script>
+</head>
+<body class="doc-page">
+<header class="top"><a class="brand" href="../index.html">Unity-DoDA Design Documentation</a><button type="button" id="theme-toggle" class="theme-btn">Theme: Dark</button></header>
+<nav class="menu" aria-label="Site menu"><a class="menu-link" href="../index.html">Home</a><div class="dd"><button type="button" class="dd-btn">Design</button><div class="dd-menu"><a href="../pages/feature-map.html">Feature Map</a><a href="../pages/contents.html">GDD Contents</a></div></div><div class="dd"><button type="button" class="dd-btn">Planning</button><div class="dd-menu"><a href="../pages/development-plan.html">Development Plan</a><a href="../pages/tickets.html">Ticket Hub</a><a href="../pages/native-applications.html">Native Applications</a></div></div><div class="dd"><button type="button" class="dd-btn">Records</button><div class="dd-menu"><a href="../pages/scaffold-acceptance.html">Scaffold Acceptance</a><a href="../pages/documentation-policy.html">Documentation Policy</a></div></div><div class="dd"><button type="button" class="dd-btn">Unity Docs</button><div class="dd-menu"><a href="../pages/unity-docs.html">Unity Docs Home</a><a href="http://127.0.0.1:8765/unity/Manual/index.html">Unity 6.3 Manual</a><a href="http://127.0.0.1:8765/unity/ScriptReference/index.html">Unity 6.3 Scripting API</a></div></div></nav>
+<div class="layout no-toc">
+<details class="toc-top"><summary>On this page</summary><nav class="toc"><ul><li class="l2"><a href="#editable-sources-and-generated-output">Editable sources and generated output</a></li><li class="l2"><a href="#navigation-and-references">Navigation and references</a></li><li class="l2"><a href="#evidence-and-status">Evidence and status</a></li><li class="l2"><a href="#guarded-updates">Guarded updates</a></li><li class="l2"><a href="#structured-records">Structured records</a></li><li class="l2"><a href="#existing-document-context">Existing-document context</a></li></ul></nav></details>
+<main>
+<p class="crumb"><a href="../index.html">Home</a> / Documentation Policy</p>
+<h1 id="documentation-policy">Documentation Policy</h1>
+<p>Status: active workflow baseline for this documentation scaffold.</p>
+<h2 id="editable-sources-and-generated-output">Editable sources and generated output</h2>
+<p>Edit source/index.md, source/contents.md, and source/documentation-policy.md for the foundation pages.</p>
+<p>The two existing root Markdown files remain the source documents for their reference presentations. Preserve their historical text until a separate reviewed update is prepared.</p>
+<p>index.html and pages/*.html are generated presentation files. Do not treat edits made only to generated HTML as source integration.</p>
+<p>The installation copyblock renders the source snapshot used during that run. Editing Markdown later does not automatically rebuild HTML. Subsequent guarded updates must regenerate the affected output from the current source.</p>
+<h2 id="navigation-and-references">Navigation and references</h2>
+<p>Maintain consistent navigation, breadcrumbs, source links, and milestone/ticket cross-links.</p>
+<p>Unity documentation is installed under the sibling en directory. Do not modify it or reuse its scripts. Verify individual technical page paths before adding links.</p>
+<p>Manual and Scripting API references support Unity technical behavior, not DoDA design decisions.</p>
+<h2 id="evidence-and-status">Evidence and status</h2>
+<p>Keep legacy intended design, legacy implementation/validation, approved Unity design, and Unity implementation/acceptance distinct.</p>
+<p>Keep source capture, review, Markdown integration, structured-record integration, manual page review, and runtime validation distinct.</p>
+<p>A successful HTML generation or link check does not establish manual browser acceptance or game-feature completion.</p>
+<h2 id="guarded-updates">Guarded updates</h2>
+<p>Before changing existing files, verify their current identities, preserve backups, and stop on unexpected content. Preserve unrelated files, encoding, and line endings.</p>
+<p>For first creation, use create-only writes and accept an existing target only when its exact expected bytes match.</p>
+<p>Report each target separately. Copy operational verification reports to the clipboard.</p>
+<h2 id="structured-records">Structured records</h2>
+<p>Create a register only for a defined purpose. Propose and approve its filename and schema before creation. No CSV register is created for this foundation-only installation.</p>
+<h2 id="existing-document-context">Existing-document context</h2>
+<p>The original development plan and Ticket 01 include an earlier Unity-DoDA export-folder proposal and batch-related pending wording. Those passages are historical and are not the current storage policy.</p>
+<p>The current root is E:\Dev\Unity Hub\documentation\DoDA-docs. Storage is topic-based, not batch-based.</p>
+<p>The development plan is an initial prototype roadmap. Ticket 01 remains approved; its Slice 1 is installed and committed locally, and its items 4-5 and acceptance are pending (NA-212).</p>
+<footer>Source: <code>source/documentation-policy.md</code> (content SHA256 B37A339FF00E). Edit the Markdown source and rerun <code>tools\Build-DoDADocs.ps1</code>; do not edit this generated page.</footer>
+</main>
+</div>
+<script type="application/json" id="doda-pages">{"sections":[{"title":"Home","pages":[{"title":"Home","href":"../index.html","seq":true}]},{"title":"Design","pages":[{"title":"Feature Map","href":"../pages/feature-map.html","seq":true},{"title":"GDD Contents","href":"../pages/contents.html","seq":true}]},{"title":"Planning","pages":[{"title":"Development Plan","href":"../pages/development-plan.html","seq":true},{"title":"Ticket Hub","href":"../pages/tickets.html","seq":true},{"title":"Native Applications","href":"../pages/native-applications.html","seq":true}]},{"title":"Records","pages":[{"title":"Scaffold Acceptance","href":"../pages/scaffold-acceptance.html","seq":true},{"title":"Documentation Policy","href":"../pages/documentation-policy.html","seq":true}]},{"title":"Unity Docs","pages":[{"title":"Unity Docs Home","href":"../pages/unity-docs.html","seq":true},{"title":"Unity 6.3 Manual","href":"http://127.0.0.1:8765/unity/Manual/index.html","seq":false},{"title":"Unity 6.3 Scripting API","href":"http://127.0.0.1:8765/unity/ScriptReference/index.html","seq":false}]}]}</script>
+<script src="../assets/reader.js"></script>
+<script src="../assets/readaloud.js"></script>
+</body>
+</html>

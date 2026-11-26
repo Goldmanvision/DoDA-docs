@@ -1,0 +1,25 @@
+{
+  "siteTitle": "Unity-DoDA Design Documentation",
+  "pages": [
+    { "id": "index", "title": "Home", "source": "source/index.md", "output": "index.html", "type": "markdown" },
+    { "id": "contents", "title": "GDD Contents", "source": "source/contents.md", "output": "pages/contents.html", "type": "markdown" },
+    { "id": "feature-map", "title": "Feature Map", "source": "source/feature-map.md", "output": "pages/feature-map.html", "type": "markdown" },
+    { "id": "development-plan", "title": "Development Plan", "source": "Unity-DoDA_Development_Plan.md", "output": "pages/development-plan.html", "type": "markdown" },
+    { "id": "tickets", "title": "Ticket Hub", "source": "", "output": "pages/tickets.html", "type": "tickets" },
+    { "id": "scaffold-acceptance", "title": "Scaffold Acceptance", "source": "source/scaffold-acceptance.md", "output": "pages/scaffold-acceptance.html", "type": "markdown" },
+    { "id": "documentation-policy", "title": "Documentation Policy", "source": "source/documentation-policy.md", "output": "pages/documentation-policy.html", "type": "markdown" },
+    { "id": "native-applications", "title": "Native Applications", "source": "source/native-applications.md", "output": "pages/native-applications.html", "type": "markdown" },
+    { "id": "unity-docs", "title": "Unity Docs", "source": "source/unity-docs.md", "output": "pages/unity-docs.html", "type": "markdown" },
+    { "id": "unity-shell", "title": "Unity Reader Shell", "source": "", "output": "pages/unity-shell.html", "type": "viewer" }
+  ],
+  "categories": [
+    { "name": "Design", "pages": [ "feature-map", "contents" ] },
+    { "name": "Planning", "pages": [ "development-plan", "tickets", "native-applications" ] },
+    { "name": "Records", "pages": [ "scaffold-acceptance", "documentation-policy" ] }
+  ],
+  "external": [
+    { "title": "Unity Docs Home", "href": "pages/unity-docs.html" },
+    { "title": "Unity 6.3 Manual", "href": "http://127.0.0.1:8765/unity/Manual/index.html" },
+    { "title": "Unity 6.3 Scripting API", "href": "http://127.0.0.1:8765/unity/ScriptReference/index.html" }
+  ]
+}

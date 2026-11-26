@@ -1,0 +1,80 @@
+# Unity-DoDA Development Plan
+
+Date: November 23, 2026
+Status: Reviewed planning baseline. Ticket 01 explicitly approved and scope-locked; later tickets remain proposed.
+
+## Objective
+
+Build a small playable loop: explore a test room, open FOIMS-X, inspect a facility and personnel, assign one eligible person to a task, advance simulation time, and observe the result. Save, relaunch the standalone player, and confirm persistence.
+
+## Reported setup baseline
+
+- Unity 6.3 LTS, 6000.3.29f1, installed on E:.
+- Local Git checkout: E:\Dev\Unity-DoDA.
+- Origin: https://github.com/Goldmanvision/Unity-DoDA.git.
+- Existing local changes remain unstaged.
+- Editor smoke test, Rider integration, and Windows x64 Mono smoke build passed by the user's supplied conversation summary. These establish setup readiness, not DoDA feature acceptance.
+- No fresh local repository or package inspection was performed while drafting this plan. The Universal 3D template mentioned in the earlier draft is not independently verified here.
+
+## Scope
+
+In scope: a small test environment, decoupled aiming, a repeatable sprite import recipe, FOIMS-X presentation, a minimal personnel/task simulation, persistence, and a later bounded Workbench import.
+
+Out of scope: VR, NPC AI, full campaign or content migration, and a Python Workbench rewrite.
+
+## Milestone 0 - Preserve the baseline
+
+Review outstanding project changes before deciding what to stage. Keep build outputs outside the checkout. Preserve existing local changes. Verify current repository rules and project configuration before implementation. Git commit, push, branch changes, and cleanup are separate decisions.
+
+Acceptance: reviewed project files identified and baseline scene still opens and runs.
+
+## Ticket 01 - Test room, free aim, and sprite import
+
+Status: APPROVED / SCOPE LOCKED. Implementation not started; acceptance not tested.
+
+Deliver a separate test scene with movement and wall collision, bounded independent reticle movement, temporary field/UI input switching, and a documented sprite import recipe. Leave SampleScene unchanged. Verify both Editor Play Mode and a Windows x64 Mono standalone build.
+
+Reticle behavior: clamp at the boundary without camera rotation. This is a test condition, not the final aiming design.
+
+The accompanying Ticket 01 document contains the locked acceptance criteria and exclusions.
+
+## Ticket 02 - Read-only FOIMS-X (proposed)
+
+Display one facility, two personnel records, and one task template from a small fixture with stable IDs. Distinguish authored definitions from live state. Provide explicit empty and unavailable states. Replace the temporary input toggle with the real panel.
+
+Acceptance: panel opens and closes, each record is inspectable, input ownership remains exclusive, and unavailable data cannot be mistaken for a populated live record. No assignment or time advancement yet.
+
+## Ticket 03 - One persistent task (proposed)
+
+Add an explicit assignment command, manual simulation time advancement, and one completion result. The simulation owns eligibility and mutations; FOIMS-X presents state and submits commands rather than directly editing authoritative records.
+
+Acceptance:
+- Eligible person can be assigned.
+- Ineligible person is rejected with a reason and no state mutation.
+- Advancing time completes the task once.
+- Save, exit, and relaunch in the Windows player preserves the result without a duplicate award.
+
+Proposed fixture: one facility offering Signal Review, one qualified person, and one unqualified person. Names, durations, and final content remain undecided.
+
+## Ticket 04 - Bounded Workbench import (proposed)
+
+Replace the hand-authored definition fixture with a validated subset of a Workbench export. Inspect the current export contract before choosing field mappings. Import only the IDs and fields consumed by the prototype. Keep authored definitions separate from runtime saves. No authoring write-back or unapproved schema changes.
+
+Acceptance: a valid export supports the same loop; duplicate IDs and missing required references produce clear errors without replacing the last valid imported data.
+
+## Decisions and limits
+
+- Manual Advance Time is proposed for the first simulation proof; final strategic-time policy is open.
+- Camera control beyond the fixed-orientation aim test is open.
+- Input package, Unity UI technology, sprite orientation implementation, save format, exact file layout, and numerical tuning require bounded project inspection and implementation review.
+- No schedule estimate is committed.
+- Installation, automated tests, manual checks, standalone checks, and acceptance must be recorded separately.
+
+## Export and implementation status
+
+This downloadable document does not install files on the workstation or constitute paired local Markdown/CSV integration.
+
+Confirmed intended local export root: E:\Dev\Unity Hub\Documentation\Unity-DoDA.
+Active batch, exact local filenames, CSV schemas, and existing target identities remain unconfirmed. Local export remains pending; preserve Unity's offline documentation outside the dedicated Unity-DoDA subfolder.
+
+Future CLI blocks must include a copy-to-clipboard step.
