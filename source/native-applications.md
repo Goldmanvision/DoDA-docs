@@ -2999,3 +2999,24 @@ Statements that Ticket 01 was paused, not implemented or uncommitted were correc
 - Ticket 01 acceptance, the sprite import recipe (item 4) and the standalone verification (item 5) remain open.
 - The index sentence about building the GDD baseline before gameplay implementation was not changed and may need a planning decision.
 - Historical lines were left as dated records: the Ticket 01 Not done list, scaffold-acceptance.md line 29, unity-docs.md line 71 and the Ticket 03 limitation note.
+
+## Repository landscape and documentation repo - November 26, 2026 15:38
+
+Record NA-213 in [the structured register](../records/native-application-register.csv).
+
+The user directed that the Unity project, the companion apps and the documentation should all have repos.
+
+### Current state
+
+- Unity-DoDA: local repo on main at 9f118ad, origin set, no upstream. The GitHub repo is public and its remote is empty. Nothing has been pushed.
+- doda-core: repo on feature/workbench-data-bridge, in sync with origin, 30 uncommitted entries, and it holds the Content Workbench material.
+- Documentation: DoDA-docs is now a local repo, first commit 1f4be8fc9a96 (40 files), with _backups ignored and no remote. The repo covers DoDA-docs only, not the sibling Unity en documentation.
+- PerplexityReaderCompanion and DoDA-Native-Feasibility are not repos, and no GitHub repos exist for them or for the documentation.
+
+### Limitations and unresolved questions
+
+- The sensitive-file check matched file names only; contents were not scanned.
+- Unity-DoDA visibility and the first push are undecided and unauthorized.
+- Repo names, visibility and .gitignore rules for the documentation, Reader companion and feasibility repos are undecided.
+- The first docs commit does not include this record, so the docs repo has uncommitted changes.
+- doda-core uncommitted entries and tracked temp_push and backups folders are unreviewed.
