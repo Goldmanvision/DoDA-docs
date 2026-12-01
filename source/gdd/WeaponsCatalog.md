@@ -106,3 +106,33 @@ The owner approved these three columns for the weapons catalog, as proposed abov
 The approval covers the columns, not the candidate values. The MP5kSD default mode and burst round count are still inferred from legacy code. The Beretta M92 and the pump-action shotgun stay blank until the owner decides.
 
 Implementation is a separate task in `doda-core`: the column list, the validator checks, the exported JSON keys, the tests, the tool version and the regenerated JSON. It has not started, and no `doda-core` file was changed. The current mode is Unity game state, tracked per hand, and is not a catalog column.
+
+## doda-core weapon catalog dependencies, December 1, 2026
+
+Source: local `E:\Dev\doda-core`, branch `feature/workbench-data-bridge`, commit `c97e60e`, read-only, with no tracked changes. The helper module `doda_network_rules.py` (SHA-256 9966DCB1) and the files that reference the weapon catalog were read. The code was read as written and not run.
+
+### Table reader behavior
+
+- The table reader reports an error and returns no rows when any column named in the validator's column list is missing from the file header. Columns in the file that are not in the list are ignored. Header names and cell values are trimmed, blank rows are skipped, and line numbers start at 2.
+- So the order of changes matters. Adding the new columns to the CSV first is harmless, because extra columns are ignored. Adding them to the validator's column list before the CSV has them makes every weapon validation fail.
+- The boolean helper accepts true, false, 1, 0, yes and no, and its error message always says the field is "active". Reusing it for another boolean column would give a misleading message. The integer helper reports the field name.
+- The result object holds errors, warnings and row counts, and is valid when there are no errors.
+
+### Code that depends on the weapon catalog
+
+- The validator and exporter, `doda_weapon_rules.py`.
+- The Workbench GUI, which calls the exporter and the validator.
+- The hostile rules, which read the weapon identifiers using the weapon column list.
+- The network editor, which validates weapons in a temporary copy.
+- The page registry, which uses the weapons file name and the weapon column list. What it does with them was not read.
+- The task prerequisite rules, which import the weapon module. How they use it was not read.
+- Two test files, the weapon tests and the hostile tests, which write weapon files from the column list.
+- The data files `data_authoring\source\weapons.csv` and `generated\data\weapon_catalog.json`. The search found no other references.
+
+### Environment
+
+The Workbench folder has no test runner script, and the tests use the standard unittest module. A system Python and a Workbench virtual environment both exist. No tests were run.
+
+### Not read
+
+How the page registry, the GUI, the prerequisite rules and the hostile rules use the weapon data; the hostile test helper that builds weapon rows; and any other test that checks catalog headers.
