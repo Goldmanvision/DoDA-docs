@@ -7,8 +7,9 @@ Status: WIP. Basis: owner statements on December 1, 2026. Nothing here is implem
 | Key | Action | Notes |
 | --- | --- | --- |
 | V | Swap the active hand. In single weapon mode, the special weapon action | In dual wield, V swaps the active hand |
-| C | Toggle dual wield | |
-| B | Toggle akimbo | Akimbo is a dual wield submode |
+| C | Toggle dual wield | Toggle, not hold |
+| X | Toggle swap lock | Confirmed owner assignment |
+| B | Toggle akimbo | Akimbo is a dual wield submode. Hold V for Akimbo Aim; release V to return to regular Akimbo |
 | Q | Tap to activate the left weapon. Hold to lean left and aim the left weapon | |
 | E | Tap to activate the right weapon. Hold to lean right and aim the right weapon | |
 | TAB | Open TAPLINE | Objectives and inventory. The TAPLINE design is undecided |
@@ -75,9 +76,9 @@ The tap and hold timings for Left Ctrl, Q and E must be tunable in the Unity Ins
 
 ## Open items
 
-- X has no assignment. Z and X were open as hand inputs in earlier drafts, and the hands now use Q and E.
+- X toggles swap lock. The earlier unassigned-X statement is superseded; hand activation uses Q and E.
 - Obstacle heights for each stance, the NPC eye height and the sight rules.
-- What V does in akimbo.
+- Resolved: hold V for Akimbo Aim; release V to return to regular Akimbo with no aim box.
 - Which weapon classes a spell hand can pair with. The owner said it can pair with a weapon.
 - The TAPLINE binding screen, how many slots exist, and whether bindings are kept per player.
 - How a number key picks the hand. It changes the active weapon, taken here as the weapon in the active hand.
@@ -89,7 +90,7 @@ The tap and hold timings for Left Ctrl, Q and E must be tunable in the Unity Ins
 ### Decided
 
 - There are 4 weapon slots for now. The count is provisional.
-- Akimbo mode: entered with the B key, see the section Hand keys, tip-toe and legacy carry-over below. Holding V in akimbo mode gives the akimbo aim box, where both weapons are aimed as one with deadzone decoupled aim, like aim mode for a single weapon. An earlier statement was that releasing V exits akimbo mode and returns the player to the previous mode. Whether that still holds with B as the entry key is unconfirmed.
+- B toggles Akimbo. While Akimbo is active, holding V enters Akimbo Aim, aiming both weapons as one with the aim box. Releasing V returns to regular Akimbo without the aim box. The earlier statement that releasing V exits Akimbo and restores a previous mode was incorrect and is superseded.
 - Crouch is half the player's height and prone is a quarter of the player's height. Both must be tunable in the Unity Inspector.
 - The tap and hold timings for Left Ctrl, Q and E are set in the engine. Placeholder variables are used until the values are chosen.
 
@@ -129,7 +130,7 @@ See [Prototype Controls and Weapon Handling](PrototypeControlsAndWeaponHandling.
 
 ### Decided
 
-- B enters akimbo. C enters dual wield. N is unassigned.
+- B toggles Akimbo. C toggles dual wield. N is unassigned. X toggles swap lock.
 - V is the switch and special weapon action, and the hand swap in dual wield. Holding V in akimbo mode gives the akimbo aim box, which aims both weapons as one.
 - Reticle-side hand selection in dual wield carries over from the legacy prototype, including the hysteresis hold band.
 - Releasing Q or E exits the lean.
@@ -145,11 +146,34 @@ See [Prototype Controls and Weapon Handling](PrototypeControlsAndWeaponHandling.
 
 ### Still open
 
-- Whether B and C are holds or toggles.
-- Whether releasing V exits akimbo mode, as an earlier statement said, or only the akimbo aim box.
+- Resolved: B and C are toggles.
+- Resolved: releasing V closes only the Akimbo aim box and returns to regular Akimbo.
 - The size of the hysteresis band and the aim box. The legacy band is 30 percent of the yaw limit on each side. The legacy yaw limit is 12.0, so the band is 3.6 on each side. The legacy pitch limit is 8.0.
-- How tip-toe interacts with crouch, prone, cover heights and NPC sight, and how fast the raise happens.
+- Tip-toe is available in every stance. Its height and speed are undecided and require Unity testing. Detailed stance, cover and NPC-sight interactions remain unresolved.
 - What the special weapon action does for each weapon.
-- Whether the legacy pistol swap lock, which blocks automatic hand selection but not the manual swap, carries over to Unity.
+- Resolved at the control level: X toggles swap lock in Unity. In the inspected legacy code, manual requests bypass the automatic-request lock check only; other checks can still reject them.
 
 See [Prototype Controls and Weapon Handling](PrototypeControlsAndWeaponHandling.html) for the legacy source reading.
+
+## Confirmed mode controls and evidence corrections, December 1, 2026
+
+### Owner-confirmed Unity decisions
+
+- B toggles Akimbo; C toggles dual wield; X toggles swap lock. N remains unassigned.
+- While Akimbo is active, holding V enters Akimbo Aim and aims both weapons as one with the aim box.
+- Releasing V returns to regular Akimbo without the aim box. It does not exit Akimbo or restore a previous single-weapon or dual-wield mode. Earlier statements to that effect are superseded.
+- Tip-toe is available in every stance. Its height and speed remain undecided and require testing in Unity.
+
+### Legacy evidence qualifications
+
+- In the supplied PistolBase.zs excerpt at c97e60e, manual requests bypass the non-manual swap-lock check only. They are not guaranteed to succeed: other checks can reject them.
+- In the supplied WeaponBase.zs excerpts, a desired hand is calculated before the shown akimbo gating. Actual swap execution depends on requestGate, whose definition was not inspected. Desired-hand calculation is not evidence that a swap occurs during Akimbo.
+- X is an approved Unity binding, not evidence that legacy used X for swap lock. Exact Unity lock implementation and interactions are not established solely by this binding decision.
+
+### Evidence and remaining work
+
+Owner decisions: December 1, 2026, 15:46, 15:57 and 15:59 EST. Legacy qualifications derive from the previously supplied read-only source excerpts; no additional source capture or runtime test was performed.
+
+These decisions resolve the corresponding questions in GDD-326 and GDD-333 only where stated. Prior records retain their historical evidence and coverage. Unity aim-box dimensions, hysteresis values, detailed swap-lock interactions, tip-toe tuning and the uninspected legacy request gate remain open. Documentation integration does not claim implementation, manual document review or runtime validation.
+
+See [Prototype Controls and Weapon Handling](PrototypeControlsAndWeaponHandling.html).

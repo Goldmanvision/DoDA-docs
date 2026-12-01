@@ -80,7 +80,7 @@ The legacy bindings are evidence, not approved design. The Unity input decisions
 | Key | Legacy `KEYCONF` | Unity decision |
 | --- | --- | --- |
 | Q and E | Left and right lean | Tap selects the left or right weapon. Hold leans and aims it. Releasing exits the lean. Both held together raise the player slightly (tip-toe) |
-| Z and X | Equip left or right hand weapon | Not mentioned in the Unity decisions |
+| Z and X | Equip left or right hand weapon | Legacy hand inputs do not carry over as a pair: Unity X toggles swap lock; see Input Bindings for Z |
 | V | Weapon secondary and swap hands | Switch and special weapon action, and the hand swap in dual wield. Holding it in akimbo mode gives the akimbo aim box, which aims both weapons as one |
 | N | Toggle akimbo | Unassigned in Unity. Akimbo is the B key and dual wield is the C key |
 | Right mouse | Deadzone aim mode | Aims with the deadzone aim box |
@@ -123,7 +123,7 @@ Source: local `E:\Dev\doda-core` at `c97e60e`, files `LeanInput.zs`, `LeanContro
 
 - Legacy V toggles to the opposite hand. The Unity decision keeps V as the hand swap and adds aim mode for both weapons while it is held in akimbo.
 - Legacy hold Q or E leans and locks the matching hand. The Unity decision keeps this and adds tap to activate the weapon. The tap behavior and timings are new.
-- Legacy akimbo is a toggle on N. In Unity, B enters akimbo, C enters dual wield, and holding V in akimbo mode gives the akimbo aim box. Whether releasing V also exits akimbo is unclear and is logged as open. An earlier version of this page said akimbo is hold V. That was a misreading, corrected on December 1, 2026.
+- Legacy akimbo is a toggle on N. In Unity, B enters akimbo, C enters dual wield, and holding V in akimbo mode gives the akimbo aim box. Holding V enters Akimbo Aim; releasing V returns to regular Akimbo without the aim box. B and C are mode toggles. An earlier version of this page said akimbo is hold V. That was a misreading, corrected on December 1, 2026.
 - Legacy hand selection follows the reticle side in deadzone aim. The owner decided on December 1, 2026 that this carries over to Unity in dual wield.
 
 See [Input Bindings](InputBindings.html).
@@ -145,8 +145,8 @@ The owner wants the legacy behaviors documented thoroughly so that important det
 
 ### Still open
 
-- Whether B and C are holds or toggles in Unity.
-- Whether releasing V exits akimbo mode or only the akimbo aim box.
+- Resolved: B toggles Akimbo and C toggles dual wield.
+- Resolved: releasing V closes only Akimbo Aim and leaves regular Akimbo active.
 - The size of the Unity hysteresis band. The legacy band is 30 percent of the yaw limit on each side, which is 3.6 with the legacy yaw limit of 12.0.
 - The Unity aim-box size. The legacy limits are 12.0 yaw and 8.0 pitch, so the box is 24 by 16 degrees in total.
 - What the special weapon action does for each weapon. The owner statements above give racking the shotgun and changing the MP5 fire mode.
@@ -173,8 +173,8 @@ Source: local `E:\Dev\doda-core` at `c97e60e`, files `UI\FieldAgent\HUDDeadzone.
 ### Swap input and gating
 
 - The swap input is the console variable `doda_swap_beretta`, read in `WeaponBase.zs`. A press is detected when the value goes from up to down.
-- The manual hand swap, the secondary action and the manual weapon control run only when not in akimbo. The automatic hand selection runs in every case. See the pipeline section below.
-- The pistol swap lock refuses automatic hand requests and lets manual V swaps through, see the pipeline section below.
+- The inspected manual-swap resolution and secondary/manual-control calls are gated by !isAkimbo. The initial desired-hand calculation is shown before that gate; actual swap execution still depends on the uninspected requestGate.
+- The pistol swap lock rejects non-manual requests at its lock check. Manual requests bypass that check, not all subsequent request checks. The legacy physical key mapping is not established by this check.
 - `WeaponBase_bak.zs` sits in the same folder with similar swap code. It is treated as a backup copy, not as current behavior.
 
 ### Still open
@@ -199,7 +199,7 @@ Source: local `E:\Dev\doda-core` at `c97e60e`, files `CharacterClasses\DoDAPlaye
 ### Swap pipeline in WeaponBase
 
 - Each update reads the deadzone state, the yaw and pitch gaps and the yaw limit. Without a player agent the yaw limit falls back to 12.0.
-- The hand is first resolved automatically with the manual swap flag off. This runs in every case, including akimbo.
+- The inspected code first calculates a desired hand with the manual swap flag off, before the shown akimbo gating. This does not establish that an actual swap occurs in Akimbo; requestGate remains uninspected.
 - Three console variables are read, each with press detection from up to down: `doda_swap_beretta` for the hand swap, `doda_weapon_secondary` for the secondary action, and `doda_toggle_pistol_swap_lock` for the pistol swap lock.
 - The lock is toggled only when the ready weapon is this weapon and a pistol is present.
 - When not in akimbo and the swap is pressed, the hand is resolved again with the manual flag on. If a lean lock is active, the locked hand is updated to the new hand, so V during a lean changes which hand the lean holds.
@@ -208,9 +208,9 @@ Source: local `E:\Dev\doda-core` at `c97e60e`, files `CharacterClasses\DoDAPlaye
 
 ### Pistol swap lock
 
-- In `RequestHandSwap`, automatic requests are refused while the lock is on. Manual requests, which come from the swap press, always pass.
+- In `RequestHandSwap`, non-manual requests are refused while the lock is on. Manual requests bypass this lock check only; other checks can still reject the request.
 - A request for the hand already in use is ignored. The rest of the function was not read.
-- In effect, the lock freezes the reticle-driven and lean-driven hand selection and leaves the manual swap available.
+- The shown lock check blocks non-manual swap requests, not desired-hand calculation. Manual requests remain eligible for subsequent validation; successful execution is not guaranteed.
 
 ### Other read sites
 
@@ -220,4 +220,27 @@ Source: local `E:\Dev\doda-core` at `c97e60e`, files `CharacterClasses\DoDAPlaye
 ### Comparison with the Unity decisions
 
 - Legacy uses separate variables for the hand swap and the secondary action. The Unity decision is that V is the switch and special weapon action and the hand swap in dual wield. How the two legacy variables map to V was not confirmed.
-- The legacy pistol swap lock has no stated Unity counterpart. Whether it carries over is logged as an open question.
+- Unity counterpart confirmed by the owner: X toggles swap lock. This does not establish that every legacy implementation detail carries over.
+
+## Confirmed mode controls and evidence corrections, December 1, 2026
+
+### Owner-confirmed Unity decisions
+
+- B toggles Akimbo; C toggles dual wield; X toggles swap lock. N remains unassigned.
+- While Akimbo is active, holding V enters Akimbo Aim and aims both weapons as one with the aim box.
+- Releasing V returns to regular Akimbo without the aim box. It does not exit Akimbo or restore a previous single-weapon or dual-wield mode. Earlier statements to that effect are superseded.
+- Tip-toe is available in every stance. Its height and speed remain undecided and require testing in Unity.
+
+### Legacy evidence qualifications
+
+- In the supplied PistolBase.zs excerpt at c97e60e, manual requests bypass the non-manual swap-lock check only. They are not guaranteed to succeed: other checks can reject them.
+- In the supplied WeaponBase.zs excerpts, a desired hand is calculated before the shown akimbo gating. Actual swap execution depends on requestGate, whose definition was not inspected. Desired-hand calculation is not evidence that a swap occurs during Akimbo.
+- X is an approved Unity binding, not evidence that legacy used X for swap lock. Exact Unity lock implementation and interactions are not established solely by this binding decision.
+
+### Evidence and remaining work
+
+Owner decisions: December 1, 2026, 15:46, 15:57 and 15:59 EST. Legacy qualifications derive from the previously supplied read-only source excerpts; no additional source capture or runtime test was performed.
+
+These decisions resolve the corresponding questions in GDD-326 and GDD-333 only where stated. Prior records retain their historical evidence and coverage. Unity aim-box dimensions, hysteresis values, detailed swap-lock interactions, tip-toe tuning and the uninspected legacy request gate remain open. Documentation integration does not claim implementation, manual document review or runtime validation.
+
+See [Input Bindings](InputBindings.html).
