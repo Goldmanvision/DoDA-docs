@@ -113,3 +113,14 @@ The tap and hold timings for Left Ctrl, Q and E must be tunable in the Unity Ins
 - Whether the slot count stays at 4.
 
 Status: WIP. Documentation only. Nothing here is implemented or verified in Unity.
+
+## Legacy evidence for open items, December 1, 2026
+
+The values below come from the legacy ZScript in `E:\Dev\doda-core` at `c97e60e`, read as written. They are in map units and are evidence, not decisions. Unity units and scale differ.
+
+- Lean distance: the legacy default is 20.0, clamped between 8.0 and 40.0, in steps of 2.0, with smoothing of 0.25 per update. Only scroll down was wired.
+- Lean angle and wall blocking: `LeanInput.zs` and `LeanController.zs` contain neither. Other files were not read.
+- Lean input: held, with no tap. Q and E together cancel the lean. What Unity does when both are pressed is undecided.
+- Hand selection by reticle side: the legacy hold band is 30 percent of the yaw limit on each side.
+
+See [Prototype Controls and Weapon Handling](PrototypeControlsAndWeaponHandling.html) for the full reading.

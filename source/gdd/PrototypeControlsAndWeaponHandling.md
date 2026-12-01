@@ -61,7 +61,7 @@ The WeaponSystem region includes HandState, DetachableMagazineState, HandSwapCon
 ## Open items
 
 - Compare the weapon code bodies with the local repository. `KEYCONF`, `CVARINFO` and the include list were checked against the local `E:\Dev\doda-core` at `c97e60e` on December 1, 2026, see below.
-- Record the aim-box size and the midpoint threshold value.
+- Record the aim-box size and the yaw limit. The legacy hand-swap thresholds are recorded below, but the yaw limit they scale with was not read.
 
 ## Local comparison, December 1, 2026 (commit c97e60e)
 
@@ -91,3 +91,39 @@ The legacy bindings are evidence, not approved design. The Unity input decisions
 
 - Tab is used by the legacy FOIMS-X UI and by the TAPLINE decision. Whether they apply in different input modes is undecided.
 - How `LeanInput.zs` handles Q and E, such as tap, hold or toggle, was not read.
+
+## Legacy source reading, December 1, 2026
+
+Source: local `E:\Dev\doda-core` at `c97e60e`, files `LeanInput.zs`, `LeanController.zs`, `HandSwapController.zs`, `AkimboInputHandler.zs` and `HandState.zs`, read as written. The code was not run, so which behaviors were playable is unconfirmed. This is legacy evidence, not approved Unity design.
+
+### Lean
+
+- Q and E are read as held buttons. Lean follows the key while held and returns to center on release. It is not a toggle and has no tap behavior. Q and E together cancel the lean.
+- The view moves sideways by the lean amount times the lean distance, with smoothing of 0.25 per update. The default distance is 20.0 map units, clamped between 8.0 and 40.0, changed in steps of 2.0. Only the scroll-down input is wired, and scroll up is disabled in `LeanInput.zs`, so the distance can be reduced but not increased.
+- These two files contain no tilt and no wall check, and they do not refer to stance. Other files were not read.
+- When a lean starts, the matching hand is locked. Q locks the left hand and E locks the right. The lock ends when the lean ends.
+
+### Hand swap
+
+- Lean lock has the highest priority, unless the swap input is pressed in the same update.
+- The swap input switches to the opposite hand. While deadzone aim is held, that choice is locked against automatic selection until deadzone aim ends. Where the input comes from was not read. `KEYCONF` binds V to the weapon secondary action.
+- With deadzone aim held and no lock, the hand follows the reticle. A gap of 30 percent of the yaw limit to the right selects the right hand, and 30 percent to the left selects the left hand. The band between holds the current hand. The yaw limit value was not read.
+- Outside deadzone aim, the hand does not change by itself.
+- A pistol swap lock toggle exists. Its effect is not in this file.
+
+### Akimbo and dual wield
+
+- N toggles akimbo. Entry needs both B92 pistols in inventory with one of them readied, and fails otherwise. The right pistol becomes the ready weapon and the left is drawn on a second weapon layer.
+- Exit restores the weapon of the hand it was entered from.
+- Akimbo clears on death, respawn, map load or unload, and when the ready weapon is not a pistol.
+- Dual wield exists only as a mode value. Its toggle prints that it is not implemented in this proof.
+- Holding Z or X and pressing a slot key sends a hand weapon request. The handler only prints it as a routing proof. Nothing is assigned.
+
+### Comparison with the Unity decisions
+
+- Legacy V toggles to the opposite hand. The Unity decision keeps V as the hand swap and adds aim mode for both weapons while it is held in akimbo.
+- Legacy hold Q or E leans and locks the matching hand. The Unity decision keeps this and adds tap to activate the weapon. The tap behavior and timings are new.
+- Legacy akimbo is a toggle on N. The Unity decision is to hold V, returning to the previous mode on release.
+- Legacy hand selection can follow the reticle side in deadzone aim. Whether that also applies in Unity is undecided.
+
+See [Input Bindings](InputBindings.html).
