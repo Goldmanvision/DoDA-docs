@@ -6,9 +6,11 @@ Status: WIP. Basis: owner statements on December 1, 2026. Nothing here is implem
 
 | Key | Action | Notes |
 | --- | --- | --- |
-| V | Hand swap, or the special weapon action in single weapon mode | What V does in dual wield and akimbo is not stated |
+| V | Swap the active hand. In single weapon mode, the special weapon action | In dual wield, V swaps the active hand |
 | C | Toggle dual wield | |
 | B | Toggle akimbo | Akimbo is a dual wield submode |
+| Q | Tap to activate the left weapon. Hold to lean left and aim the left weapon | |
+| E | Tap to activate the right weapon. Hold to lean right and aim the right weapon | |
 | TAB | Open TAPLINE | Objectives and inventory. The TAPLINE design is undecided |
 | 1 | Select equipment or weapon slot 1 | |
 | 2 | Select equipment or weapon slot 2 | |
@@ -18,11 +20,31 @@ Status: WIP. Basis: owner statements on December 1, 2026. Nothing here is implem
 | Left Ctrl | Tap to crouch | |
 | Left Ctrl, held | Go prone or hide | Same result as Z |
 
-The mouse buttons and the right mouse modes are on [Spellcasting Architecture](SpellcastingArchitecture.html). A spell hand counts as a selectable weapon, so the slot keys apply to spells as well.
+Left click fires outside akimbo, and right click aims with the deadzone aim box. In dual wield, V swaps the active hand, right click aims the active weapon and left click fires it. The akimbo mouse behavior is on [Spellcasting Architecture](SpellcastingArchitecture.html). A number key changes the active weapon. A spell hand counts as a selectable weapon, so the slot keys apply to spells as well.
+
+## Weapon slots and spell hands
+
+- The player binds the weapon slots from TAPLINE, which opens with TAB.
+- A spell from the Spellbook can be bound to a weapon slot. The number key for that slot selects the spell hand, and the spell hand wields whatever spell is bound there.
+- Example from the owner: a fire spell bound to slot 1, a pistol bound to slot 2 and an electrical spell bound to slot 3.
+- A spell hand can pair with a weapon in dual wield and in akimbo. The pairing rule for weapons is unchanged: pistols, SMGs and one-handed sawed-off shotguns.
+- Proposed, not decided: the player's data holds a slot table, and each entry is a weapon or a spell. The hands read it.
+
+## Hands and leaning
+
+- Tap Q to activate the left weapon, and tap E to activate the right weapon. V has the same function and swaps the active hand.
+- Hold Q to lean left and aim the left weapon. Hold E to lean right and aim the right weapon.
+- The player can lean in all stances. Single weapon aim mode is active while a lean is held. With only one weapon held, the player aims with that weapon whichever way they lean.
+- In dual wield, V swaps the active hand. Right click aims the active weapon, and left click fires it.
+- Outside akimbo, left click fires and right click aims with the deadzone aim box.
+- A number key changes the active weapon, in the right or the left hand. It selects whatever the player bound to that slot, a weapon or a spell.
+- Only compatible pairs can be dual wielded: pistols, SMGs and one-handed sawed-off shotguns.
+
+The weapons catalog holds a weapon type (PISTOL, SHOTGUN and SMG so far) and tags, but no dual wield field, and it has no sawed-off shotgun. The catalog is unchanged.
 
 ## Stances
 
-Crouch is a tap of Left Ctrl. Prone or hide is either Z or a held Left Ctrl. What hiding does, and where it is allowed, is not defined.
+Crouch is a tap of Left Ctrl. Prone or hide is either Z or a held Left Ctrl. Going prone can hide the player from NPC sight where crouching still leaves the player visible. Concealment comes from the height of geometry and props: a low wall may hide a crouching player, while a lower wall or an embankment may hide only a prone player. The player can lean in all stances. The heights, the NPC eye height and the sight rules are not defined.
 
 ## Proposed Unity actions
 
@@ -31,6 +53,8 @@ This is a proposal only. The action names follow the table above.
 | Action | Binding | Input type |
 | --- | --- | --- |
 | HandSwap | V | Button |
+| ActivateLeft and LeanAimLeft | Q | A tap and a hold on the same key |
+| ActivateRight and LeanAimRight | E | A tap and a hold on the same key |
 | ToggleDualWield | C | Button |
 | ToggleAkimbo | B | Button |
 | OpenTapline | TAB | Button |
@@ -39,11 +63,23 @@ This is a proposal only. The action names follow the table above.
 | ProneHide | Z | Button |
 | Crouch and ProneHide | Left Ctrl | A tap and a hold on the same key. Check the Input System package manual for tap and hold interactions |
 
+## Tap and hold timing
+
+The tap and hold timings for Left Ctrl, Q and E must be tunable in the Unity Inspector. The values are undecided. This is a proposal for how the input component exposes them.
+
+```csharp
+// Proposed. The values are set in the Inspector and are not decided.
+[SerializeField, Min(0f)] private float holdSeconds;
+[SerializeField, Min(0f)] private float tapMaxSeconds;
+```
+
 ## Open items
 
-- Z was left open as a hand input in the earlier spellcasting drafts, along with X. Z is now prone or hide, so which keys the hands use, if any, is unresolved.
-- What hiding means, and where it is allowed.
-- What V does in dual wield and akimbo.
-- The fire button outside akimbo.
-- Whether the number keys select the slot for one hand or for both.
-- Whether Left Ctrl needs a time limit to tell a tap from a hold.
+- X has no assignment. Z and X were open as hand inputs in earlier drafts, and the hands now use Q and E.
+- Obstacle heights for each stance, the NPC eye height and the sight rules.
+- What V does in akimbo.
+- Which weapon classes a spell hand can pair with. The owner said it can pair with a weapon.
+- The TAPLINE binding screen, how many slots exist, and whether bindings are kept per player.
+- How a number key picks the hand. It changes the active weapon, taken here as the weapon in the active hand.
+- The tap and hold timing values for Left Ctrl, Q and E.
+- The lean distance and angle, and whether a wall blocks a lean.

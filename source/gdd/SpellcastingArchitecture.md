@@ -249,3 +249,25 @@ Status: WIP. Documentation only. Nothing here is implemented or verified in Unit
 - Still open: the fire button outside akimbo, and whether the number keys select the slot for one hand or both.
 
 Status: WIP. Documentation only. Nothing here is implemented or verified in Unity.
+
+## Owner decisions, December 1, 2026 (hands and mouse)
+
+- The hands use Q and E. Tap Q activates the left weapon, and tap E activates the right weapon. V has the same function and swaps the active hand. Hold Q to lean left and aim the left weapon, and hold E to lean right and aim the right weapon.
+- In dual wield, V swaps the active hand, right click aims the active weapon and left click fires it.
+- Outside akimbo, left click fires and right click aims with the deadzone aim box.
+- A number key changes the active weapon. Only compatible pairs can be dual wielded: pistols, SMGs and one-handed sawed-off shotguns.
+- These answer the earlier open items for the fire button outside akimbo and for the Z and X hand inputs. Z is now prone or hide. See [Input Bindings](InputBindings.html).
+- Still open: whether a spell hand can be paired with a weapon in dual wield or akimbo, the tap and hold timing, and how a lean combines with the aim box.
+
+Status: WIP. Documentation only. Nothing here is implemented or verified in Unity.
+
+## Owner decisions, December 1, 2026 (slots, lean and cover)
+
+- The player binds the weapon slots from TAPLINE. A Spellbook spell can be bound to a weapon slot, and that slot's number key selects the spell hand, which wields the bound spell. For example, a fire spell in slot 1, a pistol in slot 2 and an electrical spell in slot 3.
+- A spell hand can pair with a weapon in dual wield and in akimbo.
+- The player can lean in all stances. Single weapon aim mode is active while a lean is held. With one weapon held, the player aims with it whichever way they lean.
+- The tap and hold timings must be tunable in the Unity Inspector.
+- Proposed, not decided: the slot bindings live in a slot table in the player's data. The spell chosen for a hand is still runtime hand state and is not a field on the authored spell record.
+- Still open: which weapon classes a spell hand can pair with, how many slots exist, and the TAPLINE binding screen. See [Input Bindings](InputBindings.html).
+
+Status: WIP. Documentation only. Nothing here is implemented or verified in Unity.
