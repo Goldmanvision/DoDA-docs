@@ -1,0 +1,59 @@
+/*
+  DoDA Doc Reader hotkeys. The Reader reads this file on load, when the window regains focus,
+  and when you press the reload key. Edit and save it; the Reader picks up the change.
+  This file allows comments. If it cannot be read, the Reader keeps the last good keys.
+
+  toolbarOrder lists one key per toolbar button, left to right: slot 1 is the first button.
+  Leave an entry as an empty text value to give a slot no key.
+  toggleKey turns hotkeys on or off and still works while they are off.
+  helpKey opens the key panel. reloadKey re-reads this file.
+  numpadAliases lets the number pad digits act like the top-row digits.
+  pillPosition is bottom-left, bottom-right, top-left, top-right or hidden.
+  Keys are ignored while you type in a text box, and while Ctrl, Alt, Shift or Win are held.
+  A key can be used only once in this file.
+
+  KEY CODE REFERENCE - Windows, Edge/Chromium.
+   Letters:         KeyA KeyB KeyC KeyD KeyE KeyF KeyG KeyH KeyI KeyJ KeyK KeyL KeyM
+                    KeyN KeyO KeyP KeyQ KeyR KeyS KeyT KeyU KeyV KeyW KeyX KeyY KeyZ
+   Number row:      Backquote Digit1 Digit2 Digit3 Digit4 Digit5 Digit6 Digit7 Digit8 Digit9 Digit0
+                    Minus Equal Backspace
+   Punctuation:     BracketLeft BracketRight Backslash Semicolon Quote Comma Period Slash
+   Whitespace:      Tab Enter Space
+   Function row:    Escape F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12
+   Extended F-keys: F13 F14 F15 F16 F17 F18 F19 F20 F21 F22 F23 F24
+   Modifiers:       ShiftLeft ShiftRight ControlLeft ControlRight AltLeft AltRight
+                    MetaLeft MetaRight ContextMenu CapsLock
+   Navigation:      Insert Delete Home End PageUp PageDown ArrowUp ArrowDown ArrowLeft ArrowRight
+   System keys:     PrintScreen ScrollLock Pause NumLock
+   Number pad:      Numpad0 Numpad1 Numpad2 Numpad3 Numpad4 Numpad5 Numpad6 Numpad7 Numpad8 Numpad9
+                    NumpadAdd NumpadSubtract NumpadMultiply NumpadDivide NumpadDecimal
+                    NumpadEnter NumpadEqual NumpadComma
+   ISO and JIS:     IntlBackslash IntlRo IntlYen KanaMode Convert NonConvert Lang1 Lang2
+   Media keys:      MediaPlayPause MediaStop MediaTrackNext MediaTrackPrevious
+                    AudioVolumeMute AudioVolumeUp AudioVolumeDown
+   Browser keys:    BrowserBack BrowserForward BrowserRefresh BrowserStop
+                    BrowserSearch BrowserFavorites BrowserHome LaunchMail LaunchApp1 LaunchApp2
+  Notes: Digit and Numpad keys are different codes. The browser may keep Ctrl combinations, F5, F11,
+  F12 and the browser and media keys. Edge cannot see PrintScreen. Escape cannot be assigned.
+*/
+{
+  // controls: header puts the Hotkeys buttons on the top toolbar, corner uses a floating pair, hidden removes them.
+  "controls": "header",
+  // submenuOrder: hold Shift and press these keys to use the 1st to 5th button of the open menu (for example the read aloud controls).
+  "submenuOrder": ["Digit1", "Digit2", "Digit3", "Digit4", "Digit5"],
+  // sliderDownKeys and sliderUpKeys: lower or raise the open slider (auto-scroll speed, text size).
+  "sliderDownKeys": ["ArrowLeft", "BracketLeft"],
+  "sliderUpKeys": ["ArrowRight", "BracketRight"],
+  // persistentSubmenu: a menu whose Shift+key hotkeys keep working while it is collapsed (the read aloud panel). Use an empty text value to turn this off.
+  "persistentSubmenu": ".ra-panel",
+  "enabled": true,
+  "toggleKey": "Backquote",
+  "helpKey": "Slash",
+  "reloadKey": "Backslash",
+  "numpadAliases": true,
+  "showBadges": true,
+  "allowRepeat": false,
+  "pillPosition": "bottom-left",
+  "toolbars": [".reader-bar", ".viewer-bar"],
+  "toolbarOrder": ["Digit1", "Digit2", "Digit3", "Digit4", "Digit5", "Digit6", "Digit7", "Digit8", "Digit9", "Digit0", "Minus", "Equal"]
+}

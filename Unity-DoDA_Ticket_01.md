@@ -2,7 +2,7 @@
 
 Date approved: November 23, 2026
 Status: APPROVED / SCOPE LOCKED (scope variance noted, pending review; see Scope variance below)
-Implementation: Slice 1 (items 1-3) installed in Unity-DoDA and committed locally in 9f118ad1cf3b with Tickets 02 and 03 (NA-211), not pushed; items 4-5 have no recorded work or evidence (see Status correction)
+Implementation: Slice 1 (items 1-3) installed in Unity-DoDA and committed with Tickets 02 and 03 as d889ef4aad22 (NA-211, hash corrected in NA-214), pushed to GitHub; items 4-5 have no recorded work or evidence (see Status correction)
 Acceptance: Editor checks for items 1-3 user-reported as passed (scope variant); sprite, standalone and acceptance review pending
 
 ## Deliverable
@@ -84,7 +84,7 @@ Recorded November 26, 2026 (register records NA-200 and NA-201).
 
 Recorded November 26, 2026 (register record NA-212).
 
-- Implementation is not paused. Slice 1 (items 1-3) is installed and committed locally as 9f118ad1cf3b on main with Tickets 02 and 03 (NA-211). It is not pushed.
+- Implementation is not paused. Slice 1 (items 1-3) is installed and committed on main as d889ef4aad22 with Tickets 02 and 03 (NA-211; the original hash 9f118ad1cf3b was replaced when Git LFS was removed, NA-214). It was pushed to GitHub on November 27, 2026.
 - Tickets 02 and 03 were accepted separately. Ticket 01 acceptance has not been reviewed and is not established here.
 - Item 4 (sprite import recipe) and item 5 (standalone verification) have no recorded work or evidence under this ticket. Windows build results recorded for Ticket 02 are not credited to Ticket 01 without review.
 - The reticle clamp and fixed-camera checklist item remains untested as written, because of the scope variance recorded above.

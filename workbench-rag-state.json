@@ -1,0 +1,332 @@
+{
+    "schemaVersion":  1,
+    "checkpointId":  "0d67a91e37ae4643bbbe8959a4c9d8a5",
+    "sourceDirectory":  "E:\\Dev\\doda-core\\data_authoring\\source",
+    "captureBranch":  "feature/workbench-data-bridge",
+    "captureHead":  "11409f9815821851940ea36845e91e2b3a13343f",
+    "inventoriedCount":  64,
+    "reviewedFiles":  [
+                          {
+                              "name":  "authored_missions.csv",
+                              "sha256":  "386CA6D3C75C2E3B7B37E3D35ABD7B52AF52A1794CE0D8538390BDDF683A798D",
+                              "dataRows":  1
+                          },
+                          {
+                              "name":  "authored_mission_objectives.csv",
+                              "sha256":  "A6B8D718A91F42553F98AE6F0C7B7B201264D0333ECEBC71B56D23A381E80681",
+                              "dataRows":  0
+                          },
+                          {
+                              "name":  "mission_tier_requirements.csv",
+                              "sha256":  "089028C084CB602B800DA9EF3479B070AC40C8F203200143AF0030FE5C9F1E31",
+                              "dataRows":  2
+                          },
+                          {
+                              "name":  "mission_tiers.csv",
+                              "sha256":  "0163DE752373E6C1883FFEB47134273DCFC9441CD00E94F8CB5974ECBE6FD6FB",
+                              "dataRows":  6
+                          },
+                          {
+                              "name":  "plot_milestones.csv",
+                              "sha256":  "8E3801E41E12DB5CA2630BED8A45DBE3351ACBCA5636E8DE3F06B46F5729DB94",
+                              "dataRows":  2
+                          },
+                          {
+                              "name":  "upgrades.csv",
+                              "sha256":  "57E851A6E930A7752AF6486164013798A6B9638AE1C7C515168D4FECEAE8DC89",
+                              "dataRows":  0
+                          },
+                          {
+                              "name":  "department_tracks.csv",
+                              "sha256":  "19D3E67C58C6A7CCF21EB77DB057333BB380D9C260779636580F8BF06C5B0E73",
+                              "dataRows":  6
+                          },
+                          {
+                              "name":  "plot_items.csv",
+                              "sha256":  "D425E753F2E6EE99EA0AA8E2DE7C27B10C41EF83B49D01E28EE718BBBAD9B5F5",
+                              "dataRows":  1
+                          },
+                          {
+                              "name":  "territories.csv",
+                              "sha256":  "43CB38CE560002C4FB9A3861C3ED4982AFE4DF69937149041ED75CCD7E7439D5",
+                              "dataRows":  4
+                          },
+                          {
+                              "name":  "maps.csv",
+                              "sha256":  "6A09513784E25701C6698F4A5CE2F4EB2AD31C499B5080EAE807472D9CCEFFB4",
+                              "dataRows":  4
+                          },
+                          {
+                              "name":  "map_formats.csv",
+                              "sha256":  "1D5A5F1A59114F759A573924BE80EC1A3D330A5594D51A50072EDCB53A0CABAB",
+                              "dataRows":  6
+                          },
+                          {
+                              "name":  "greater_territories.csv",
+                              "sha256":  "649B649FB5384D4C9F7FCA980E81023B05B7F64363033D853BA008D58558E473",
+                              "dataRows":  6
+                          },
+                          {
+                              "name":  "greater_territory_tags.csv",
+                              "sha256":  "BFAE10EDF3B678A8300E0678D181000F0508608F2939F0F9AA327063FBA68C7F",
+                              "dataRows":  20
+                          },
+                          {
+                              "name":  "greater_territory_tag_links.csv",
+                              "sha256":  "FDC35F6AB8543E24589BBED466CA3B2AAECF21DF0472100C6FDC3192ED3D35CF",
+                              "dataRows":  27
+                          },
+                          {
+                              "name":  "territory_settings.csv",
+                              "sha256":  "EE6CBC33490E93A5CD4E7E8C3B9151A5FC9096CC5A9FF8290985809105246C79",
+                              "dataRows":  14
+                          },
+                          {
+                              "name":  "enum_catalog.csv",
+                              "sha256":  "E981A5243EE973C9F6C3E2FCDBCA7DD017F06CA84C0C3B2374C11E131532E6AD",
+                              "dataRows":  27
+                          },
+                          {
+                              "name":  "qualification_catalog.csv",
+                              "sha256":  "4310980996E37628C20F94B54B5888147DA250B99879BA21861C63A9F6C55DD3",
+                              "dataRows":  4
+                          },
+                          {
+                              "name":  "training_catalog.csv",
+                              "sha256":  "8C8DCD08FD98B5123C0761DFF277525C0062D4EEB3FC9BD0BBD022E25F00E05C",
+                              "dataRows":  9
+                          },
+                          {
+                              "name":  "task_templates.csv",
+                              "sha256":  "4A942B252627A46B22941A7AF675A9007F2E9A5160B9AAA9C76645A42A9248F8",
+                              "dataRows":  13
+                          },
+                          {
+                              "name":  "task_staffing_rules.csv",
+                              "sha256":  "C984B66A46ABFC9ACD8B090B185FD4405DAFA3C1A0179616C59D2EB5FA7A4F35",
+                              "dataRows":  13
+                          },
+                          {
+                              "name":  "task_prerequisites.csv",
+                              "sha256":  "1C79E6E8EB41E21F5FA6C43B7E67056CB59A9BCE4F560B78D352830BD1E163CF",
+                              "dataRows":  3
+                          },
+                          {
+                              "name":  "vehicle_types.csv",
+                              "sha256":  "C738588DFF81934E7B978ED0A9D8D8F5DC89BABBCA976AB295F3404EA499E673",
+                              "dataRows":  2
+                          },
+                          {
+                              "name":  "weapons.csv",
+                              "sha256":  "E16990808AEFA674DCF1BBAE04386AE2C40E495167A3D2DDCE875AB20B585FFB",
+                              "dataRows":  3
+                          },
+                          {
+                              "name":  "collection_receptacles.csv",
+                              "sha256":  "9B4C4DCAEACCA5036E969BCF5C59081854C4ED00554F18CB05791A72FBBFAE14",
+                              "dataRows":  2
+                          },
+                          {
+                              "name":  "collection_models.csv",
+                              "sha256":  "8976A44A7841C252B5E1703E511A2A23F61E42065BE6245085E968F1FF183A2F",
+                              "dataRows":  3
+                          },
+                          {
+                              "name":  "collection_device_types.csv",
+                              "sha256":  "2C2702DC034FDED42BD070B09CAFD8023FAEA10AE0E3E2C533BDA381F5F3A30E",
+                              "dataRows":  1
+                          },
+                          {
+                              "name":  "evidence_type_instances.csv",
+                              "sha256":  "C6E18C9A1E0B79AB7A873B546BA022C0E9615677C49DE59925D71C2FE5283650",
+                              "dataRows":  12
+                          },
+                          {
+                              "name":  "resources.csv",
+                              "sha256":  "64316E1B8095CD65DD47F52F00B0F8DFE1BF73CFA1B8DD2DFB3574EF9B9877EC",
+                              "dataRows":  15
+                          },
+                          {
+                              "name":  "task_template_flows.csv",
+                              "sha256":  "DD377548BEF22B4504712833C023C754F1FE1CF786719052B0F65A86559B5676",
+                              "dataRows":  44
+                          },
+                          {
+                              "name":  "hostiles.csv",
+                              "sha256":  "FB525309BE66B754D453E9FD3AAB268C0D2245ECDD86B7D9AB3D47A998374F90",
+                              "dataRows":  4
+                          },
+                          {
+                              "name":  "metrics.csv",
+                              "sha256":  "09BDC0A244BBFD238710328CB7D9A9E1140042CEEEEC1F984383251AC6E8B7BC",
+                              "dataRows":  5
+                          },
+                          {
+                              "name":  "metric_tiers.csv",
+                              "sha256":  "C70036F74E1B3E9161E0FBA1697C6AB0ED27F9A2F74DE6E4F98A3B716FC9DA26",
+                              "dataRows":  20
+                          },
+                          {
+                              "name":  "flavor_text.csv",
+                              "sha256":  "89D1684320406ECF2DE93F58B02FBD71F125C808152CAC9D3A2FA1F55B6C4B68",
+                              "dataRows":  20
+                          },
+                          {
+                              "name":  "congressional_support_inputs.csv",
+                              "sha256":  "CF3743F3DB9422611EC368F87815822FAB9154558C6EBCA94610A0610DA1D420",
+                              "dataRows":  3
+                          },
+                          {
+                              "name":  "congressional_support_levels.csv",
+                              "sha256":  "8FB3DD4672868D3A4248A6ED64C21A3BC67092EF26BF27343A469FF69A713407",
+                              "dataRows":  5
+                          },
+                          {
+                              "name":  "capabilities.csv",
+                              "sha256":  "5989BA3EB460E6B62AC7F30DE8A2BE50AA55F0DEB8D27624DC4CC00D9EE70A6A",
+                              "dataRows":  6
+                          },
+                          {
+                              "name":  "capability_staffing_rules.csv",
+                              "sha256":  "6424B41E3697230C88773C9A4C653D19B214F7FA3D111A3B731F409A028DA35F",
+                              "dataRows":  4
+                          },
+                          {
+                              "name":  "facilities.csv",
+                              "sha256":  "73DDC9AEDE7D8060557F3391384E20DE674A0395FB436E5B12A88E8D3A0605AE",
+                              "dataRows":  6
+                          },
+                          {
+                              "name":  "facility_capabilities.csv",
+                              "sha256":  "F3D3F1D24C2C8CFC3893C77F13BCACC35D51A628C6EFFDED8CFE301E20B9959F",
+                              "dataRows":  2
+                          },
+                          {
+                              "name":  "facility_capability_staffing_overrides.csv",
+                              "sha256":  "913DC4545FE704D1546CDD9CE6F4E28BCC2C472682C351AF6DA38374B7851399",
+                              "dataRows":  3
+                          },
+                          {
+                              "name":  "care_services.csv",
+                              "sha256":  "E41724D03DFA0A93AD84DB70710DC2ACF1140A81A5C6DFB3D0D227B217152FB7",
+                              "dataRows":  8
+                          },
+                          {
+                              "name":  "care_service_locations.csv",
+                              "sha256":  "6497BE40B0F10CE5D276EA951ACF989F429DCE5FDDEA4DEF80E8EBF4C32D2C20",
+                              "dataRows":  8
+                          },
+                          {
+                              "name":  "care_location_features.csv",
+                              "sha256":  "ABAE533E9F234040DBE11DC23D973738EFA06B97A65899C8A6153D22D8EAFB25",
+                              "dataRows":  3
+                          },
+                          {
+                              "name":  "personal_care_features.csv",
+                              "sha256":  "FE4762DA2E5EC1EE7CA39E54A1D42410B310893230DF534C893FE4EE54983CDF",
+                              "dataRows":  5
+                          },
+                          {
+                              "name":  "personal_care_place_types.csv",
+                              "sha256":  "DE8E27E5A6C6D28E935366262717F62EB423FD8DCD6081B0F68C206AB456F2F3",
+                              "dataRows":  20
+                          },
+                          {
+                              "name":  "personal_care_place_type_features.csv",
+                              "sha256":  "8A3431BF30A624961E736C335754F3C3E0BBA2F3B2C631D4B5F0ABFBEC33107A",
+                              "dataRows":  26
+                          },
+                          {
+                              "name":  "personal_care_locations.csv",
+                              "sha256":  "894FB628280DE00F97EC7910803EDBD4F03CD13960090F5DC104EE6D4472FC50",
+                              "dataRows":  8
+                          },
+                          {
+                              "name":  "personal_care_actions.csv",
+                              "sha256":  "E688FA6BBA951713739719F5AC713C48E80670CD755D1E1B827CCF8CAE22902D",
+                              "dataRows":  4
+                          },
+                          {
+                              "name":  "personal_care_during_care.csv",
+                              "sha256":  "D040B56F24E67864EBC01549255D0BD444DC1B6880195AE5DDB7716A2FCAFE37",
+                              "dataRows":  2
+                          },
+                          {
+                              "name":  "personal_care_trainings.csv",
+                              "sha256":  "A8061EBA28CA02520ECD4A37E10A682FC4A0AAA8625B5BF286D43AA7B96E7BF6",
+                              "dataRows":  7
+                          },
+                          {
+                              "name":  "personnel_traits.csv",
+                              "sha256":  "1CE181E76494B0584B36F6A10EE8D795D809C5755A6D4724A73CD7A6497191C1",
+                              "dataRows":  3
+                          },
+                          {
+                              "name":  "sobriety_settings.csv",
+                              "sha256":  "C3A9E19449BCC6BF8FABD4AA7E6EC4CDEBA205625F910F64B1198AA0E904F415",
+                              "dataRows":  2
+                          },
+                          {
+                              "name":  "sobriety_shift_rules.csv",
+                              "sha256":  "3A63C11D1E2E9CD78DD108AC6D90A2CCF2EC28BDCD2E96B5EFC315793C8A2FE0",
+                              "dataRows":  3
+                          },
+                          {
+                              "name":  "sobriety_stages.csv",
+                              "sha256":  "864351B5510CA2ED426879E4DCA58C0693EBFA6AB89B964DF7D9CB0B8008371D",
+                              "dataRows":  4
+                          },
+                          {
+                              "name":  "time_settings.csv",
+                              "sha256":  "DD1FAC5AEB92F11E333F587968A82B005E369A2E51AD2DD6BEC1D425DFF715A7",
+                              "dataRows":  7
+                          },
+                          {
+                              "name":  "condition_stats.csv",
+                              "sha256":  "AA6A3AC7CE735CA9D50DAEFFF8771E03B22BA389965CD53DF0811B69B62FEBE4",
+                              "dataRows":  10
+                          },
+                          {
+                              "name":  "condition_bands.csv",
+                              "sha256":  "AB5163E258B051AF6319A9A9C7058D4294EC667D2984E2C39642CF641C46741F",
+                              "dataRows":  35
+                          },
+                          {
+                              "name":  "effect_levels.csv",
+                              "sha256":  "2C0A2F6C19391D38BB3B03FF7EA3C9D04218845BB4171B462A6982CFBF8EF38E",
+                              "dataRows":  49
+                          },
+                          {
+                              "name":  "recreation_activities.csv",
+                              "sha256":  "43DAB24C27E9BB9D6EBC9829DE7449E5687D332668C78474E86085167256BD46",
+                              "dataRows":  52
+                          },
+                          {
+                              "name":  "book_titles.csv",
+                              "sha256":  "56173D3A2C0682710AEFECD6A55E1719173FD654A2F88B321A9D0DF38ABFB772",
+                              "dataRows":  23
+                          },
+                          {
+                              "name":  "equipment_families.csv",
+                              "sha256":  "25AAF67A737AA64A38A0CEE2F263D7B9E535236FEB48D6CCA112A25D79FB2AB6",
+                              "dataRows":  11
+                          },
+                          {
+                              "name":  "equipment_models.csv",
+                              "sha256":  "E5FDB60543E2A78C5EC0178A2551B469FB2B6802B7AE5EC02C73044CC3682AB5",
+                              "dataRows":  13
+                          },
+                          {
+                              "name":  "network_tiers.csv",
+                              "sha256":  "AECC3A7DD0A2666ED50AA899D45D738DC04819AB3C59D91F28CF2CE65D99F685",
+                              "dataRows":  5
+                          },
+                          {
+                              "name":  "network_hardware_models.csv",
+                              "sha256":  "8B8A66D3A8C13DEF9AF3EC9517D7E116A83F8AB423A4A9D82E657E349017E256",
+                              "dataRows":  10
+                          }
+                      ],
+    "nextTask":  "Findings exported 2026-11-30 (Markdown page, register, generated HTML). Await user direction.",
+    "findingsExport":  "Exported 2026-11-30: source/workbench-data-review.md; records/workbench-data-review-register.csv (73 records); pages/workbench-data-review.html (generated)."
+}

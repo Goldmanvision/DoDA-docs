@@ -19,18 +19,27 @@
     return location.origin + p;
   }
   function designToc() {
+    function node(p) {
+      var n = { title: p.title, link: new URL(p.href, location.href).href };
+      var kids = asArr(p.pages).map(node);
+      if (kids.length) { n.children = kids; }
+      return n;
+    }
     var secs = [];
     asArr(designData && designData.sections).forEach(function (s) {
-      var kids = asArr(s.pages).map(function (p) { return { title: p.title, link: new URL(p.href, location.href).href }; });
-      secs.push({ title: s.title, children: kids });
+      secs.push({ title: s.title, children: asArr(s.pages).map(node) });
     });
     return { children: secs };
   }
   function designStep(d) {
     var seq = [];
-    asArr(designData && designData.sections).forEach(function (s) {
-      asArr(s.pages).forEach(function (p) { if (p.seq) { seq.push({ title: p.title, href: new URL(p.href, location.href).href }); } });
-    });
+    function walkPages(list) {
+      asArr(list).forEach(function (p) {
+        if (p.seq) { seq.push({ title: p.title, href: new URL(p.href, location.href).href }); }
+        walkPages(p.pages);
+      });
+    }
+    asArr(designData && designData.sections).forEach(function (s) { walkPages(s.pages); });
     var cur = designCurrent(), at = -1;
     for (var i = 0; i < seq.length; i++) { if (seq[i].href === cur) { at = i; break; } }
     var to = at + d;
@@ -657,8 +666,46 @@
         b.title = 'No ' + label.toLowerCase() + ' page';
       }
     }
-    wireNav(prev, prevLink, 'Previous');
-    wireNav(next, nextLink, 'Next');
+    // DoDA: Ticket Hub toolbar navigation
+    var ticketForm = main.querySelector('#ticket-form');
+    var ticketInput = ticketForm && ticketForm.querySelector('#ticket-number');
+    if (ticketInput && window.DODA_TICKETS) {
+      var ticketData = window.DODA_TICKETS;
+      var ticketKeys = Object.keys(ticketData).filter(function (key) {
+        return /^\d+$/.test(key);
+      }).sort(function (a, b) { return Number(a) - Number(b); });
+
+      function ticketNeighbor(direction) {
+        var number = parseInt(String(ticketInput.value).replace(/\D/g, ''), 10);
+        var index = ticketKeys.indexOf(String(number));
+        return index < 0 ? null : (ticketKeys[index + direction] || null);
+      }
+
+      function syncTicketArrows() {
+        var before = ticketNeighbor(-1);
+        var after = ticketNeighbor(1);
+        prev.disabled = before === null;
+        next.disabled = after === null;
+        prev.title = before === null ? 'No previous ticket' : 'Previous: ' + ticketData[before].title;
+        next.title = after === null ? 'No next ticket' : 'Next: ' + ticketData[after].title;
+      }
+
+      function moveTicket(direction) {
+        var key = ticketNeighbor(direction);
+        if (key === null) { return; }
+        ticketInput.value = key;
+        ticketInput.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+
+      prev.addEventListener('click', function () { moveTicket(-1); });
+      next.addEventListener('click', function () { moveTicket(1); });
+      ticketInput.addEventListener('input', syncTicketArrows);
+      ticketForm.addEventListener('submit', syncTicketArrows);
+      syncTicketArrows();
+    } else {
+      wireNav(prev, prevLink, 'Previous');
+      wireNav(next, nextLink, 'Next');
+    }
     navWired = true;
 
     var tocBox = document.querySelector('nav.toc');

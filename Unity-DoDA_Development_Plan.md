@@ -1,7 +1,7 @@
 # Unity-DoDA Development Plan
 
 Date: November 23, 2026
-Status: Reviewed planning baseline. Ticket 01 explicitly approved and scope-locked; later tickets remain proposed.
+Status: Historical planning baseline. See [Ticket Hub](tickets.html) for current ticket numbering, scope, implementation, and acceptance. The historical proposals below do not assign current ticket numbers.
 
 ## Objective
 
@@ -30,7 +30,7 @@ Acceptance: reviewed project files identified and baseline scene still opens and
 
 ## Ticket 01 - Test room, free aim, and sprite import
 
-Status: APPROVED / SCOPE LOCKED. Implementation not started; acceptance not tested.
+Status: Scope approved. Items 1-3 were implemented with a recorded scope variance; items 4-5 and final acceptance remain open. See Ticket 01 in Ticket Hub for the evidence and limitations.
 
 Deliver a separate test scene with movement and wall collision, bounded independent reticle movement, temporary field/UI input switching, and a documented sprite import recipe. Leave SampleScene unchanged. Verify both Editor Play Mode and a Windows x64 Mono standalone build.
 
@@ -38,13 +38,13 @@ Reticle behavior: clamp at the boundary without camera rotation. This is a test 
 
 The accompanying Ticket 01 document contains the locked acceptance criteria and exclusions.
 
-## Ticket 02 - Read-only FOIMS-X (proposed)
+## Historical proposal - Read-only FOIMS-X (formerly labeled Ticket 02)
 
 Display one facility, two personnel records, and one task template from a small fixture with stable IDs. Distinguish authored definitions from live state. Provide explicit empty and unavailable states. Replace the temporary input toggle with the real panel.
 
 Acceptance: panel opens and closes, each record is inspectable, input ownership remains exclusive, and unavailable data cannot be mistaken for a populated live record. No assignment or time advancement yet.
 
-## Ticket 03 - One persistent task (proposed)
+## Historical proposal - One persistent task (formerly labeled Ticket 03)
 
 Add an explicit assignment command, manual simulation time advancement, and one completion result. The simulation owns eligibility and mutations; FOIMS-X presents state and submits commands rather than directly editing authoritative records.
 
@@ -56,7 +56,7 @@ Acceptance:
 
 Proposed fixture: one facility offering Signal Review, one qualified person, and one unqualified person. Names, durations, and final content remain undecided.
 
-## Ticket 04 - Bounded Workbench import (proposed)
+## Historical proposal - Bounded Workbench import (formerly labeled Ticket 04)
 
 Replace the hand-authored definition fixture with a validated subset of a Workbench export. Inspect the current export contract before choosing field mappings. Import only the IDs and fields consumed by the prototype. Keep authored definitions separate from runtime saves. No authoring write-back or unapproved schema changes.
 

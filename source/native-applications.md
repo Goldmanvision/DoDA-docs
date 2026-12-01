@@ -3020,3 +3020,43 @@ The user directed that the Unity project, the companion apps and the documentati
 - Repo names, visibility and .gitignore rules for the documentation, Reader companion and feasibility repos are undecided.
 - The first docs commit does not include this record, so the docs repo has uncommitted changes.
 - doda-core uncommitted entries and tracked temp_push and backups folders are unreviewed.
+
+## Repository project and hash corrections - November 27, 2026 15:09
+
+Record NA-214 in [the structured register](../records/native-application-register.csv).
+
+All four repos are on GitHub and public, by the user's decision, and each remote main was verified against the local HEAD.
+
+| Repo | Remote main |
+|---|---|
+| Unity-DoDA | d889ef4aad22 |
+| DoDA-docs | 86780d17000d (NA-213 record) |
+| PerplexityReaderCompanion | f2b3ccf25ff2 |
+| DoDA-Native-Feasibility | 53d33c897989 |
+
+### Unity-DoDA hash correction
+
+The first push failed because GitHub rejected an LFS upload (account LFS budget exceeded). The only LFS file was Assets/TutorialInfo/Icons/URP.png. LFS was removed from the repo before the first push, which replaced root 9dd64352349c with 2c2487c95ac2 and 9f118ad1cf3b with d889ef4aad22. Only .gitattributes and URP.png differ. The NA-211 record and the Ticket 01, 02 and 03 pages were corrected; NA-211 stays as the original record. The Ticket 03 page previously listed the wrong companion tickets and was fixed.
+
+### Limitations and unresolved questions
+
+- Public histories cannot be withdrawn by a later commit; the local user name appears in tracked paths in two repos.
+- Secret scans were pattern based. The LFS budget cause was not established.
+- The 17 excluded Unity entries, doda-core uncommitted files and Ticket 01 acceptance remain open decisions.
+- This record is not yet committed or pushed to the DoDA-docs repo.
+
+## Ticket proposals and design decisions - November 29, 2026 16:36
+
+Records NA-215 to NA-220. Everything below is a proposal or a user statement; no ticket is approved and no scope is locked.
+
+### Proposed ticket order
+
+Tickets 04 to 12 are numbered by proposed completion order: 04 GDD framework and page template, 05 GDD one-page design, 06 built prototype as design, 07 repository housekeeping, 08 Ticket 01 closeout, 09 simulation and FOIMS-X design, 10 CSV schema import definition, 11 tick-based game clock, 12 FOIMS-X catalog navigation. Tickets 09 to 12 are provisional.
+
+### Recorded user decisions
+
+The player assigns recruited field agents and analysts. A dead player reloads a save or checkpoint, while a dead agent or analyst stays inactive unless resurrected through magic. Attire is not built: undercover blends in, assault always makes enemies hostile on-site, and official attire is mixed. Evidence collection is not relevant to the first mission. The strategic clock runs at normal speed in the field and FOIMS-X is accelerated, with colony-sim style multiplier controls. A mission resolves when its primary objectives are fulfilled. Enemies are not designed. The base rate of one real second per game minute is a provisional default and must be adjustable at runtime.
+
+### Limitations and unresolved questions
+
+The user answer numbered 6 is not recorded because its question is not visible. Speed values, restore and alert behavior, secondary objectives, failure conditions, assignment flow, save design and the Development Plan numbering mismatch remain open. The Development Plan and GDD pages were not edited.

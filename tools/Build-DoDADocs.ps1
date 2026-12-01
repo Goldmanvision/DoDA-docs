@@ -94,6 +94,16 @@ function ConvertTo-JsStr([string]$s) {
     return '"' + $t + '"'
 }
 
+function New-PageNodeJson($Entry, [string]$P) {
+    $kids = New-Object 'System.Collections.Generic.List[string]'
+    foreach ($c in @($Nav.pages)) {
+        if ($c.PSObject.Properties['parent'] -and [string]$c.parent -eq [string]$Entry.id) { $kids.Add((New-PageNodeJson $c $P)) }
+    }
+    $json = '{"title":' + (ConvertTo-JsStr ([string]$Entry.title)) + ',"href":' + (ConvertTo-JsStr ($P + [string]$Entry.output)) + ',"seq":true'
+    if ($kids.Count -gt 0) { $json += ',"pages":[' + ($kids.ToArray() -join ',') + ']' }
+    return $json + '}'
+}
+
 function New-DesignPagesJson([string]$P) {
     $byId = @{}
     foreach ($e in @($Nav.pages)) { $byId[[string]$e.id] = $e }
@@ -106,7 +116,7 @@ function New-DesignPagesJson([string]$P) {
         foreach ($id in @($c.pages)) {
             if ($byId.ContainsKey([string]$id)) {
                 $pg2 = $byId[[string]$id]
-                $items.Add('{"title":' + (ConvertTo-JsStr ([string]$pg2.title)) + ',"href":' + (ConvertTo-JsStr ($P + [string]$pg2.output)) + ',"seq":true}')
+                $items.Add((New-PageNodeJson $pg2 $P))
             }
         }
         $secParts.Add('{"title":' + (ConvertTo-JsStr ([string]$c.name)) + ',"pages":[' + ($items.ToArray() -join ',') + ']}')
@@ -124,6 +134,27 @@ function New-DesignPagesJson([string]$P) {
     return '<script type="application/json" id="doda-pages">{"sections":[' + ($secParts.ToArray() -join ',') + ']}</script>'
 }
 
+function Get-CrumbHtml($Page, [string]$P) {
+    $parts = New-Object 'System.Collections.Generic.List[string]'
+    $parts.Add('<a href="' + $P + 'index.html">Home</a>')
+    $ancestors = New-Object 'System.Collections.Generic.List[object]'
+    $cur = $Page
+    for ($g = 0; $g -lt 12; $g++) {
+        $pv = ''
+        if ($cur.PSObject.Properties['Parent']) { $pv = [string]$cur.Parent }
+        if (-not $pv -or -not $ById.ContainsKey($pv)) { break }
+        $cur = $ById[$pv]
+        $ancestors.Insert(0, $cur)
+    }
+    $topId = [string]$Page.Id
+    if ($ancestors.Count -gt 0) { $topId = [string]$ancestors[0].Id }
+    foreach ($cat in @($Nav.categories)) {
+        if (@($cat.pages | ForEach-Object { [string]$_ }) -contains $topId) { $parts.Add((Escape-Html ([string]$cat.name))); break }
+    }
+    foreach ($a in $ancestors) { $parts.Add('<a href="' + $P + $a.Output + '">' + (Escape-Html $a.Title) + '</a>') }
+    $parts.Add((Escape-Html $Page.Title))
+    return ($parts -join ' / ')
+}
 function New-PageHtml($Page, [string]$Body, [string]$Toc, [string]$Note, [string]$Extra) {
     $P = '../' * ($Page.Output.Split('/').Count - 1)
     $layout = 'layout no-toc'
@@ -134,6 +165,7 @@ function New-PageHtml($Page, [string]$Body, [string]$Toc, [string]$Note, [string
         $tocBlock = '<details class="toc-top"><summary>On this page</summary>' + $tocInner + '</details>'
     }
     $crumb = '<a href="' + $P + 'index.html">Home</a> / ' + (Escape-Html $Page.Title)
+    if ($Page.PSObject.Properties['Parent'] -and [string]$Page.Parent) { $crumb = Get-CrumbHtml $Page $P }
     if ($Page.Output -eq 'index.html') { $crumb = (Escape-Html $Page.Title) }
     $h = New-Object 'System.Collections.Generic.List[string]'
     $h.Add('<!DOCTYPE html>')
@@ -145,13 +177,16 @@ function New-PageHtml($Page, [string]$Body, [string]$Toc, [string]$Note, [string
     $h.Add('<title>' + (Escape-Html $Page.Title) + ' - ' + (Escape-Html $SiteTitle) + '</title>')
     $h.Add('<link rel="stylesheet" href="' + $P + 'assets/site.css">')
     $h.Add('<link rel="stylesheet" href="' + $P + 'assets/theme-dos.css">')
+    $h.Add('<link rel="stylesheet" href="' + $P + 'assets/gdd.css">')
     $h.Add('<script src="' + $P + 'assets/site.js"></script>')
+    $h.Add('<script src="' + $P + 'assets/hotkeys.js"></script>')
     $h.Add('</head>')
     $bodyTag = '<body class="doc-page">'
     $h.Add($bodyTag)
     $h.Add('<header class="top"><a class="brand" href="' + $P + 'index.html">' + (Escape-Html $SiteTitle) +
         '</a><button type="button" id="theme-toggle" class="theme-btn">Theme: Dark</button></header>')
     $h.Add((New-MenuHtml $P))
+    if ($Toc -ne '{{TOC}}') { $h.Add('<div id="gdd-search" class="gdd-search"></div>') }
     $h.Add('<div class="' + $layout + '">')
     $h.Add($tocBlock)
     $h.Add('<main>')
@@ -166,6 +201,10 @@ function New-PageHtml($Page, [string]$Body, [string]$Toc, [string]$Note, [string
         $h.Add('<script src="' + $P + 'assets/reader.js"></script>')
     }
     if (($Toc -ne '{{TOC}}') -or ($Extra -like '*assets/reader.js*')) { $h.Add('<script src="' + $P + 'assets/readaloud.js"></script>') }
+    if ($Toc -ne '{{TOC}}') {
+        $h.Add('<script src="' + $P + 'assets/gdd-search-data.js" charset="utf-8"></script>')
+        $h.Add('<script src="' + $P + 'assets/gdd-search.js" charset="utf-8"></script>')
+    }
     $h.Add('</body>')
     $h.Add('</html>')
     return (($h -join "`n") + "`n")
@@ -197,12 +236,16 @@ try {
             $srcFull = Get-SafePath $src
             $avail = Test-Path -LiteralPath $srcFull -PathType Leaf
         }
+        $parentVal = ''
+        if ($e.PSObject.Properties['parent']) { $parentVal = [string]$e.parent }
+        if ($parentVal -and $parentVal -notmatch '^[a-z0-9-]+$') { throw "Invalid parent id for ${id}: $parentVal" }
         $pg = [pscustomobject]@{ Id = $id; Title = [string]$e.title; Source = $src; SourceFull = $srcFull
-                                 Output = $outRel; Type = $type; Available = $avail }
+                                 Output = $outRel; Type = $type; Available = $avail; Parent = $parentVal }
         $Pages.Add($pg)
         $ById[$id] = $pg
     }
 
+    foreach ($chk in $Pages) { if ($chk.Parent -and -not $ById.ContainsKey([string]$chk.Parent)) { throw "Unknown parent '$($chk.Parent)' for page $($chk.Id)" } }
     $TicketRels = @{}
     $Tickets = New-Object 'System.Collections.Generic.List[object]'
     $SeenNum = @{}
@@ -346,6 +389,30 @@ function Sort-DatedSections([string]$Text) {
     if ($Data.Count -gt 0) { $json = $Data | ConvertTo-Json -Depth 4 -Compress }
     $Outputs['assets/tickets-data.js'] = @{ Kind = 'js'; Text = ($JsMarker + "`n" + 'window.DODA_TICKETS = ' + $json + ';' + "`n") }
 
+    $SearchItems = New-Object 'System.Collections.Generic.List[string]'
+    foreach ($sp in $Pages) {
+        if ($sp.Id -eq 'unity-shell') { continue }
+        if ($sp.Type -eq 'markdown' -and -not $sp.Available) { continue }
+        $topId = [string]$sp.Id
+        $walk = $sp
+        for ($g = 0; $g -lt 12; $g++) {
+            if (-not $walk.Parent -or -not $ById.ContainsKey([string]$walk.Parent)) { break }
+            $walk = $ById[[string]$walk.Parent]
+            $topId = [string]$walk.Id
+        }
+        $section = ''
+        foreach ($cat in @($Nav.categories)) {
+            if (@($cat.pages | ForEach-Object { [string]$_ }) -contains $topId) { $section = [string]$cat.name; break }
+        }
+        $SearchItems.Add(([ordered]@{ t = $sp.Title; h = $sp.Output; s = $section } | ConvertTo-Json -Compress))
+    }
+    $ticketPage = @($Pages | Where-Object { $_.Type -eq 'tickets' } | Select-Object -First 1)
+    if ($ticketPage.Count -gt 0) {
+        foreach ($tk in $TicketsSorted) {
+            $SearchItems.Add(([ordered]@{ t = ('Ticket ' + $tk.Number + ': ' + $tk.Title); h = ($ticketPage[0].Output + '#ticket-' + $tk.Number); s = 'Tickets' } | ConvertTo-Json -Compress))
+        }
+    }
+    $Outputs['assets/gdd-search-data.js'] = @{ Kind = 'js'; Text = ('/* DoDA-docs generated: gdd-search-data.js (Build-DoDADocs 1) */' + "`n" + 'window.DODA_SEARCH = [' + ($SearchItems -join ',') + '];' + "`n") }
     $Plan = [ordered]@{}
     $Blocked = New-Object 'System.Collections.Generic.List[string]'
     foreach ($rel in $Outputs.Keys) {
@@ -358,7 +425,7 @@ function Sort-DatedSections([string]$Text) {
             $existing = Read-Utf8 $full
             if ((Get-TextHash $existing) -eq $newHash) { $action = 'UNCHANGED' }
             else {
-                if ($o.Kind -eq 'js') { $isGen = $existing.StartsWith($JsMarker) } else { $isGen = $existing.Contains($Marker) }
+                if ($o.Kind -eq 'js') { $isGen = $existing.StartsWith('/* DoDA-docs generated:') } else { $isGen = $existing.Contains($Marker) }
                 if ($isGen) { $action = 'UPDATE' }
                 elseif ($AdoptExisting) { $action = 'ADOPT' }
                 else { $Blocked.Add($rel) }
@@ -416,7 +483,7 @@ function Sort-DatedSections([string]$Text) {
 
     $Listed = @{}
     foreach ($pg in $Pages) { if ($pg.Type -eq 'markdown') { $Listed[$pg.Source.ToLowerInvariant()] = $true } }
-    foreach ($dir in @($Root, (Join-Path $Root 'source'))) {
+    foreach ($dir in @($Root, (Join-Path $Root 'source'), (Join-Path $Root 'source\gdd'))) {
         if (-not (Test-Path -LiteralPath $dir -PathType Container)) { continue }
         foreach ($f in Get-ChildItem -LiteralPath $dir -Filter '*.md' -File) {
             $rel = ($f.FullName.Substring($Root.Length + 1) -replace '\\', '/').ToLowerInvariant()

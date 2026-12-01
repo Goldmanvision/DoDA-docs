@@ -97,7 +97,7 @@ Recorded November 26, 2026 (register record NA-210).
 
 Recorded November 26, 2026 (register record NA-211).
 
-- Committed locally on main as 9f118ad1cf3b (parent 9dd64352349c) together with Tickets 01 and 03 in one commit of 57 added files. Not pushed.
+- Committed on main as d889ef4aad22 (parent 2c2487c95ac2) together with Tickets 01 and 02 in one commit of 57 added files. The original local hashes (9f118ad1cf3b, parent 9dd64352349c) were replaced when Git LFS was removed before the first push (NA-214). Pushed to https://github.com/Goldmanvision/Unity-DoDA on November 27, 2026.
 - Earlier "commit decision not done" lines on this page are superseded by this record.
 
 ## Export status

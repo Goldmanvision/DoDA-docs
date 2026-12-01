@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="Build-DoDADocs 1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spellcasting Architecture - Unity-DoDA Design Documentation</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/theme-dos.css">
+<link rel="stylesheet" href="../assets/gdd.css">
+<script src="../assets/site.js"></script>
+<script src="../assets/hotkeys.js"></script>
+</head>
+<body class="doc-page">
+<header class="top"><a class="brand" href="../index.html">Unity-DoDA Design Documentation</a><button type="button" id="theme-toggle" class="theme-btn">Theme: Dark</button></header>
+<nav class="menu" aria-label="Site menu"><a class="menu-link" href="../index.html">Home</a><div class="dd"><button type="button" class="dd-btn">Design</button><div class="dd-menu"><a href="../pages/feature-map.html">Feature Map</a><a href="../pages/contents.html">GDD Contents</a></div></div><div class="dd"><button type="button" class="dd-btn">GDD</button><div class="dd-menu"><a href="../pages/GddOverview.html">GDD Overview</a></div></div><div class="dd"><button type="button" class="dd-btn">Planning</button><div class="dd-menu"><a href="../pages/development-plan.html">Development Plan</a><a href="../pages/tickets.html">Ticket Hub</a><a href="../pages/native-applications.html">Native Applications</a></div></div><div class="dd"><button type="button" class="dd-btn">Records</button><div class="dd-menu"><a href="../pages/scaffold-acceptance.html">Scaffold Acceptance</a><a href="../pages/documentation-policy.html">Documentation Policy</a><a href="../pages/workbench-data-review.html">Workbench Data Review</a></div></div><div class="dd"><button type="button" class="dd-btn">Unity Docs</button><div class="dd-menu"><a href="../pages/unity-docs.html">Unity Docs Home</a><a href="http://127.0.0.1:8765/unity/Manual/index.html">Unity 6.3 Manual</a><a href="http://127.0.0.1:8765/unity/ScriptReference/index.html">Unity 6.3 Scripting API</a></div></div></nav>
+<div id="gdd-search" class="gdd-search"></div>
+<div class="layout no-toc">
+<details class="toc-top"><summary>On this page</summary><nav class="toc"><ul><li class="l2"><a href="#owner-decisions-december-1-2026-keys">Owner decisions, December 1, 2026 (keys)</a></li><li class="l2"><a href="#owner-decisions-december-1-2026">Owner decisions, December 1, 2026</a></li><li class="l2"><a href="#overview">Overview</a></li><li class="l2"><a href="#owner-decisions">Owner decisions</a></li><li class="l2"><a href="#unity-project-baseline">Unity project baseline</a></li><li class="l3"><a href="#existing-field-scripts">Existing field scripts</a></li><li class="l2"><a href="#proposed-building-blocks">Proposed building blocks</a></li><li class="l2"><a href="#proposed-types-and-methods">Proposed types and methods</a></li><li class="l3"><a href="#hand-model">Hand model</a></li><li class="l3"><a href="#hand-input">Hand input</a></li><li class="l3"><a href="#spell-data">Spell data</a></li><li class="l3"><a href="#spellbook">Spellbook</a></li><li class="l3"><a href="#aiming-casting-and-projectile">Aiming, casting and projectile</a></li><li class="l2"><a href="#cast-sequence">Cast sequence</a></li><li class="l2"><a href="#right-mouse-button-modes">Right mouse button modes</a></li><li class="l2"><a href="#unity-references">Unity references</a></li><li class="l2"><a href="#open-items">Open items</a></li></ul></nav></details>
+<main>
+<p class="crumb"><a href="../index.html">Home</a> / GDD / <a href="../pages/GddOverview.html">GDD Overview</a> / <a href="../pages/SystemsAndRules.html">Systems and Rules</a> / <a href="../pages/Mysticism.html">Mysticism</a> / Spellcasting Architecture</p>
+<h1 id="spellcasting-architecture">Spellcasting Architecture</h1>
+<p>Status: WIP. This page is a design and architecture plan for a new Unity-only feature. The C# below is proposed design, not implemented code. No Unity work has started. Unity documentation links show the API the design relies on and are not DoDA design decisions.</p>
+<h2 id="owner-decisions-december-1-2026-keys">Owner decisions, December 1, 2026 (keys)</h2>
+<ul><li>C toggles dual wield, and B toggles akimbo. V swaps hands, or performs the special weapon action in single weapon mode. 4 is the secondary special weapon action: clear a jam, set the fire mode. These answer the open items for the akimbo and dual wield toggle input and for the V hand swap. See <a href="InputBindings.html">Input Bindings</a>.</li><li>Z is now assigned to going prone or hiding. Earlier drafts left Z and X open as hand inputs, so which keys the hands use is unresolved.</li><li>Still open: the fire button outside akimbo, and whether the number keys select the slot for one hand or both.</li></ul>
+<p>Status: WIP. Documentation only. Nothing here is implemented or verified in Unity.</p>
+<h2 id="owner-decisions-december-1-2026">Owner decisions, December 1, 2026</h2>
+<ul><li>A spell hand is a selectable weapon. It can be selected in either hand or in both hands.</li><li>Each hand can use a different spell or the same spell.</li><li>Akimbo can therefore include spells. This follows from the decision above and was not stated separately by the owner.</li><li>Proposed, not decided: the spell chosen for each hand is runtime hand state, and is not a field on the authored spell record.</li><li>This section replaces any open item above that asks whether akimbo permits spells.</li><li>Still open: the toggle input for akimbo and dual wield, the fire button outside akimbo, hold, tap or toggle behavior for Z and X, and the V hand swap in Unity.</li></ul>
+<p>Status: WIP. Documentation only. Nothing here is implemented or verified in Unity.</p>
+<h2 id="overview">Overview</h2>
+<p>The player casts spells with an open, unarmed hand. A Spellbook, shown through the TAPLINE interface, selects one spell per hand. Both hands can cast, or one hand can cast while the other holds a weapon. The first target is a one-hand elemental projectile spell, such as a fireball, for the FPS combat tests. Weapon enchantment spells, which imbue weapons with spell effects, come later. See <a href="Mysticism.html">Mysticism</a> for the wider magic design and <a href="PlayerCharacter.html">Player Character</a> for the player.</p>
+<h2 id="owner-decisions">Owner decisions</h2>
+<ul><li>Spellbook and spellcasting are new features exclusive to Unity. The ZScript prototype had neither, and its hand handling is reference only, see <a href="PrototypeControlsAndWeaponHandling.html">Prototype Controls and Weapon Handling</a>.</li><li>Both hands can cast, or one hand can cast while the other holds a weapon.</li><li>The Z and X hand selectors are used for spellcasting.</li><li>An open hand means no weapon in that hand.</li><li>Firing is by tapping the mouse button for the hand. In akimbo mode the left mouse button fires the left hand and the right mouse button fires the right hand. An Inspector option swaps the two buttons.</li><li>When unarmed, holding a single weapon, or in dual wield, the right mouse button aims with the crosshair and aim box, as it does now in <code>FieldInputRouter</code>.</li><li>Dual wield differs from akimbo. Akimbo is a submode of dual wield in which the player fires with the left and right mouse buttons.</li><li>Documentation and an architecture plan come before any more Unity work. The documentation includes code snippets and method definitions.</li></ul>
+<p>Owner statement about the prototype, not yet a Unity decision: the hand swap key was V while the player was in dual wield mode, and left and right click activated or fired the left and right hand.</p>
+<h2 id="unity-project-baseline">Unity project baseline</h2>
+<p>This comes from a read-only listing of <code>E:\Dev\Unity-DoDA</code> and a read of the three field scripts on December 1, 2026.</p>
+<table><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody><tr><td>Editor version</td><td>6000.3.29f1</td></tr><tr><td>Input System package</td><td>1.20.1</td></tr><tr><td>Render pipeline</td><td>Universal Render Pipeline 17.3.0</td></tr><tr><td>Test Framework</td><td>1.6.0</td></tr><tr><td>DoDA folders</td><td><code>Assets\DoDA\FoimsX</code> and <code>Assets\DoDA\TestRoom</code>, each with Scripts and Editor</td></tr><tr><td>Namespaces</td><td>The three field scripts use <code>DoDA.TestRoom</code>. Other scripts were not read</td></tr><tr><td>Assembly definitions</td><td>None found, so scripts compile into the default assembly</td></tr><tr><td>Physics layers</td><td>Only the built-in layers are named</td></tr><tr><td>Scenes</td><td><code>SampleScene</code> and <code>TestRoom</code></td></tr></tbody></table>
+<h3 id="existing-field-scripts">Existing field scripts</h3>
+<p>The wider project structure is on <a href="UnityArchitectureOverview.html">Unity Architecture Overview</a>.</p>
+<table><thead><tr><th>Script</th><th>What it does</th></tr></thead><tbody><tr><td><code>FieldInputRouter</code></td><td>Builds its own input actions in code: Move on W, A, S and D, Look on mouse delta, Aim on the right mouse button and ToggleMode on Tab. Has a Field and UI mode, and exposes <code>Move</code>, <code>AimHeld</code>, <code>LookDelta</code> and a <code>ModeChanged</code> event. Marked as a Ticket 01 test script</td></tr><tr><td><code>ReticleAim</code></td><td>Shows an aim box and reticle only while <code>AimHeld</code> is true. Exposes <code>AimActive</code> and <code>EdgeTurn</code>, the mouse movement the box clamp absorbed. Reworked in Ticket 03</td></tr><tr><td><code>TestRoomPlayerMover</code></td><td>Moves a <code>CharacterController</code> and turns the player. With the aim box active it turns from <code>EdgeTurn</code>, and otherwise from mouse look. Finds the camera among its children</td></tr></tbody></table>
+<p>The project also has a default <code>InputSystem_Actions.inputactions</code> asset with Player and UI maps. The three scripts do not read it.</p>
+<h2 id="proposed-building-blocks">Proposed building blocks</h2>
+<table><thead><tr><th>Block</th><th>Kind</th><th>Responsibility</th></tr></thead><tbody><tr><td><code>HandSlot</code></td><td>enum</td><td>Names the Left and Right hands</td></tr><tr><td><code>HandContentKind</code></td><td>enum</td><td>Open, Weapon or Spell</td></tr><tr><td><code>SpellDefinition</code></td><td>ScriptableObject</td><td>Authored data for one spell</td></tr><tr><td><code>Spellbook</code></td><td>MonoBehaviour</td><td>Known spells and the selected spell per hand</td></tr><tr><td><code>HandController</code></td><td>MonoBehaviour</td><td>What each hand holds, driven by the Z and X selectors</td></tr><tr><td><code>HandInput</code></td><td>MonoBehaviour</td><td>Reads the hand inputs and respects the Field and UI mode</td></tr><tr><td><code>SpellCaster</code></td><td>MonoBehaviour</td><td>Checks, aims and launches a cast</td></tr><tr><td><code>SpellProjectile</code></td><td>MonoBehaviour</td><td>Moves a projectile and reports hits</td></tr></tbody></table>
+<h2 id="proposed-types-and-methods">Proposed types and methods</h2>
+<p>The proposed namespace is <code>DoDA.Spellcasting</code>. No assembly definitions exist yet, so the new scripts would compile into the same default assembly as <code>DoDA.TestRoom</code>.</p>
+<h3 id="hand-model">Hand model</h3>
+<pre><code>public enum HandSlot { Left, Right }
+
+public enum HandContentKind { Open, Weapon, Spell }
+
+public sealed class HandController : MonoBehaviour
+{
+    public HandContentKind GetContent(HandSlot hand);
+
+    // Allowed only when the hand is open or already holds a spell.
+    public bool TryEquipSpell(HandSlot hand);
+
+    public bool TryEquipWeapon(HandSlot hand, string weaponId);
+
+    // Returns the hand to the open, unarmed state.
+    public void Open(HandSlot hand);
+
+    // Exchanges the contents of the two hands (dual wield only).
+    public void SwapHands();
+
+    public event System.Action&lt;HandSlot, HandContentKind&gt; ContentChanged;
+}</code></pre>
+<h3 id="hand-input">Hand input</h3>
+<pre><code>public sealed class HandInput : MonoBehaviour
+{
+    [SerializeField] private FieldInputRouter router;
+
+    // Inspector option: the left button fires the right hand and the right button fires the left hand.
+    [SerializeField] private bool swapMouseButtons;
+
+    // Default bindings: left button, right button, Z, X and V.
+    // The right button fires the right hand only in akimbo mode. Otherwise it is the aim button.
+    // All events are suppressed unless router.Mode is Field.
+    public event System.Action&lt;HandSlot&gt; FirePressed;
+    public event System.Action&lt;HandSlot&gt; FireReleased;
+    public event System.Action&lt;HandSlot&gt; SelectorPressed;
+    public event System.Action SwapHandsPressed;
+
+    public bool IsFireHeld(HandSlot hand);
+
+    // True in the akimbo submode of dual wield.
+    public bool AkimboActive { get; }
+}</code></pre>
+<h3 id="spell-data">Spell data</h3>
+<p>The <a href="SpellDataModel.html">Spell Data Model</a> page splits authored spell data from Unity runtime data. This combined type is the first sketch and is likely to be split.</p>
+<pre><code>public enum SpellDeliveryKind { Projectile }
+
+[CreateAssetMenu(menuName = &quot;DoDA/Spell Definition&quot;)]
+public sealed class SpellDefinition : ScriptableObject
+{
+    public string SpellId;
+    public string DisplayName;
+    public SpellDeliveryKind Delivery;
+    public SpellProjectile ProjectilePrefab;
+
+    // Placeholders. No values are decided.
+    // The approved schema direction leaves out cooldowns, costs and effect values, so these
+    // Unity-only fields would move to a runtime profile, see Spell Data Model.
+    public float ProjectileSpeed;
+    public float CooldownSeconds;
+    public int ResourceCost;
+}</code></pre>
+<h3 id="spellbook">Spellbook</h3>
+<pre><code>public sealed class Spellbook : MonoBehaviour
+{
+    public IReadOnlyList&lt;SpellDefinition&gt; KnownSpells { get; }
+
+    public SpellDefinition GetSelected(HandSlot hand);
+
+    // Selects one spell for one hand. The spell must be known.
+    public bool TrySelect(HandSlot hand, SpellDefinition spell);
+
+    public void Clear(HandSlot hand);
+
+    public event System.Action&lt;HandSlot, SpellDefinition&gt; SelectionChanged;
+}</code></pre>
+<h3 id="aiming-casting-and-projectile">Aiming, casting and projectile</h3>
+<pre><code>public interface IAimSource
+{
+    // Camera forward, or a ray through the reticle while the aim box is active.
+    Ray GetAimRay();
+}
+
+public sealed class SpellCaster : MonoBehaviour
+{
+    public bool CanCast(HandSlot hand, out string reason);
+
+    // Checks the hand and the selected spell, then launches it.
+    public bool TryCast(HandSlot hand);
+
+    Vector3 GetAimOrigin(HandSlot hand);
+}
+
+[RequireComponent(typeof(Rigidbody))]
+public sealed class SpellProjectile : MonoBehaviour
+{
+    public void Launch(Vector3 direction, float speed, GameObject owner);
+
+    void OnCollisionEnter(Collision collision);
+}</code></pre>
+<h2 id="cast-sequence">Cast sequence</h2>
+<ol><li>The player presses a hand selector, Z or X, and the <code>HandController</code> makes that hand hold a spell if it is open.</li><li>The player uses the Spellbook to choose the spell for that hand.</li><li>In akimbo mode, tapping the mouse button for that hand raises <code>HandInput.FirePressed</code>, which calls <code>SpellCaster.TryCast</code>. Which button fires outside akimbo is an open item.</li><li><code>TryCast</code> confirms the hand holds a spell, the spell is selected, and the cooldown and cost allow it.</li><li>The caster takes the aim ray from an <code>IAimSource</code>, instantiates the projectile prefab at the hand origin and calls <code>Launch</code>.</li><li>The projectile ignores its owner&#39;s colliders, moves, and on collision applies its effect and destroys itself.</li></ol>
+<h2 id="right-mouse-button-modes">Right mouse button modes</h2>
+<p>The right mouse button is the aim button in <code>FieldInputRouter</code>, and the prototype also bound right mouse to its deadzone aim mode. The owner resolved the conflict by mode:</p>
+<ul><li>Unarmed, single weapon held, or dual wield: right mouse aims with the crosshair and aim box.</li><li>Akimbo, a submode of dual wield: left mouse fires the left hand and right mouse fires the right hand, so right mouse does not aim.</li><li>Which button fires outside akimbo was not stated and is open.</li></ul>
+<p>The input that switches into akimbo and dual wield in Unity is not decided.</p>
+<h2 id="unity-references">Unity references</h2>
+<ul><li><a href="../../en/ScriptReference/MonoBehaviour.html">MonoBehaviour</a> and <a href="../../en/ScriptReference/ScriptableObject.html">ScriptableObject</a> for the component and data types, with the Manual page <a href="../../en/Manual/class-ScriptableObject.html">ScriptableObject</a>.</li><li><a href="../../en/ScriptReference/Object.Instantiate.html">Object.Instantiate</a> and <a href="../../en/ScriptReference/Object.Destroy.html">Object.Destroy</a> for creating and removing projectiles.</li><li><a href="../../en/ScriptReference/Rigidbody.html">Rigidbody</a> and <a href="../../en/ScriptReference/Rigidbody.AddForce.html">Rigidbody.AddForce</a> for movement.</li><li><a href="../../en/ScriptReference/MonoBehaviour.OnCollisionEnter.html">MonoBehaviour.OnCollisionEnter</a> and <a href="../../en/ScriptReference/MonoBehaviour.OnTriggerEnter.html">MonoBehaviour.OnTriggerEnter</a> for hit detection.</li><li><a href="../../en/ScriptReference/Physics.Raycast.html">Physics.Raycast</a>, <a href="../../en/ScriptReference/Camera.ScreenPointToRay.html">Camera.ScreenPointToRay</a> and <a href="../../en/ScriptReference/Physics.IgnoreCollision.html">Physics.IgnoreCollision</a> for aiming and ignoring the owner.</li><li><a href="../../en/ScriptReference/LayerMask.html">LayerMask</a>, <a href="../../en/Manual/Layers.html">Layers</a> and <a href="../../en/Manual/CollidersOverview.html">Colliders overview</a> for hit rules.</li><li><a href="../../en/Manual/Prefabs.html">Prefabs</a>, <a href="../../en/Manual/script-serialization.html">Serialization</a>, <a href="../../en/Manual/creating-scripts.html">Creating scripts</a> and <a href="../../en/Manual/assembly-definitions-intro.html">Assembly definitions</a> for project structure.</li><li><a href="../../en/Manual/com.unity.inputsystem.html">Input System package</a> for the hand selector and fire actions.</li></ul>
+<h2 id="open-items">Open items</h2>
+<ul><li>Whether Z and X select a hand by holding, tapping or toggling. The prototype held its selectors, and the Unity behavior is undecided.</li><li>The input that toggles akimbo and dual wield in Unity, and whether akimbo allows spells or only weapons. The prototype limited akimbo to pistols.</li><li>What dual wield does in Unity beyond the owner statement that it differs from akimbo, and whether V swaps hands there as it did in the prototype.</li><li>What happens when both hands cast at once, and whether a casting hand and a weapon hand can fire together.</li><li>The aim source: camera forward or a ray through the reticle. <code>ReticleAim</code> does not implement an aim ray yet.</li><li>Whether the hand inputs live in a new <code>HandInput</code> component or in <code>FieldInputRouter</code>, which is marked as a test script.</li><li>Where spell data comes from, authored ScriptableObjects or a Workbench export.</li><li>Spell values: element, damage, speed, cooldown, resource model and cost.</li><li>Assembly definitions. Scripts outside any assembly definition compile into the default assembly, so adding one later needs a plan. Check the Manual page before deciding.</li><li>Physics layers and hit rules for projectiles. Only built-in layers are named.</li><li>Where the TAPLINE Spellbook is drawn. The project has a UI Toolkit folder, and the design is undecided.</li><li>Whether casting requires training or a qualification. <code>TRAIN_MAGIC</code> is inactive in the data.</li><li>How weapon enchantment spells later attach to a weapon without changing the hand model.</li></ul>
+<footer>Source: <code>source/gdd/SpellcastingArchitecture.md</code> (content SHA256 F97CFEE0E391). Edit the Markdown source and rerun <code>tools\Build-DoDADocs.ps1</code>; do not edit this generated page.</footer>
+</main>
+</div>
+<script type="application/json" id="doda-pages">{"sections":[{"title":"Home","pages":[{"title":"Home","href":"../index.html","seq":true}]},{"title":"Design","pages":[{"title":"Feature Map","href":"../pages/feature-map.html","seq":true},{"title":"GDD Contents","href":"../pages/contents.html","seq":true}]},{"title":"GDD","pages":[{"title":"GDD Overview","href":"../pages/GddOverview.html","seq":true,"pages":[{"title":"GDD Conventions","href":"../pages/GddConventions.html","seq":true},{"title":"Data Reference","href":"../pages/DataReference.html","seq":true,"pages":[{"title":"Authored Mission Objectives Catalog","href":"../pages/AuthoredMissionObjectivesCatalog.html","seq":true},{"title":"Authored Missions Catalog","href":"../pages/AuthoredMissionsCatalog.html","seq":true},{"title":"Book Titles Catalog","href":"../pages/BookTitlesCatalog.html","seq":true},{"title":"Capabilities Catalog","href":"../pages/CapabilitiesCatalog.html","seq":true},{"title":"Capability Staffing Rules Catalog","href":"../pages/CapabilityStaffingRulesCatalog.html","seq":true},{"title":"Care Location Features Catalog","href":"../pages/CareLocationFeaturesCatalog.html","seq":true},{"title":"Care Service Locations Catalog","href":"../pages/CareServiceLocationsCatalog.html","seq":true},{"title":"Care Services Catalog","href":"../pages/CareServicesCatalog.html","seq":true},{"title":"Collection Device Types Catalog","href":"../pages/CollectionDeviceTypesCatalog.html","seq":true},{"title":"Collection Models Catalog","href":"../pages/CollectionModelsCatalog.html","seq":true},{"title":"Collection Receptacles Catalog","href":"../pages/CollectionReceptaclesCatalog.html","seq":true},{"title":"Condition Bands Catalog","href":"../pages/ConditionBandsCatalog.html","seq":true},{"title":"Condition Stats Catalog","href":"../pages/ConditionStatsCatalog.html","seq":true},{"title":"Congressional Support Inputs Catalog","href":"../pages/CongressionalSupportInputsCatalog.html","seq":true},{"title":"Congressional Support Levels Catalog","href":"../pages/CongressionalSupportLevelsCatalog.html","seq":true},{"title":"Department Tracks Catalog","href":"../pages/DepartmentTracksCatalog.html","seq":true},{"title":"Effect Levels Catalog","href":"../pages/EffectLevelsCatalog.html","seq":true},{"title":"Enum Catalog","href":"../pages/EnumCatalog.html","seq":true},{"title":"Equipment Families Catalog","href":"../pages/EquipmentFamiliesCatalog.html","seq":true},{"title":"Equipment Models Catalog","href":"../pages/EquipmentModelsCatalog.html","seq":true},{"title":"Evidence Type Instances Catalog","href":"../pages/EvidenceTypeInstancesCatalog.html","seq":true},{"title":"Facilities Catalog","href":"../pages/FacilitiesCatalog.html","seq":true},{"title":"Facility Capabilities Catalog","href":"../pages/FacilityCapabilitiesCatalog.html","seq":true},{"title":"Facility Capability Staffing Overrides Catalog","href":"../pages/FacilityCapabilityStaffingOverridesCatalog.html","seq":true},{"title":"Flavor Text Catalog","href":"../pages/FlavorTextCatalog.html","seq":true},{"title":"Greater Territories Catalog","href":"../pages/GreaterTerritoriesCatalog.html","seq":true},{"title":"Greater Territory Tag Links Catalog","href":"../pages/GreaterTerritoryTagLinksCatalog.html","seq":true},{"title":"Greater Territory Tags Catalog","href":"../pages/GreaterTerritoryTagsCatalog.html","seq":true},{"title":"Hostiles Catalog","href":"../pages/HostilesCatalog.html","seq":true},{"title":"Map Formats Catalog","href":"../pages/MapFormatsCatalog.html","seq":true},{"title":"Maps Catalog","href":"../pages/MapsCatalog.html","seq":true},{"title":"Metric Tiers Catalog","href":"../pages/MetricTiersCatalog.html","seq":true},{"title":"Metrics Catalog","href":"../pages/MetricsCatalog.html","seq":true},{"title":"Mission Tier Requirements Catalog","href":"../pages/MissionTierRequirementsCatalog.html","seq":true},{"title":"Mission Tiers Catalog","href":"../pages/MissionTiersCatalog.html","seq":true},{"title":"Network Hardware Models Catalog","href":"../pages/NetworkHardwareModelsCatalog.html","seq":true},{"title":"Network Tiers Catalog","href":"../pages/NetworkTiersCatalog.html","seq":true},{"title":"Personal Care Actions Catalog","href":"../pages/PersonalCareActionsCatalog.html","seq":true},{"title":"Personal Care During Care Catalog","href":"../pages/PersonalCareDuringCareCatalog.html","seq":true},{"title":"Personal Care Features Catalog","href":"../pages/PersonalCareFeaturesCatalog.html","seq":true},{"title":"Personal Care Locations Catalog","href":"../pages/PersonalCareLocationsCatalog.html","seq":true},{"title":"Personal Care Place Type Features Catalog","href":"../pages/PersonalCarePlaceTypeFeaturesCatalog.html","seq":true},{"title":"Personal Care Place Types Catalog","href":"../pages/PersonalCarePlaceTypesCatalog.html","seq":true},{"title":"Personal Care Trainings Catalog","href":"../pages/PersonalCareTrainingsCatalog.html","seq":true},{"title":"Personnel Traits Catalog","href":"../pages/PersonnelTraitsCatalog.html","seq":true},{"title":"Plot Items Catalog","href":"../pages/PlotItemsCatalog.html","seq":true},{"title":"Plot Milestones Catalog","href":"../pages/PlotMilestonesCatalog.html","seq":true},{"title":"Qualification Catalog","href":"../pages/QualificationCatalog.html","seq":true},{"title":"Recreation Activities Catalog","href":"../pages/RecreationActivitiesCatalog.html","seq":true},{"title":"Resources Catalog","href":"../pages/ResourcesCatalog.html","seq":true},{"title":"Sobriety Settings Catalog","href":"../pages/SobrietySettingsCatalog.html","seq":true},{"title":"Sobriety Shift Rules Catalog","href":"../pages/SobrietyShiftRulesCatalog.html","seq":true},{"title":"Sobriety Stages Catalog","href":"../pages/SobrietyStagesCatalog.html","seq":true},{"title":"Task Prerequisites Catalog","href":"../pages/TaskPrerequisitesCatalog.html","seq":true},{"title":"Task Staffing Rules Catalog","href":"../pages/TaskStaffingRulesCatalog.html","seq":true},{"title":"Task Template Flows Catalog","href":"../pages/TaskTemplateFlowsCatalog.html","seq":true},{"title":"Task Templates Catalog","href":"../pages/TaskTemplatesCatalog.html","seq":true},{"title":"Territories Catalog","href":"../pages/TerritoriesCatalog.html","seq":true},{"title":"Territory Settings Catalog","href":"../pages/TerritorySettingsCatalog.html","seq":true},{"title":"Time Settings Catalog","href":"../pages/TimeSettingsCatalog.html","seq":true},{"title":"Training Catalog","href":"../pages/TrainingCatalog.html","seq":true},{"title":"Upgrades Catalog","href":"../pages/UpgradesCatalog.html","seq":true},{"title":"Vehicle Types Catalog","href":"../pages/VehicleTypesCatalog.html","seq":true},{"title":"Weapons Catalog","href":"../pages/WeaponsCatalog.html","seq":true},{"title":"v11 Schema Foundation Snapshot","href":"../pages/V11SchemaFoundationSnapshot.html","seq":true}]},{"title":"Legacy Translation","href":"../pages/LegacyTranslation.html","seq":true,"pages":[{"title":"Legacy Prototype Overview","href":"../pages/LegacyPrototypeOverview.html","seq":true},{"title":"Prototype Controls and Weapon Handling","href":"../pages/PrototypeControlsAndWeaponHandling.html","seq":true},{"title":"Prototype Map Sequence","href":"../pages/PrototypeMapSequence.html","seq":true},{"title":"Prototype Mission System","href":"../pages/PrototypeMissionSystem.html","seq":true}]},{"title":"Game Design","href":"../pages/GameDesign.html","seq":true,"pages":[{"title":"Player Character","href":"../pages/PlayerCharacter.html","seq":true},{"title":"Input Bindings","href":"../pages/InputBindings.html","seq":true},{"title":"Core Gameplay Loop","href":"../pages/CoreGameplayLoop.html","seq":true},{"title":"Personnel","href":"../pages/Personnel.html","seq":true},{"title":"Department Management","href":"../pages/DepartmentManagement.html","seq":true}]},{"title":"Systems and Rules","href":"../pages/SystemsAndRules.html","seq":true,"pages":[{"title":"Tasks","href":"../pages/Tasks.html","seq":true},{"title":"Task Staffing and Prerequisites","href":"../pages/TaskStaffingAndPrerequisites.html","seq":true},{"title":"Evidence Types and Resources","href":"../pages/EvidenceTypesAndResources.html","seq":true},{"title":"Evidence Processing and Loss","href":"../pages/EvidenceProcessingAndLoss.html","seq":true},{"title":"Network and Transfers","href":"../pages/NetworkAndTransfers.html","seq":true},{"title":"Facilities and Capabilities","href":"../pages/FacilitiesAndCapabilities.html","seq":true},{"title":"Equipment and Devices","href":"../pages/EquipmentAndDevices.html","seq":true},{"title":"Weapons, Vehicles and Collection Gear","href":"../pages/WeaponsVehiclesAndCollectionGear.html","seq":true},{"title":"Personnel Conditions","href":"../pages/PersonnelConditions.html","seq":true},{"title":"Sobriety","href":"../pages/Sobriety.html","seq":true},{"title":"Time and Pacing","href":"../pages/TimeAndPacing.html","seq":true},{"title":"Care and Recovery","href":"../pages/CareAndRecovery.html","seq":true},{"title":"Recreation and Places","href":"../pages/RecreationAndPlaces.html","seq":true},{"title":"Territories and Maps","href":"../pages/TerritoriesAndMaps.html","seq":true},{"title":"Metrics","href":"../pages/Metrics.html","seq":true},{"title":"Congressional Support","href":"../pages/CongressionalSupport.html","seq":true},{"title":"Progression Tiers","href":"../pages/ProgressionTiers.html","seq":true},{"title":"Tier 6 Gate and Capstone","href":"../pages/Tier6GateAndCapstone.html","seq":true},{"title":"Hostiles and Missions","href":"../pages/HostilesAndMissions.html","seq":true},{"title":"Effect Levels","href":"../pages/EffectLevels.html","seq":true},{"title":"Mysticism","href":"../pages/Mysticism.html","seq":true,"pages":[{"title":"Spell Data Model","href":"../pages/SpellDataModel.html","seq":true},{"title":"Spellcasting Architecture","href":"../pages/SpellcastingArchitecture.html","seq":true}]}]},{"title":"Unity Architecture Overview","href":"../pages/UnityArchitectureOverview.html","seq":true}]}]},{"title":"Planning","pages":[{"title":"Development Plan","href":"../pages/development-plan.html","seq":true},{"title":"Ticket Hub","href":"../pages/tickets.html","seq":true},{"title":"Native Applications","href":"../pages/native-applications.html","seq":true}]},{"title":"Records","pages":[{"title":"Scaffold Acceptance","href":"../pages/scaffold-acceptance.html","seq":true},{"title":"Documentation Policy","href":"../pages/documentation-policy.html","seq":true},{"title":"Workbench Data Review","href":"../pages/workbench-data-review.html","seq":true}]},{"title":"Unity Docs","pages":[{"title":"Unity Docs Home","href":"../pages/unity-docs.html","seq":true},{"title":"Unity 6.3 Manual","href":"http://127.0.0.1:8765/unity/Manual/index.html","seq":false},{"title":"Unity 6.3 Scripting API","href":"http://127.0.0.1:8765/unity/ScriptReference/index.html","seq":false}]}]}</script>
+<script src="../assets/reader.js"></script>
+<script src="../assets/readaloud.js"></script>
+<script src="../assets/gdd-search-data.js" charset="utf-8"></script>
+<script src="../assets/gdd-search.js" charset="utf-8"></script>
+</body>
+</html>
