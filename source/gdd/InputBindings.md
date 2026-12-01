@@ -150,7 +150,7 @@ See [Prototype Controls and Weapon Handling](PrototypeControlsAndWeaponHandling.
 - Resolved: releasing V closes only the Akimbo aim box and returns to regular Akimbo.
 - The size of the hysteresis band and the aim box. The legacy band is 30 percent of the yaw limit on each side. The legacy yaw limit is 12.0, so the band is 3.6 on each side. The legacy pitch limit is 8.0.
 - Tip-toe is available in every stance. Its height and speed are undecided and require Unity testing. Detailed stance, cover and NPC-sight interactions remain unresolved.
-- What the special weapon action does for each weapon. The legacy code racks the shotgun and cocks the MP5KSD; see Prototype Controls and Weapon Handling.
+- What the special weapon action does for each weapon in Unity. In the legacy code, V racks the shotgun and does nothing for the MP5KSD, the unbound manual action cocks the MP5KSD, and fire mode uses its own key (C); see Prototype Controls and Weapon Handling.
 - Resolved at the control level: X toggles swap lock in Unity. In the inspected legacy code, manual requests bypass the automatic-request lock check only; other checks can still reject them.
 
 See [Prototype Controls and Weapon Handling](PrototypeControlsAndWeaponHandling.html) for the legacy source reading.
@@ -177,3 +177,7 @@ Owner decisions: December 1, 2026, 15:46, 15:57 and 15:59 EST. Legacy qualificat
 These decisions resolve the corresponding questions in GDD-326 and GDD-333 only where stated. Prior records retain their historical evidence and coverage. Unity aim-box dimensions, hysteresis values, detailed swap-lock interactions, tip-toe tuning and the uninspected legacy request gate remain open. Documentation integration does not claim implementation, manual document review or runtime validation.
 
 See [Prototype Controls and Weapon Handling](PrototypeControlsAndWeaponHandling.html).
+
+## Legacy fire mode keys, December 1, 2026
+
+In the legacy prototype, fire mode has its own default keys: C cycles the left-hand fire mode and B cycles the right-hand fire mode, which does nothing in single-weapon mode. V is the secondary action and swap hands key. The table of default keys and the code path are on [Prototype Controls and Weapon Handling](PrototypeControlsAndWeaponHandling.html). Whether Unity keeps a separate fire mode key is an open design decision.

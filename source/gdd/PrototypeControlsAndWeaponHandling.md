@@ -149,7 +149,7 @@ The owner wants the legacy behaviors documented thoroughly so that important det
 - Resolved: releasing V closes only Akimbo Aim and leaves regular Akimbo active.
 - The size of the Unity hysteresis band. The legacy band is 30 percent of the yaw limit on each side, which is 3.6 with the legacy yaw limit of 12.0.
 - The Unity aim-box size. The legacy limits are 12.0 yaw and 8.0 pitch, so the box is 24 by 16 degrees in total.
-- What the special weapon action does for each weapon. The owner statements above give racking the shotgun and changing the MP5 fire mode. The legacy code racks the shotgun and cocks the MP5KSD; see Legacy request gate and weapon handlers below.
+- What the special weapon action does for each weapon in Unity. The owner statements above give racking the shotgun and changing the MP5 fire mode. In the legacy code, V racks the shotgun and does nothing for the MP5KSD, the unbound manual action cocks the MP5KSD, and fire mode uses its own key; see Legacy fire mode and bindings below.
 
 ## Legacy deadzone HUD and parameter sources, December 1, 2026
 
@@ -268,11 +268,57 @@ Source: local `E:\Dev\doda-core`, branch `feature/workbench-data-bridge`, commit
 
 ### Comparison with owner statements
 
-- The owner statement is that the secondary action racks the shotgun or changes the MP5 fire mode. The shotgun part matches the code. For the MP5KSD, the swap-variable control cocks the weapon, and no fire mode change appears in these handlers. The legacy table lists a separate key, B, that cycles the right-hand fire mode through its own event, and `MP5ModeHandler` was not read. How the owner statement maps to the code is unconfirmed.
+- The owner statement is that the secondary action racks the shotgun or changes the MP5 fire mode. The shotgun part matches the code. For the MP5KSD, the secondary action does nothing, and the manual control cocks the weapon. The legacy fire mode change is on a separate key, C, handled by `MP5ModeHandler`. See Legacy fire mode and bindings below.
 
 ### Not captured
 
-- Binding routes: the search of the `DoDA` source folder returned no matches for the console variables or the toggle events, so the keys behind `doda_swap_beretta` and `doda_weapon_secondary` are not established by this capture.
-- The part of `RequestHandSwap` after the lock check and the same-hand check, `MP5ModeHandler`, the source of the fire lock count, and the shotgun lines 299 to 349.
+- Binding routes: found later in the `KEYCONF` and `CVARINFO` files at the repository root, outside the `DoDA` source folder. See Legacy fire mode and bindings below.
+- The part of `RequestHandSwap` after the lock check and the same-hand check, the source of the fire lock count, and the shotgun lines 299 to 349.
 
 See [Input Bindings](InputBindings.html).
+
+## Legacy fire mode and bindings, December 1, 2026
+
+Source: local `E:\Dev\doda-core`, branch `feature/workbench-data-bridge`, commit `c97e60e`, read-only. Files read: `KEYCONF` (SHA-256 7427781A) and `CVARINFO` (5614D89A) at the repository root, `Weapons\SMGs\MP5ModeHandler.zs` (482F6E9A), `Weapons\SMGs\MP5KSD.zs` (2DDF53B1) and `WeaponBase.zs` (6591D5A2). The code was read as written and not run. This is legacy evidence, not approved Unity design.
+
+### Fire mode in the MP5KSD
+
+- The mode is an integer field `fireMode` on the MP5KSD class only, with named values for semi (0), burst (1) and auto (2). The base weapon class has no fire mode field.
+- Cycling steps through the three values in order and wraps, and plays a click sound.
+- In auto the weapon fires while the button is held. In the other two modes it fires on each press.
+- The burst state calls a burst action three times in its state list, which suggests a 3-round burst. That is inferred. A separate counter for remaining burst shots exists, and its start value was not read.
+- The starting mode was not shown. An unset integer would be 0, which is semi, but this was not verified.
+- The HUD reads the mode and shows SEMI, BURST or AUTO.
+- No other weapon file in the search matched a fire mode term.
+
+### Default bindings
+
+| Action | Default key | Mechanism |
+|---|---|---|
+| Weapon secondary action / swap hands | V | Sets `doda_weapon_secondary` |
+| Swap Beretta (manual weapon action) | none found | Sets `doda_swap_beretta` |
+| Manual Weapon Action / Fire Mode | none found | Alias of `+user3` |
+| Cycle left-hand fire mode | C | Alias of `+user3` |
+| Cycle right-hand fire mode | B | Network event `DoDA_CycleRightFireMode` |
+| Reload | R | `+reload` |
+| Toggle Akimbo | N | Network event `DoDA_ToggleAkimbo` |
+| Toggle Dual Wield | none found | Network event `DoDA_ToggleDualWield` |
+| Toggle pistol swap lock | none found | Sets `doda_toggle_pistol_swap_lock` |
+
+The binding-line search showed no default bind for the entries marked none found. Lines of `KEYCONF` that did not match the search were not read.
+
+### How the keys reach the weapons
+
+- Each of the two variables becomes a pressed flag on the tick the variable turns on and was off on the previous tick. The secondary pressed flag calls the secondary handler, and the swap-Beretta pressed flag calls the manual control handler. Neither call runs in Akimbo.
+- So V racks the shotgun and does nothing for the MP5KSD. The manual control, which has no default key, racks the shotgun and cocks the MP5KSD.
+- Fire mode is not routed through those handlers. `MP5ModeHandler` watches key presses during play, with no menu or console open. When the key is bound to the left-hand cycle command, `+doda_firemode` or `+user3`, and the ready weapon is the MP5KSD, it sends a network event that cycles the mode.
+- The right-hand cycle key is consumed and does nothing in single-weapon mode, which suggests per-hand modes were intended for Akimbo. That is a comment in the code, not implemented behavior.
+- The same handler sends a reload event for the MP5KSD on the reload key and does not consume the key. `TryReload` was not read.
+
+### Reconciling with the owner statement
+
+The owner statement that the secondary action changes the MP5 fire mode does not match the legacy code, where fire mode has its own key. Whether Unity combines them or keeps them separate is an open design decision.
+
+### Not captured
+
+`TryReload`, the starting fire mode, the burst counter use, the unmatched lines of `KEYCONF`, and any other use of `+user3`.

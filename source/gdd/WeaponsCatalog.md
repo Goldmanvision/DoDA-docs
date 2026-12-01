@@ -58,3 +58,39 @@ The text below was copied on 2026-11-30 from the Workbench Data Review section [
 Approved design for this catalog is not yet documented in the GDD. The findings above describe what the file contained at review time and are not design decisions.
 
 See also: [Data Reference](DataReference.html) and [GDD Conventions](GddConventions.html).
+
+## Fire mode columns proposal, December 1, 2026
+
+Status: proposal, not approved. No file in `doda-core` was changed, and no table on this page was changed.
+
+### Evidence
+
+- The legacy authoring file `data_authoring\source\weapons.csv` has nine columns: weapon_id, display_name, weapon_type, engine_class, tags, source_reference, description, sort_order and active. Its three rows are the Beretta M92, the pump-action shotgun and the MP5kSD. All three are inactive, and all have a blank engine_class.
+- The validator `doda_weapon_rules.py` (SHA-256 2BC3406E) allows the weapon types PISTOL, SHOTGUN, SMG and ASSAULT_RIFLE, requires uppercase semicolon-separated tags, and states that no balance values belong in this catalog. It writes `generated\data\weapon_catalog.json`.
+- Fire mode state exists only in the MP5KSD class. See Prototype Controls and Weapon Handling.
+
+### Proposed columns
+
+- `fire_modes`: an ordered, semicolon-separated list of values from SEMI, BURST and AUTO, in cycle order. Blank means a single fixed mode.
+- `default_fire_mode`: one value from that list. Blank means the first listed.
+- `burst_rounds`: a positive whole number, required when BURST is listed and blank otherwise.
+- The current mode, and the current mode per hand, are game state and stay out of the catalog.
+
+### Candidate values from legacy evidence
+
+- MP5kSD: SEMI;BURST;AUTO with SEMI as the default and 3 burst rounds. The default and the burst count are inferred and not verified.
+- Beretta M92 and pump-action shotgun: no cycling was found, so these stay blank until the owner decides.
+
+### Changes this would need in doda-core
+
+Add the columns to the column list, add value, membership and burst checks to the validator, add the matching keys to the exported JSON, add tests, raise the tool version and regenerate the JSON. None of this was done.
+
+### Not proposed
+
+- Magazine capacity: the MP5KSD has a 30-round magazine and 31 total, but the catalog states it holds no balance values, so the owner decides whether capacity belongs.
+- Dual-wield compatibility: the owner decided it is dynamic, not static, so whether a catalog default is also needed is open.
+
+### Open
+
+- Whether Unity gives fire mode its own key or folds it into the special action.
+- Whether Unity tracks fire mode per hand.
