@@ -34,7 +34,9 @@ The player-facing behavior carries over as design: first-person field play, the 
 
 The Project Files copy of `CVARINFO` and the copy on the branch `feature/workbench-data-bridge` were compared on 2026-12-01. They are the same except for the end of the file. The branch copy adds a section marked `DODA_UI_ACTIONS_V1` with one more user cvar, `doda_debug_ui_input` (bool, default false), described in the file as an optional UI input trace. The Project Files copy does not have it. The branch copy is probably the newer one, which is not confirmed. The cvar is a debug trace and not a gameplay setting. The local repository was not compared.
 
-## Uncommitted local changes
+## Uncommitted local changes (earlier comparison)
+
+Superseded by the section Local comparison, December 1, 2026 (commit c97e60e) at the end of this page. The changes listed below are consistent with now being committed.
 
 The local clone at `E:\Dev\doda-core` was compared with the branch `feature/workbench-data-bridge` on 2026-12-01. Its HEAD is the compared commit, and 71 of the 73 files checked are identical to it, including `CVARINFO`, `KEYCONF` and `LANGUAGE`. Two files have uncommitted local changes, and some new files are untracked. None of this is on the branch.
 
@@ -51,5 +53,30 @@ The owner said on 2026-12-01 that `suitguy` is a stand-in actor sprite for the i
 
 ## Open items
 
-- Compare these files with the local E:\core repository. The GitHub branch comparison covers `zscript.txt` and `MAPINFO` only.
+- Compare the `.zs` file bodies with the local `E:\Dev\doda-core` repository. The December 1, 2026 local comparison covers the root lump files and the include list only, see below.
 - Confirm which prototype behaviors were actually playable.
+
+## Local comparison, December 1, 2026 (commit c97e60e)
+
+Source: the local clone at `E:\Dev\doda-core`, branch `feature/workbench-data-bridge`, HEAD `c97e60e`. No tracked file has uncommitted edits. The 16 untracked paths are `MAP01` and `MAP05` WAD autosave and backup files. This section covers the root lump files and the include list. The bodies of the `.zs` files were not read.
+
+### Verified in the local repository
+
+- `zscript.txt` has 71 includes and every included file exists.
+- `MAPINFO` sets the player class `FieldAgent`, the status bar class `DoDAHUD` and the nine event handlers listed above. It lists five maps: MAP01 "FBI:DDA GARAGE - NYC", MAP02 "FBI:DDA OFFICES - NYC", MAP03 "TULPA LOBBY", MAP04 "TULPA RAID" and MAP05 "CAVERN MOUTH". MAP05 returns to MAP01.
+- `MAPINFO` has the entry `11001 = "suitguy"`, and `zscript.txt` includes `suitguy.zs`. The earlier uncommitted list is consistent with these now being in `c97e60e`. The commit contents were not listed.
+
+### Present on disk but not included by zscript.txt
+
+- `MissionSystem\MissionOverlay.zs`, `MissionSystem\MissionTransferProbe.zs` and `MissionSystem\Things\EvidencePickup.zs`.
+- The five `Preview\FOIMSXPreview*.zs` files.
+- `UI\FOIMSX\FOIMSXHostLifecycleProbe.zs`.
+- `WeaponSystem\WeaponBase_bak.zs` and `WeaponSystem\Debug\WeaponDebugPrinter.zs`.
+- `World\Computers\DesktopActor.zs`, `World\Computers\LaptopActor.zs` and `World\Vehicles\CarActor.zs`.
+
+Whether these are unused, loaded another way or kept as backups is not known.
+
+### Not checked
+
+- The bodies of all `.zs` files, `MODELDEF`, the models and the WADs.
+- The exact contents of commit `c97e60e`.

@@ -8,7 +8,7 @@ DoDA first existed as a first-person prototype in the GZDoom family of engines (
 
 ## How to read these pages
 
-- Project Files copy: read from the copy uploaded to the project. Where a page says it was compared with the feature branch, that comparison used the GitHub branch `feature/workbench-data-bridge`, not the local E:\core repository, which has not been compared.
+- Project Files copy: read from the copy uploaded to the project. Where a page says it was compared with the feature branch, that comparison used the GitHub branch `feature/workbench-data-bridge`, not the local E:\Dev\doda-core repository, which has not been compared.
 - Owner statement: described by the project owner and not found in the files.
 - Not yet checked: not compared with the local repository.
 

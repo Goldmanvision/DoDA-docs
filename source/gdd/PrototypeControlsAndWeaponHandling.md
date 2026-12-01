@@ -60,5 +60,34 @@ The WeaponSystem region includes HandState, DetachableMagazineState, HandSwapCon
 
 ## Open items
 
-- Compare the weapon code and CVARINFO with the repository. The KEYCONF comparison used the GitHub branch only.
+- Compare the weapon code bodies with the local repository. `KEYCONF`, `CVARINFO` and the include list were checked against the local `E:\Dev\doda-core` at `c97e60e` on December 1, 2026, see below.
 - Record the aim-box size and the midpoint threshold value.
+
+## Local comparison, December 1, 2026 (commit c97e60e)
+
+Source: local `E:\Dev\doda-core`, branch `feature/workbench-data-bridge`, HEAD `c97e60e`. The local `KEYCONF` has 142 lines and 4,874 bytes. The local `CVARINFO` has 31 lines and 916 bytes.
+
+### Verified in the local repository
+
+- Every row of the key bindings table and the FOIMS-X UI controls table matches the local `KEYCONF`.
+- The legacy aliases for a pistol swap, a manual fire mode and a pistol swap lock exist in the local `KEYCONF` with no default keys.
+- The local `CVARINFO` has the `DODA_UI_ACTIONS_V1` section with the user variable `doda_debug_ui_input`. This is consistent with the branch copy described on the overview page. The two were not compared byte for byte.
+
+### Legacy bindings and the December 1 Unity decisions
+
+The legacy bindings are evidence, not approved design. The Unity input decisions are on [Input Bindings](InputBindings.html).
+
+| Key | Legacy `KEYCONF` | Unity decision |
+| --- | --- | --- |
+| Q and E | Left and right lean | Tap selects the left or right weapon. Hold leans and aims it |
+| Z and X | Equip left or right hand weapon | Not mentioned in the Unity decisions |
+| V | Weapon secondary and swap hands | Swaps the active hand. In akimbo, holding it aims both weapons |
+| N | Toggle akimbo | Not mentioned in the Unity decisions |
+| Right mouse | Deadzone aim mode | Aims with the deadzone aim box |
+| 1 to 4 | Fixed: holster, B92 pistols, shotgun, MP5KSD | Slots bound from TAPLINE, 4 for now |
+| Tab | FOIMS-X next category | Opens TAPLINE |
+
+### Still open
+
+- Tab is used by the legacy FOIMS-X UI and by the TAPLINE decision. Whether they apply in different input modes is undecided.
+- How `LeanInput.zs` handles Q and E, such as tap, hold or toggle, was not read.
