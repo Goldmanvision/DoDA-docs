@@ -136,3 +136,29 @@ The Workbench folder has no test runner script, and the tests use the standard u
 ### Not read
 
 How the page registry, the GUI, the prerequisite rules and the hostile rules use the weapon data; the hostile test helper that builds weapon rows; and any other test that checks catalog headers.
+
+## doda-core editor and registry dependencies, December 1, 2026
+
+Source: local `E:\Dev\doda-core`, branch `feature/workbench-data-bridge`, commit `c97e60e`, read-only, with no tracked changes. Line ranges were read from `doda_page_registry.py` (SHA-256 ECA8FB81), `doda_content_gui.py` (1826638F), `doda_task_prerequisite_rules.py` (E65E8C42), `doda_hostile_rules.py` (3CE70FFC) and `tests\test_hostile_rules.py` (3B807E4E). The code was read as written and not run.
+
+### Editor definition
+
+- The page registry holds an editor definition for the weapons table with the same nine fields as the validator, in the same order. Weapon type is a choice field fed from the validator's type list, engine class and tags are optional text, description is multiline, sort order is an integer and active is a boolean.
+- A consistency check near line 1015 compares each editor table's column list with the matching validator column list, weapons included, and reports "metadata columns differ from validator" on a mismatch. So the editor definition must change together with the validator, in the same column order.
+- An optional choice field exists elsewhere in the registry, so optional choice fields are an established pattern. No optional integer field was seen, and whether the editor accepts a blank integer was not read.
+- The name of the consistency check function and the tests that run it were not read.
+
+### Code that does not appear to need changes
+
+- The Workbench GUI calls the weapon exporter and validator in its export and validate flows, and no weapon column use appeared in the lines read.
+- The task prerequisite rules and the network editor use only the weapon type list.
+- The hostile rules read the weapon table with the weapon column list and use the weapon identifiers only.
+- The hostile test helper builds weapon rows without any new keys. The test writer is expected to fill missing keys with blanks, so new blank columns should not break it, provided the validator accepts blank values.
+
+### Proposed change set
+
+These files would change, none have yet: the weapons CSV, the weapon validator and exporter, the editor definition in the page registry, the weapon tests, and the regenerated weapon catalog JSON. The validator must treat blank values in the new columns as valid.
+
+### Not read
+
+The editor field and table definitions, how the editor handles blank integers, the consistency check function and its tests, and whether the generated weapon JSON is tracked in version control.
