@@ -180,4 +180,4 @@ See [Prototype Controls and Weapon Handling](PrototypeControlsAndWeaponHandling.
 
 ## Legacy fire mode keys, December 1, 2026
 
-In the legacy prototype, fire mode has its own default keys: C cycles the left-hand fire mode and B cycles the right-hand fire mode, which does nothing in single-weapon mode. V is the secondary action and swap hands key. The table of default keys and the code path are on [Prototype Controls and Weapon Handling](PrototypeControlsAndWeaponHandling.html). Whether Unity keeps a separate fire mode key is an open design decision.
+In the legacy prototype, fire mode has its own default keys: C cycles the left-hand fire mode and B cycles the right-hand fire mode, which does nothing in single-weapon mode. V is the secondary action and swap hands key. The table of default keys and the code path are on [Prototype Controls and Weapon Handling](PrototypeControlsAndWeaponHandling.html). The owner decided on December 1, 2026 that Unity changes fire mode with the V special action key, tracked per hand; see Prototype Controls and Weapon Handling.

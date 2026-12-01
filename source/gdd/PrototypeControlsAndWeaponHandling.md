@@ -317,8 +317,25 @@ The binding-line search showed no default bind for the entries marked none found
 
 ### Reconciling with the owner statement
 
-The owner statement that the secondary action changes the MP5 fire mode does not match the legacy code, where fire mode has its own key. Whether Unity combines them or keeps them separate is an open design decision.
+The owner statement that the secondary action changes the MP5 fire mode does not match the legacy code, where fire mode has its own key. The owner decided on December 1, 2026 that Unity changes fire mode with the special action key, V; see Owner decisions on fire mode below.
 
 ### Not captured
 
 `TryReload`, the starting fire mode, the burst counter use, the unmatched lines of `KEYCONF`, and any other use of `+user3`.
+
+## Owner decisions on fire mode, December 1, 2026
+
+- Unity changes fire mode with the special action key, V. This differs from the legacy prototype, which used separate keys, C and B.
+- Unity tracks the current fire mode per hand, so in Akimbo each hand keeps its own current mode.
+- The catalog columns that list the modes a weapon supports were approved. See Weapons Catalog.
+
+These are owner decisions, not implemented behavior. Nothing here was built or tested in Unity.
+
+### Open questions
+
+- Holding V enters Akimbo aim for both weapons, an earlier owner decision. How a V press for the special action differs from a V hold for Akimbo aim is not defined.
+- In Akimbo, which hand a V press changes is not defined.
+- Whether the legacy MP5KSD cock action is kept in Unity, and on which input, is not defined.
+- What the special action does for pistols is not defined. The legacy V key was also the swap hands key.
+- Whether a hand's current mode follows the weapon when hands swap is not defined.
+- The MP5KSD starting mode and the burst round count are still inferred from the legacy code.

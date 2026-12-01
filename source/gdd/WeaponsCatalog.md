@@ -61,7 +61,7 @@ See also: [Data Reference](DataReference.html) and [GDD Conventions](GddConventi
 
 ## Fire mode columns proposal, December 1, 2026
 
-Status: proposal, not approved. No file in `doda-core` was changed, and no table on this page was changed.
+Status: the three columns were approved by the owner on December 1, 2026 and are not yet implemented. No file in `doda-core` was changed, and no table on this page was changed.
 
 ### Evidence
 
@@ -92,5 +92,17 @@ Add the columns to the column list, add value, membership and burst checks to th
 
 ### Open
 
-- Whether Unity gives fire mode its own key or folds it into the special action.
-- Whether Unity tracks fire mode per hand.
+- Decided on December 1, 2026: Unity changes fire mode with the special action key, V.
+- Decided on December 1, 2026: Unity tracks the current fire mode per hand; the catalog lists only which modes a weapon supports.
+
+## Fire mode column approval, December 1, 2026
+
+The owner approved these three columns for the weapons catalog, as proposed above:
+
+- `fire_modes`: an ordered, semicolon-separated list of SEMI, BURST and AUTO. Blank means a single fixed mode.
+- `default_fire_mode`: one value from that list. Blank means the first listed.
+- `burst_rounds`: a positive whole number, required when BURST is listed.
+
+The approval covers the columns, not the candidate values. The MP5kSD default mode and burst round count are still inferred from legacy code. The Beretta M92 and the pump-action shotgun stay blank until the owner decides.
+
+Implementation is a separate task in `doda-core`: the column list, the validator checks, the exported JSON keys, the tests, the tool version and the regenerated JSON. It has not started, and no `doda-core` file was changed. The current mode is Unity game state, tracked per hand, and is not a catalog column.
