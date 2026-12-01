@@ -271,3 +271,26 @@ Status: WIP. Documentation only. Nothing here is implemented or verified in Unit
 - Still open: which weapon classes a spell hand can pair with, how many slots exist, and the TAPLINE binding screen. See [Input Bindings](InputBindings.html).
 
 Status: WIP. Documentation only. Nothing here is implemented or verified in Unity.
+
+## Owner decisions, December 1, 2026 (spell pairing and dual wield compatibility)
+
+### Decided
+
+- All spells can be cast one handed.
+- A spell can be paired with any dual wield compatible weapon.
+- Dual wield compatibility is a dynamic boolean on the weapon, not a fixed property. The player can obtain a dual-wield-any-this-weapon enchantment, so the value can change at runtime. The enchantment itself is TBD.
+
+### Proposed, not decided
+
+- The earlier compatible classes (pistols, SMGs and one-handed sawed-off shotguns) become the starting values of the boolean. They are defaults, not a rule.
+- The boolean is read from a runtime weapon state rather than from the authored weapon record, so the enchantment can change it.
+
+### Still open
+
+- The enchantment: how it is obtained, its scope, and whether it is permanent.
+- Whether a spell paired with a spell is allowed. The owner said spells pair with compatible weapons.
+- Whether the required projectile magical attack for FPS combat tests is an approved or learned spell. The owner has not answered this yet.
+
+See [Input Bindings](InputBindings.html).
+
+Status: WIP. Documentation only. Nothing here is implemented or verified in Unity.

@@ -83,3 +83,33 @@ The tap and hold timings for Left Ctrl, Q and E must be tunable in the Unity Ins
 - How a number key picks the hand. It changes the active weapon, taken here as the weapon in the active hand.
 - The tap and hold timing values for Left Ctrl, Q and E.
 - The lean distance and angle, and whether a wall blocks a lean.
+
+## Owner decisions, December 1, 2026 (slot count, akimbo and stance scale)
+
+### Decided
+
+- There are 4 weapon slots for now. The count is provisional.
+- Akimbo mode: holding V enters aim mode for both weapons. Both are aimed with deadzone decoupled aim, like aim mode for a single weapon. Releasing V exits akimbo mode and returns the player to the mode they had before, either dual wield or single weapon.
+- Crouch is half the player's height and prone is a quarter of the player's height. Both must be tunable in the Unity Inspector.
+- The tap and hold timings for Left Ctrl, Q and E are set in the engine. Placeholder variables are used until the values are chosen.
+
+### Proposed, not decided
+
+```csharp
+// Placeholders. The values are set in the Inspector and are not decided.
+[SerializeField, Min(0f)] private float tapMaxSeconds;
+[SerializeField, Min(0f)] private float holdSeconds;
+[SerializeField, Range(0.05f, 1f)] private float crouchHeightFraction = 0.5f;
+[SerializeField, Range(0.05f, 1f)] private float proneHeightFraction = 0.25f;
+```
+
+- The number keys select slots 1 to 4. The owner gave the slot count but did not state the key mapping.
+
+### Still open
+
+- The TAPLINE binding screen.
+- Lean distance, angle and wall blocking.
+- Obstacle heights per stance, the NPC eye height and the sight rules. The stance heights above are the starting inputs for these.
+- Whether the slot count stays at 4.
+
+Status: WIP. Documentation only. Nothing here is implemented or verified in Unity.
