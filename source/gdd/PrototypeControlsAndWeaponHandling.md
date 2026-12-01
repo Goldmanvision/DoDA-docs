@@ -79,10 +79,10 @@ The legacy bindings are evidence, not approved design. The Unity input decisions
 
 | Key | Legacy `KEYCONF` | Unity decision |
 | --- | --- | --- |
-| Q and E | Left and right lean | Tap selects the left or right weapon. Hold leans and aims it |
+| Q and E | Left and right lean | Tap selects the left or right weapon. Hold leans and aims it. Releasing exits the lean. Both held together raise the player slightly (tip-toe) |
 | Z and X | Equip left or right hand weapon | Not mentioned in the Unity decisions |
-| V | Weapon secondary and swap hands | Swaps the active hand. In akimbo, holding it aims both weapons |
-| N | Toggle akimbo | Not mentioned in the Unity decisions |
+| V | Weapon secondary and swap hands | Switch and special weapon action, and the hand swap in dual wield. Holding it in akimbo mode gives the akimbo aim box, which aims both weapons as one |
+| N | Toggle akimbo | Unassigned in Unity. Akimbo is the B key and dual wield is the C key |
 | Right mouse | Deadzone aim mode | Aims with the deadzone aim box |
 | 1 to 4 | Fixed: holster, B92 pistols, shotgun, MP5KSD | Slots bound from TAPLINE, 4 for now |
 | Tab | FOIMS-X next category | Opens TAPLINE |
@@ -90,7 +90,7 @@ The legacy bindings are evidence, not approved design. The Unity input decisions
 ### Still open
 
 - Tab is used by the legacy FOIMS-X UI and by the TAPLINE decision. Whether they apply in different input modes is undecided.
-- How `LeanInput.zs` handles Q and E, such as tap, hold or toggle, was not read.
+- How `LeanInput.zs` handles Q and E was read on December 1, 2026, see Legacy source reading below.
 
 ## Legacy source reading, December 1, 2026
 
@@ -123,7 +123,30 @@ Source: local `E:\Dev\doda-core` at `c97e60e`, files `LeanInput.zs`, `LeanContro
 
 - Legacy V toggles to the opposite hand. The Unity decision keeps V as the hand swap and adds aim mode for both weapons while it is held in akimbo.
 - Legacy hold Q or E leans and locks the matching hand. The Unity decision keeps this and adds tap to activate the weapon. The tap behavior and timings are new.
-- Legacy akimbo is a toggle on N. The Unity decision is to hold V, returning to the previous mode on release.
-- Legacy hand selection can follow the reticle side in deadzone aim. Whether that also applies in Unity is undecided.
+- Legacy akimbo is a toggle on N. In Unity, B enters akimbo, C enters dual wield, and holding V in akimbo mode gives the akimbo aim box. Whether releasing V also exits akimbo is unclear and is logged as open. An earlier version of this page said akimbo is hold V. That was a misreading, corrected on December 1, 2026.
+- Legacy hand selection follows the reticle side in deadzone aim. The owner decided on December 1, 2026 that this carries over to Unity in dual wield.
 
 See [Input Bindings](InputBindings.html).
+
+## Owner decisions on the legacy comparison, December 1, 2026
+
+### Decided by the owner
+
+- All legacy weapon behaviors, except spells, were active in the prototype. This is an owner statement. It was not checked by running the build.
+- Legacy weapon slots held hardcoded weapons through the GZDoom binds. Unity replaces this with the bindable slot system recorded on [Input Bindings](InputBindings.html).
+- Reticle-side hand selection in dual wield carries over from legacy to Unity, including its hysteresis hold band.
+- Releasing Q or E exits the lean.
+- Holding Q and E together raises the player slightly, by a few real-world inches, like standing on tip-toe. It works in any stance. Legacy cancelled the lean in this case instead.
+- B enters akimbo, C enters dual wield, and N is unassigned. V is the switch and special weapon action, and the hand swap in dual wield. Holding V in akimbo mode gives the akimbo aim box.
+
+### Purpose of this legacy documentation
+
+The owner wants the legacy behaviors documented thoroughly so that important details are not forgotten during Unity development. Examples named by the owner are reticle-side hand selection, aim box hysteresis, and Q and E held together.
+
+### Still open
+
+- Whether B and C are holds or toggles in Unity.
+- Whether releasing V exits akimbo mode or only the akimbo aim box.
+- The size of the Unity hysteresis band. The legacy band is 30 percent of the yaw limit on each side, and the yaw limit was not read.
+- The aim-box size.
+- What the special weapon action does for each weapon. The owner statements above give racking the shotgun and changing the MP5 fire mode.

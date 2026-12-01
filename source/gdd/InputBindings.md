@@ -89,7 +89,7 @@ The tap and hold timings for Left Ctrl, Q and E must be tunable in the Unity Ins
 ### Decided
 
 - There are 4 weapon slots for now. The count is provisional.
-- Akimbo mode: holding V enters aim mode for both weapons. Both are aimed with deadzone decoupled aim, like aim mode for a single weapon. Releasing V exits akimbo mode and returns the player to the mode they had before, either dual wield or single weapon.
+- Akimbo mode: entered with the B key, see the section Hand keys, tip-toe and legacy carry-over below. Holding V in akimbo mode gives the akimbo aim box, where both weapons are aimed as one with deadzone decoupled aim, like aim mode for a single weapon. An earlier statement was that releasing V exits akimbo mode and returns the player to the previous mode. Whether that still holds with B as the entry key is unconfirmed.
 - Crouch is half the player's height and prone is a quarter of the player's height. Both must be tunable in the Unity Inspector.
 - The tap and hold timings for Left Ctrl, Q and E are set in the engine. Placeholder variables are used until the values are chosen.
 
@@ -124,3 +124,31 @@ The values below come from the legacy ZScript in `E:\Dev\doda-core` at `c97e60e`
 - Hand selection by reticle side: the legacy hold band is 30 percent of the yaw limit on each side.
 
 See [Prototype Controls and Weapon Handling](PrototypeControlsAndWeaponHandling.html) for the full reading.
+
+## Hand keys, tip-toe and legacy carry-over, December 1, 2026
+
+### Decided
+
+- B enters akimbo. C enters dual wield. N is unassigned.
+- V is the switch and special weapon action, and the hand swap in dual wield. Holding V in akimbo mode gives the akimbo aim box, which aims both weapons as one.
+- Reticle-side hand selection in dual wield carries over from the legacy prototype, including the hysteresis hold band.
+- Releasing Q or E exits the lean.
+- Holding Q and E together raises the player slightly, by a few real-world inches, in any stance. This is called tip-toe or lean up.
+- The legacy hardcoded weapon slots are replaced by the bindable slot system.
+
+### Proposed, not decided
+
+```csharp
+// Placeholder. The value is set in the Inspector and is not decided.
+[SerializeField, Min(0f)] private float tipToeRaiseMeters;
+```
+
+### Still open
+
+- Whether B and C are holds or toggles.
+- Whether releasing V exits akimbo mode, as an earlier statement said, or only the akimbo aim box.
+- The size of the hysteresis band and the aim box. The legacy band is 30 percent of the yaw limit on each side.
+- How tip-toe interacts with crouch, prone, cover heights and NPC sight, and how fast the raise happens.
+- What the special weapon action does for each weapon.
+
+See [Prototype Controls and Weapon Handling](PrototypeControlsAndWeaponHandling.html) for the legacy source reading.

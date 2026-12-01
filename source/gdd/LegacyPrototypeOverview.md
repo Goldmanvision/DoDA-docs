@@ -54,7 +54,7 @@ The owner said on 2026-12-01 that `suitguy` is a stand-in actor sprite for the i
 ## Open items
 
 - Compare the `.zs` file bodies with the local `E:\Dev\doda-core` repository. The December 1, 2026 local comparison covers the root lump files and the include list only, see below.
-- Confirm which prototype behaviors were actually playable.
+- Owner statement, December 1, 2026: all legacy weapon behaviors except spells were active. This was not checked by running the build.
 
 ## Local comparison, December 1, 2026 (commit c97e60e)
 
