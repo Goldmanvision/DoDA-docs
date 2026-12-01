@@ -150,7 +150,7 @@ See [Prototype Controls and Weapon Handling](PrototypeControlsAndWeaponHandling.
 - Resolved: releasing V closes only the Akimbo aim box and returns to regular Akimbo.
 - The size of the hysteresis band and the aim box. The legacy band is 30 percent of the yaw limit on each side. The legacy yaw limit is 12.0, so the band is 3.6 on each side. The legacy pitch limit is 8.0.
 - Tip-toe is available in every stance. Its height and speed are undecided and require Unity testing. Detailed stance, cover and NPC-sight interactions remain unresolved.
-- What the special weapon action does for each weapon.
+- What the special weapon action does for each weapon. The legacy code racks the shotgun and cocks the MP5KSD; see Prototype Controls and Weapon Handling.
 - Resolved at the control level: X toggles swap lock in Unity. In the inspected legacy code, manual requests bypass the automatic-request lock check only; other checks can still reject them.
 
 See [Prototype Controls and Weapon Handling](PrototypeControlsAndWeaponHandling.html) for the legacy source reading.
@@ -167,7 +167,7 @@ See [Prototype Controls and Weapon Handling](PrototypeControlsAndWeaponHandling.
 ### Legacy evidence qualifications
 
 - In the supplied PistolBase.zs excerpt at c97e60e, manual requests bypass the non-manual swap-lock check only. They are not guaranteed to succeed: other checks can reject them.
-- In the supplied WeaponBase.zs excerpts, a desired hand is calculated before the shown akimbo gating. Actual swap execution depends on requestGate, whose definition was not inspected. Desired-hand calculation is not evidence that a swap occurs during Akimbo.
+- In the supplied WeaponBase.zs excerpts, a desired hand is calculated before the shown akimbo gating. The later request gate requires that Akimbo is not active, so no hand swap request is sent in Akimbo in the inspected code. See Legacy request gate and weapon handlers on Prototype Controls and Weapon Handling.
 - X is an approved Unity binding, not evidence that legacy used X for swap lock. Exact Unity lock implementation and interactions are not established solely by this binding decision.
 
 ### Evidence and remaining work

@@ -149,7 +149,7 @@ The owner wants the legacy behaviors documented thoroughly so that important det
 - Resolved: releasing V closes only Akimbo Aim and leaves regular Akimbo active.
 - The size of the Unity hysteresis band. The legacy band is 30 percent of the yaw limit on each side, which is 3.6 with the legacy yaw limit of 12.0.
 - The Unity aim-box size. The legacy limits are 12.0 yaw and 8.0 pitch, so the box is 24 by 16 degrees in total.
-- What the special weapon action does for each weapon. The owner statements above give racking the shotgun and changing the MP5 fire mode.
+- What the special weapon action does for each weapon. The owner statements above give racking the shotgun and changing the MP5 fire mode. The legacy code racks the shotgun and cocks the MP5KSD; see Legacy request gate and weapon handlers below.
 
 ## Legacy deadzone HUD and parameter sources, December 1, 2026
 
@@ -173,14 +173,14 @@ Source: local `E:\Dev\doda-core` at `c97e60e`, files `UI\FieldAgent\HUDDeadzone.
 ### Swap input and gating
 
 - The swap input is the console variable `doda_swap_beretta`, read in `WeaponBase.zs`. A press is detected when the value goes from up to down.
-- The inspected manual-swap resolution and secondary/manual-control calls are gated by !isAkimbo. The initial desired-hand calculation is shown before that gate; actual swap execution still depends on the uninspected requestGate.
+- The manual-swap resolution and the secondary and manual-control calls require that Akimbo is not active. The initial desired-hand calculation runs before that gate, but the later request gate also requires that Akimbo is not active, so no swap request is sent in Akimbo.
 - The pistol swap lock rejects non-manual requests at its lock check. Manual requests bypass that check, not all subsequent request checks. The legacy physical key mapping is not established by this check.
 - `WeaponBase_bak.zs` sits in the same folder with similar swap code. It is treated as a backup copy, not as current behavior.
 
 ### Still open
 
 - Mouse sensitivity and the trackball response value, and the rest of `DoDAPlayerBase.zs` between lines 45 and 135, which were not read.
-- The code in `WeaponBase.zs` between the lines read, including how the request gate is set and what the three handler functions do.
+- The unread code in `WeaponBase.zs` between the lines read, the source of the fire lock value, and the shotgun rack logic in `Shotgun.zs` lines 299 to 349.
 - Which keys the console variables `doda_swap_beretta` and `doda_weapon_secondary` are bound to. The earlier reading recorded V as the secondary action key. Whether the swap variable is also on V was not rechecked.
 - Whether `WeaponBase_bak.zs` is used at all.
 
@@ -199,12 +199,12 @@ Source: local `E:\Dev\doda-core` at `c97e60e`, files `CharacterClasses\DoDAPlaye
 ### Swap pipeline in WeaponBase
 
 - Each update reads the deadzone state, the yaw and pitch gaps and the yaw limit. Without a player agent the yaw limit falls back to 12.0.
-- The inspected code first calculates a desired hand with the manual swap flag off, before the shown akimbo gating. This does not establish that an actual swap occurs in Akimbo; requestGate remains uninspected.
+- The inspected code first calculates a desired hand with the manual swap flag off, before the shown akimbo gating. The request gate that follows is closed in Akimbo, so this calculation does not lead to a swap request there.
 - Three console variables are read, each with press detection from up to down: `doda_swap_beretta` for the hand swap, `doda_weapon_secondary` for the secondary action, and `doda_toggle_pistol_swap_lock` for the pistol swap lock.
 - The lock is toggled only when the ready weapon is this weapon and a pistol is present.
 - When not in akimbo and the swap is pressed, the hand is resolved again with the manual flag on. If a lean lock is active, the locked hand is updated to the new hand, so V during a lean changes which hand the lean holds.
 - When not in akimbo, the secondary action calls `HandleSecondaryWeaponAction` and the swap calls `HandleManualWeaponControl`, both only if this weapon is the ready weapon. Deadzone aim becoming active calls `HandleDeadzoneAimActivated`. What these three functions do was not read.
-- At the end the pistol receives `RequestHandSwap` with the requested hand and the manual flag, when the request gate is set. How the gate is set was not read.
+- At the end the pistol receives `RequestHandSwap` with the requested hand and the manual flag only when the request gate is true, see Legacy request gate and weapon handlers below.
 
 ### Pistol swap lock
 
@@ -234,7 +234,7 @@ Source: local `E:\Dev\doda-core` at `c97e60e`, files `CharacterClasses\DoDAPlaye
 ### Legacy evidence qualifications
 
 - In the supplied PistolBase.zs excerpt at c97e60e, manual requests bypass the non-manual swap-lock check only. They are not guaranteed to succeed: other checks can reject them.
-- In the supplied WeaponBase.zs excerpts, a desired hand is calculated before the shown akimbo gating. Actual swap execution depends on requestGate, whose definition was not inspected. Desired-hand calculation is not evidence that a swap occurs during Akimbo.
+- In the supplied WeaponBase.zs excerpts, a desired hand is calculated before the shown akimbo gating. The later request gate requires that Akimbo is not active, so no hand swap request is sent in Akimbo in the inspected code. See Legacy request gate and weapon handlers on Prototype Controls and Weapon Handling.
 - X is an approved Unity binding, not evidence that legacy used X for swap lock. Exact Unity lock implementation and interactions are not established solely by this binding decision.
 
 ### Evidence and remaining work
@@ -242,5 +242,37 @@ Source: local `E:\Dev\doda-core` at `c97e60e`, files `CharacterClasses\DoDAPlaye
 Owner decisions: December 1, 2026, 15:46, 15:57 and 15:59 EST. Legacy qualifications derive from the previously supplied read-only source excerpts; no additional source capture or runtime test was performed.
 
 These decisions resolve the corresponding questions in GDD-326 and GDD-333 only where stated. Prior records retain their historical evidence and coverage. Unity aim-box dimensions, hysteresis values, detailed swap-lock interactions, tip-toe tuning and the uninspected legacy request gate remain open. Documentation integration does not claim implementation, manual document review or runtime validation.
+
+See [Input Bindings](InputBindings.html).
+
+## Legacy request gate and weapon handlers, December 1, 2026
+
+Source: local `E:\Dev\doda-core`, branch `feature/workbench-data-bridge`, commit `c97e60e`. Read-only capture of `WeaponSystem\WeaponBase.zs` (SHA-256 6591D5A2), `Weapons\Shotguns\Shotgun.zs` (SHA-256 4985DC87) and `Weapons\SMGs\MP5KSD.zs` (SHA-256 2DDF53B1). The repository has untracked map autosave and backup files, which were not examined and are not tracked source changes. The code was read as written and not run. This is legacy evidence, not approved Unity design.
+
+### Request gate
+
+- The gate is true only when all of these hold: Akimbo is not active, a pistol is present, this weapon is the ready weapon, no weapon change is pending, the requested hand differs from the actual hand, the fire lock count is not above zero, and the weapon is not in the Reload state.
+- When the gate is true, the pistol receives `RequestHandSwap` with the requested hand and the swap-pressed flag.
+- Because the gate requires that Akimbo is not active, no hand swap request is sent in Akimbo in the inspected code. This resolves the question left open on this page about desired-hand calculation during Akimbo.
+- Where the fire lock count is set was not read. A pipeline print function exists with an empty body.
+
+### Handler functions
+
+- The base class defines `HandleManualWeaponControl`, `HandleSecondaryWeaponAction` and `HandleDeadzoneAimActivated` as empty functions.
+- In the base class update, the deadzone activation handler is called when aim has just become active and this weapon is ready, with no condition on Akimbo. The secondary action and the manual control handlers are called only when Akimbo is not active.
+- The shotgun overrides all three. Its manual control calls its secondary action. The secondary action does nothing during an active rack animation and otherwise branches on the weapon state, such as low ready, rack wait, ready and a pending rack. Lines 299 to 349 of that logic were not captured, so the rack behavior is not recorded in full.
+- When deadzone aim becomes active, the shotgun moves to the `LowerToLowReady` state if a rack is pending or the chamber is empty, unless it is already in the extended low-ready state family.
+- The MP5KSD overrides only the manual control handler. It does nothing while reloading, in a burst, or in the fire, burst fire, reload or cock states. Otherwise, if the chamber is empty and the magazine has rounds, it enters the `Cock` state.
+- The MP5KSD file has no override of the secondary action or the deadzone activation handler, so those do nothing for that weapon in the inspected code.
+- No other non-backup `.zs` file in the `DoDA` folder declares or calls these handlers, apart from `WeaponBase.zs`.
+
+### Comparison with owner statements
+
+- The owner statement is that the secondary action racks the shotgun or changes the MP5 fire mode. The shotgun part matches the code. For the MP5KSD, the swap-variable control cocks the weapon, and no fire mode change appears in these handlers. The legacy table lists a separate key, B, that cycles the right-hand fire mode through its own event, and `MP5ModeHandler` was not read. How the owner statement maps to the code is unconfirmed.
+
+### Not captured
+
+- Binding routes: the search of the `DoDA` source folder returned no matches for the console variables or the toggle events, so the keys behind `doda_swap_beretta` and `doda_weapon_secondary` are not established by this capture.
+- The part of `RequestHandSwap` after the lock check and the same-hand check, `MP5ModeHandler`, the source of the fire lock count, and the shotgun lines 299 to 349.
 
 See [Input Bindings](InputBindings.html).
