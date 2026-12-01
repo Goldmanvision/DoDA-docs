@@ -23,6 +23,7 @@ The Unity project is a test-room scaffold built in numbered tickets. It has a fi
 | `DoDA.TestRoom` | `FieldInputRouter`, `ReticleAim`, `TestRoomPlayerMover`, `FieldInputMode` | Field input, the aim box and movement. Marked as Ticket 01 test scripts, with aim reworked in Ticket 03 |
 | `DoDA.FoimsX` | `FoimsXOverlayController`, `PersonnelSnapshotV1`, `PersonRecordV1`, `PersonnelSnapshotValidator`, `IPersonnelSnapshotSource`, `PersonnelSampleSource`, `PersonnelViewState` | The FOIMS-X personnel overlay and its data |
 | `DoDA.FoimsX.EditorTools` | `FoimsXOverlaySetup`, `FoimsXTicket02Build`, `FoimsXTicket03Build` | Menu items under DoDA: add the overlay to TestRoom, and build tickets 02 and 03 for Windows x64 Mono |
+| `DoDA.TestRoom.EditorTools` | `TestRoomSceneBuilder` | The menu item DoDA/Build Test Room Scene, which calls a static `Build` method. Only its declarations were listed on December 1, 2026. Its body was not read |
 | none | `Readme`, `ReadmeEditor` | Template tutorial files in `TutorialInfo` |
 
 ## Patterns in the code
@@ -116,7 +117,7 @@ A proposed folder for the first new system is `Assets\DoDA\Spellcasting`, with `
 | Hands and casting | `FieldInputRouter.Mode`, `ReticleAim`, the player camera | An aim source adapter, and the hand inputs |
 | Spellbook | A catalog source and the hand model | The TAPLINE UI design, which is undecided |
 | Spell data | The snapshot pattern | A loader and the data delivery route, which are undecided |
-| Weapons and akimbo | The hand model | The akimbo and dual wield rules, which are undecided |
+| Weapons and akimbo | The hand model | The akimbo and dual wield rules are recorded in [Input Bindings](InputBindings.html) and [Spellcasting Architecture](SpellcastingArchitecture.html). A dynamic dual wield compatibility flag on the weapon is proposed. Numeric values such as timings and lean are undecided |
 
 ## Unity references
 
@@ -133,7 +134,8 @@ A proposed folder for the first new system is `Assets\DoDA\Spellcasting`, with `
 - Whether `FieldInputRouter` stays a test script or becomes the permanent input owner.
 - What the FOIMS-X scripts do inside their bodies, and how personnel data will come from the real simulation.
 - Whether the FOIMS-X and TAPLINE interfaces share a UI approach.
-- The contents of `TestRoomSceneBuilder` and the scenes, which were not read.
+- The body of `TestRoomSceneBuilder` and the contents of the scenes, which were not read.
+- Where the Inspector-tunable stance height fractions (crouch half, prone a quarter of player height) and the input timing placeholders live: on `TestRoomPlayerMover`, on a new input component, or elsewhere. The owner has not decided.
 
 ## Data delivery options, December 1, 2026
 
