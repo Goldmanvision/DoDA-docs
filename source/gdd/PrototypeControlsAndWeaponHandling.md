@@ -61,7 +61,7 @@ The WeaponSystem region includes HandState, DetachableMagazineState, HandSwapCon
 ## Open items
 
 - Compare the weapon code bodies with the local repository. `KEYCONF`, `CVARINFO` and the include list were checked against the local `E:\Dev\doda-core` at `c97e60e` on December 1, 2026, see below.
-- Record the aim-box pitch limit. The legacy yaw limit is 12.0, and the hand-swap thresholds that scale with it are recorded below.
+- The legacy aim-box limits are 12.0 yaw and 8.0 pitch, and the hand-swap thresholds that scale with the yaw limit are recorded below. Unity values are undecided.
 
 ## Local comparison, December 1, 2026 (commit c97e60e)
 
@@ -148,7 +148,7 @@ The owner wants the legacy behaviors documented thoroughly so that important det
 - Whether B and C are holds or toggles in Unity.
 - Whether releasing V exits akimbo mode or only the akimbo aim box.
 - The size of the Unity hysteresis band. The legacy band is 30 percent of the yaw limit on each side, which is 3.6 with the legacy yaw limit of 12.0.
-- The aim-box pitch limit. The legacy yaw limit is 12.0 and the pitch limit was not read.
+- The Unity aim-box size. The legacy limits are 12.0 yaw and 8.0 pitch, so the box is 24 by 16 degrees in total.
 - What the special weapon action does for each weapon. The owner statements above give racking the shotgun and changing the MP5 fire mode.
 
 ## Legacy deadzone HUD and parameter sources, December 1, 2026
@@ -158,9 +158,9 @@ Source: local `E:\Dev\doda-core` at `c97e60e`, files `UI\FieldAgent\HUDDeadzone.
 ### Aim box values
 
 - The yaw limit is 12.0. It is set in `CharacterClasses\DoDAPlayerBase.zs`, and `HUD.zs` and `WeaponBase.zs` read it through `GetDeadzoneYawLimit`. The HUD passes it to `Tan`, so the unit is degrees.
-- The player base file clamps requested yaw to plus or minus the limit and stores the excess as overflow yaw. What happens to the overflow was not read.
+- The player base file clamps requested yaw to plus or minus the limit and passes the excess to the view, see Legacy deadzone input and swap pipeline below.
 - The hand-selection hold band is 30 percent of the yaw limit on each side, which is 3.6.
-- The pitch limit was not part of the search and was not read.
+- The pitch limit is 8.0, set in the same place. The aim box is 24 degrees wide and 16 degrees tall in total.
 
 ### How the aim box is drawn
 
@@ -172,14 +172,52 @@ Source: local `E:\Dev\doda-core` at `c97e60e`, files `UI\FieldAgent\HUDDeadzone.
 
 ### Swap input and gating
 
-- The swap input is a console variable read in `WeaponBase.zs`. A press is detected when the value goes from up to down. The variable name was not captured.
-- The search shows the hand swap request gated with `!isAkimbo` at two places in `WeaponBase.zs`. The surrounding code was not read, so the full rule is not recorded.
-- The pistol swap lock toggle is called from `WeaponBase.zs` and checked in `Weapons\Pistols\PistolBase.zs`. Its effect was not read.
+- The swap input is the console variable `doda_swap_beretta`, read in `WeaponBase.zs`. A press is detected when the value goes from up to down.
+- The manual hand swap, the secondary action and the manual weapon control run only when not in akimbo. The automatic hand selection runs in every case. See the pipeline section below.
+- The pistol swap lock refuses automatic hand requests and lets manual V swaps through, see the pipeline section below.
 - `WeaponBase_bak.zs` sits in the same folder with similar swap code. It is treated as a backup copy, not as current behavior.
 
 ### Still open
 
-- The pitch limit and what overflow yaw does.
-- The name of the swap console variable and the full `!isAkimbo` gating rule.
-- What the pistol swap lock does.
+- Mouse sensitivity and the trackball response value, and the rest of `DoDAPlayerBase.zs` between lines 45 and 135, which were not read.
+- The code in `WeaponBase.zs` between the lines read, including how the request gate is set and what the three handler functions do.
+- Which keys the console variables `doda_swap_beretta` and `doda_weapon_secondary` are bound to. The earlier reading recorded V as the secondary action key. Whether the swap variable is also on V was not rechecked.
 - Whether `WeaponBase_bak.zs` is used at all.
+
+## Legacy deadzone input and swap pipeline, December 1, 2026
+
+Source: local `E:\Dev\doda-core` at `c97e60e`, files `CharacterClasses\DoDAPlayerBase.zs`, `WeaponSystem\WeaponBase.zs` and `WeaponSystem\Weapons\Pistols\PistolBase.zs`, read only in the line ranges named below. The code was read as written and not run. These are legacy values and behavior, not Unity decisions.
+
+### Reticle input and limits
+
+- The reticle yaw and pitch offsets live in `DoDAPlayerBase` and are the sole authority for the gap between the aim direction and the red dot.
+- The limits are 12.0 for yaw and 8.0 for pitch, set once when the player starts, so they are the same for every weapon.
+- Mouse input is smoothed to give a light trackball inertia: each update the smoothed value moves toward the raw value by a response factor, and the result is scaled by sensitivity. The sensitivity and response values were not read.
+- Per the code comment, mouse right gives negative yaw and moves the dot right.
+- Inside the box the reticle moves without turning the view. Only the input beyond a limit is passed on. The excess yaw is added to the view angle, and the excess pitch is added to the view pitch, clamped between minus 89.0 and 89.0.
+
+### Swap pipeline in WeaponBase
+
+- Each update reads the deadzone state, the yaw and pitch gaps and the yaw limit. Without a player agent the yaw limit falls back to 12.0.
+- The hand is first resolved automatically with the manual swap flag off. This runs in every case, including akimbo.
+- Three console variables are read, each with press detection from up to down: `doda_swap_beretta` for the hand swap, `doda_weapon_secondary` for the secondary action, and `doda_toggle_pistol_swap_lock` for the pistol swap lock.
+- The lock is toggled only when the ready weapon is this weapon and a pistol is present.
+- When not in akimbo and the swap is pressed, the hand is resolved again with the manual flag on. If a lean lock is active, the locked hand is updated to the new hand, so V during a lean changes which hand the lean holds.
+- When not in akimbo, the secondary action calls `HandleSecondaryWeaponAction` and the swap calls `HandleManualWeaponControl`, both only if this weapon is the ready weapon. Deadzone aim becoming active calls `HandleDeadzoneAimActivated`. What these three functions do was not read.
+- At the end the pistol receives `RequestHandSwap` with the requested hand and the manual flag, when the request gate is set. How the gate is set was not read.
+
+### Pistol swap lock
+
+- In `RequestHandSwap`, automatic requests are refused while the lock is on. Manual requests, which come from the swap press, always pass.
+- A request for the hand already in use is ignored. The rest of the function was not read.
+- In effect, the lock freezes the reticle-driven and lean-driven hand selection and leaves the manual swap available.
+
+### Other read sites
+
+- `GetDeadzonePitchGap` is also read in `WeaponBase.zs` at line 1160, in `MP5KSD.zs` and in `Debug\WeaponTestHarness.zs`. What these do with it was not read.
+- `WeaponBase_bak.zs` was excluded from the pitch search. Whether it is used was not checked.
+
+### Comparison with the Unity decisions
+
+- Legacy uses separate variables for the hand swap and the secondary action. The Unity decision is that V is the switch and special weapon action and the hand swap in dual wield. How the two legacy variables map to V was not confirmed.
+- The legacy pistol swap lock has no stated Unity counterpart. Whether it carries over is logged as an open question.

@@ -147,8 +147,9 @@ See [Prototype Controls and Weapon Handling](PrototypeControlsAndWeaponHandling.
 
 - Whether B and C are holds or toggles.
 - Whether releasing V exits akimbo mode, as an earlier statement said, or only the akimbo aim box.
-- The size of the hysteresis band and the aim box. The legacy band is 30 percent of the yaw limit on each side. The legacy yaw limit is 12.0, so the band is 3.6 on each side. The legacy pitch limit was not read.
+- The size of the hysteresis band and the aim box. The legacy band is 30 percent of the yaw limit on each side. The legacy yaw limit is 12.0, so the band is 3.6 on each side. The legacy pitch limit is 8.0.
 - How tip-toe interacts with crouch, prone, cover heights and NPC sight, and how fast the raise happens.
 - What the special weapon action does for each weapon.
+- Whether the legacy pistol swap lock, which blocks automatic hand selection but not the manual swap, carries over to Unity.
 
 See [Prototype Controls and Weapon Handling](PrototypeControlsAndWeaponHandling.html) for the legacy source reading.
