@@ -61,7 +61,7 @@ The WeaponSystem region includes HandState, DetachableMagazineState, HandSwapCon
 ## Open items
 
 - Compare the weapon code bodies with the local repository. `KEYCONF`, `CVARINFO` and the include list were checked against the local `E:\Dev\doda-core` at `c97e60e` on December 1, 2026, see below.
-- Record the aim-box size and the yaw limit. The legacy hand-swap thresholds are recorded below, but the yaw limit they scale with was not read.
+- Record the aim-box pitch limit. The legacy yaw limit is 12.0, and the hand-swap thresholds that scale with it are recorded below.
 
 ## Local comparison, December 1, 2026 (commit c97e60e)
 
@@ -106,8 +106,8 @@ Source: local `E:\Dev\doda-core` at `c97e60e`, files `LeanInput.zs`, `LeanContro
 ### Hand swap
 
 - Lean lock has the highest priority, unless the swap input is pressed in the same update.
-- The swap input switches to the opposite hand. While deadzone aim is held, that choice is locked against automatic selection until deadzone aim ends. Where the input comes from was not read. `KEYCONF` binds V to the weapon secondary action.
-- With deadzone aim held and no lock, the hand follows the reticle. A gap of 30 percent of the yaw limit to the right selects the right hand, and 30 percent to the left selects the left hand. The band between holds the current hand. The yaw limit value was not read.
+- The swap input switches to the opposite hand. While deadzone aim is held, that choice is locked against automatic selection until deadzone aim ends. The input is a console variable read in `WeaponBase.zs`, and a press is detected when the value goes from up to down. `KEYCONF` binds V to the weapon secondary action.
+- With deadzone aim held and no lock, the hand follows the reticle. A gap of 30 percent of the yaw limit to the right selects the right hand, and 30 percent to the left selects the left hand. The band between holds the current hand. The yaw limit is 12.0, set in `DoDAPlayerBase.zs`, so the hold band is 3.6 on each side.
 - Outside deadzone aim, the hand does not change by itself.
 - A pistol swap lock toggle exists. Its effect is not in this file.
 
@@ -147,6 +147,39 @@ The owner wants the legacy behaviors documented thoroughly so that important det
 
 - Whether B and C are holds or toggles in Unity.
 - Whether releasing V exits akimbo mode or only the akimbo aim box.
-- The size of the Unity hysteresis band. The legacy band is 30 percent of the yaw limit on each side, and the yaw limit was not read.
-- The aim-box size.
+- The size of the Unity hysteresis band. The legacy band is 30 percent of the yaw limit on each side, which is 3.6 with the legacy yaw limit of 12.0.
+- The aim-box pitch limit. The legacy yaw limit is 12.0 and the pitch limit was not read.
 - What the special weapon action does for each weapon. The owner statements above give racking the shotgun and changing the MP5 fire mode.
+
+## Legacy deadzone HUD and parameter sources, December 1, 2026
+
+Source: local `E:\Dev\doda-core` at `c97e60e`, files `UI\FieldAgent\HUDDeadzone.zs`, `HUDDeadzoneBridge.zs` and a read-only search of the `DoDA` source tree. The code was read as written and not run. These are legacy values, not Unity decisions.
+
+### Aim box values
+
+- The yaw limit is 12.0. It is set in `CharacterClasses\DoDAPlayerBase.zs`, and `HUD.zs` and `WeaponBase.zs` read it through `GetDeadzoneYawLimit`. The HUD passes it to `Tan`, so the unit is degrees.
+- The player base file clamps requested yaw to plus or minus the limit and stores the excess as overflow yaw. What happens to the overflow was not read.
+- The hand-selection hold band is 30 percent of the yaw limit on each side, which is 3.6.
+- The pitch limit was not part of the search and was not read.
+
+### How the aim box is drawn
+
+- The box and reticle are drawn only while deadzone aim is active.
+- The box is a thin green outline, 2 pixels wide, at low opacity. It is centered in the view window. Its half-width is the tangent of the yaw limit times the focal length, and its half-height uses the pitch limit the same way.
+- The reticle is a small red X with arms of 4 pixels, drawn as lines 2 pixels thick.
+- The projection uses a 4:3 reference field of view. Negative yaw is screen-right and positive pitch is screen-down. The reticle position uses the tangent of the yaw and pitch gaps.
+- The lean offset is passed to the draw function but is not used inside it. `HUDDeadzoneBridge.zs` only reads the lean offset from the player.
+
+### Swap input and gating
+
+- The swap input is a console variable read in `WeaponBase.zs`. A press is detected when the value goes from up to down. The variable name was not captured.
+- The search shows the hand swap request gated with `!isAkimbo` at two places in `WeaponBase.zs`. The surrounding code was not read, so the full rule is not recorded.
+- The pistol swap lock toggle is called from `WeaponBase.zs` and checked in `Weapons\Pistols\PistolBase.zs`. Its effect was not read.
+- `WeaponBase_bak.zs` sits in the same folder with similar swap code. It is treated as a backup copy, not as current behavior.
+
+### Still open
+
+- The pitch limit and what overflow yaw does.
+- The name of the swap console variable and the full `!isAkimbo` gating rule.
+- What the pistol swap lock does.
+- Whether `WeaponBase_bak.zs` is used at all.

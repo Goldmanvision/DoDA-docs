@@ -80,3 +80,28 @@ Whether these are unused, loaded another way or kept as backups is not known.
 
 - The bodies of all `.zs` files, `MODELDEF`, the models and the WADs.
 - The exact contents of commit `c97e60e`.
+
+## Legacy TAPLINE HUD reading, December 1, 2026
+
+Source: local `E:\Dev\doda-core` at `c97e60e`, file `UI\FieldAgent\HUDTapline.zs`, read as written and not run. This is legacy evidence, not a Unity design decision. The file draws a display only. It has no input handling and no bindings, so it does not answer the open question about the TAPLINE binding screen.
+
+### Layout
+
+- A panel of 540 by 225 pixels in the top-right corner, with a 24 pixel margin and 16 pixel padding.
+- A pale green fill, a black 8 pixel border and an inner green border inset by 6 pixels.
+- Black text in the `DoDAPalmFont` font, with 2 pixels between lines.
+- Six lines: the title "FBI: DODA TAPLINE CONNECTED", then mission, status, progress as a percentage, phase and objective.
+
+### Data sources
+
+- On MAP02 it shows the last mission report stored as an inventory item on the player. If there is no report, it shows a "debrief closed" fallback with "await new deployment". The labels suggest MAP02 is the debrief map, which is an inference from the text.
+- On other maps it reads the Mission Director event handler for name, percent complete, description, result and phase.
+- If neither is available it shows an offline message: "TAPLINE OFFLINE, waiting for director".
+- Status values are pending, in progress, success, failure and aborted, with unknown as the fallback. Phase 1 reads objective, phase 2 reads extraction, and anything else reads unknown.
+- It logs a console snapshot whenever the displayed source or text changes.
+
+### Limits
+
+- Display behavior only. Binding, screens and input for TAPLINE were not found in this file.
+- The font and any art assets were not inspected.
+- Rendering was not checked.
