@@ -509,3 +509,33 @@ Status: result of a second test run of the legacy Python Workbench, December 2, 
 
 - The 16 untracked map editor files were present during the run.
 - Only the summary lines were reviewed. The full output is in the Workbench logs folder.
+
+## Workbench wiring inspection
+
+Status: source capture of bounded read-only listings and excerpts from the game repository (commit 7769b49, branch feature/workbench-data-bridge), December 2, 2026 at 12:27 PM EST. Nothing here was built or changed. It is not Unity or game runtime validation.
+
+### KEYCONF audit tool
+
+- The audit tool is tools\authoring\audit_doda_keyconf.py, with a README beside it. The earlier path guess for a KEYCONF module was wrong.
+- The tool is read-only and uses only the Python standard library. Exit code 0 means no duplicate default bindings (marker DODA KEYCONF AUDIT PASSED). Exit code 1 means duplicates were found (marker DODA KEYCONF AUDIT FAILED). Exit code 2 means the file was missing, unreadable or malformed.
+- It checks duplicate default key bindings only. The README says it cannot see hard-coded ZScript input, such as FOIMS-X O and Escape handling, or whether such input appears in the Options menu.
+- The README gives a run path of tools/audit_doda_keyconf.py and an example path under C:/Dev/uzdoom_src. Neither matches the real location, which is under tools\authoring.
+
+### Root KEYCONF versus the project copy
+
+- The root KEYCONF is 4,874 bytes. The copy in this project is 2,891 bytes, and so is an October 19 test backup. A test candidate from the same October 19 run is 4,874 bytes.
+- Git history for the root KEYCONF shows commit 0bddbd7 on October 19, 2026 (FOIMS-X Catalog View), then two September 13 commits about akimbo dispatch and shotgun handling. Tracked files showed no pending change.
+- Contents were not compared. Neither file is treated as the current one. The project copy is probably older.
+
+### Patterns for the input catalog
+
+- The weapons module (doda_weapon_rules.py) defines the file name, column list, allowed values, a validate function that takes a root and a result object, and an export function. Its test (test_weapon_rules.py) builds a temporary project root with a data_authoring\source folder, writes the CSV, and checks errors by message text. It uses the shared result object from doda_network_rules.
+- The page registry (doda_page_registry.py) lists pages in PageSpec entries with a group and subgroup. The weapons page is in the group Territory and Missions. A PAGE_SUBGROUPS mapping sets subgroups, and a table entry lists the fields. check_registry compares the registry columns with the rules module columns.
+- The export chain test (test_export_chain.py) tests the GUI Export All steps with mocks. The first step is the content exporter. The second is the rules and catalog export, called as run_network_rules with the export action.
+- test_page_registry.py keeps a TAB_TEXTS list that does not include Weapons. Whether a new page needs an entry there is not settled.
+
+### Unresolved
+
+- Which module calls the weapons export, and where the generated JSON is written, have not been read.
+- The page group for the input catalog is not decided.
+- The root KEYCONF and the project copy have not been compared.
