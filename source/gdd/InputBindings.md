@@ -731,3 +731,14 @@ Status: Export All was run in the Workbench on December 2, 2026 at about 1:32 PM
 ### Ticket 13
 
 Ticket 13, Workbench Command-Line Interface, is proposed as a result of this run. See Unity-DoDA_Ticket_13.md and record GDD-410.
+
+## Input catalog commit
+
+Status: the input catalog was committed locally in doda-core at 1:57 PM EST on December 2, 2026. This supersedes the statement in the Export All section that no commit report had been supplied.
+
+- Repository doda-core, branch feature/workbench-data-bridge, parent 2da419741b4911b2a27395a5db036fb508d52ded.
+- Commit 36e4a4d9363ee54161368909f0de1140ace137d0, local only and not pushed. The only file is generated/data/input_binding_catalog.json.
+- The script checked the catalog schema, version 0.2.0, the authoring-only flags and the counts of 9 actions and 9 bindings before staging.
+- Sixteen unrelated uncommitted entries remain in the repository.
+- The Workbench Activity Log result for the Export All run was not supplied, so it is not recorded.
+- Not done: pushing this commit, a pull request, Unity implementation or runtime validation.
