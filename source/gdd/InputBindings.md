@@ -424,3 +424,50 @@ Status: findings from a second read-only inspection of the game repository at co
 
 - The KEYCONF audit tool was not found at the path assumed from the first inspection, so its name or folder differs. What it checks is unknown.
 - Whether bindings should ever export to the legacy key configuration, to Unity, or stay as authoring data.
+
+## Input catalog schema and Workbench code findings
+
+Status: the schema below was approved by the owner on December 2, 2026 at 11:28 AM EST. The code findings come from a third read-only inspection of the game repository at commit 7769b49. Nothing in the game repository has been changed and the build has not started. Where this section differs from the earlier change plan, this section governs.
+
+### Approved schema
+
+Two tables in the authoring source folder, named input_actions.csv and input_bindings.csv.
+
+- input_actions has the columns action_id, display_name, context, required, source_reference, description, sort_order and active. The context dropdown has ANY, SINGLE_WEAPON and AKIMBO.
+- input_bindings has the columns binding_id, action_id (a reference to input_actions), key, trigger_type, hold_ms, double_tap_ms, source_reference, description, sort_order and active. The trigger_type dropdown has ON_PRESS, ON_RELEASE, ON_HOLD and ON_DOUBLE_TAP.
+
+Errors that block a save:
+
+- A blank or duplicate ID.
+- An unknown action reference.
+- An unknown trigger type.
+- ON_HOLD without hold_ms.
+- ON_DOUBLE_TAP without double_tap_ms.
+
+Warnings that do not block a save:
+
+- Two active bindings share a key and trigger type and their action contexts overlap, meaning the same context or either one is ANY. Different contexts such as SINGLE_WEAPON and AKIMBO may share a key.
+- A required action has no active binding.
+
+A tap and a hold on the same key are not flagged, because R and V each need both.
+
+Seed rows come from the December 2, 2026 owner decisions. Unsettled bindings are seeded as inactive. Hold and double-tap times are a 250 ms placeholder, marked as a placeholder, until the owner sets them.
+
+### Correction to the plan
+
+The content GUI calls an export function for each rules module. That function validates the data and writes a JSON catalog under generated/data, as the weapons module does for weapon_catalog.json. The new module will do the same and write input_binding_catalog.json. This is the Workbench's own output. No game, Unity or key configuration delivery is added.
+
+### Code findings
+
+- The authoring data lives in data_authoring/source, which holds 64 files including weapons.csv, congressional_support_inputs.csv and enum_catalog.csv. The earlier assumed path data/authoring/source does not exist.
+- A rules module defines the file name, column list, fixed value lists, a validate function that reads the table through the shared network rules reader, and an export function. Validation appends to the errors and warnings lists of a shared result object. Shared helpers parse booleans and integers.
+- The page registry needs an import, a PageSpec entry, a TableSpec entry with one FieldSpec per column, and an entry in the check that compares registry columns to the validator columns. Choice fields take their values from the rules module and reference fields name a reference table.
+- The network editor needs one entry in its table list. The content GUI needs one export call and a merge of errors and warnings.
+- Test files build a temporary project root with a data_authoring/source folder and run the validator against it. They add the Workbench folder to the module path and run with the standard unittest runner.
+- AGENTS.md in the game repository has no test command. The Workbench virtual environment holds Python 3.14.6.
+
+### Not known
+
+- Which page group should hold the two new pages.
+- Whether other tests, such as editor coverage or navigation tests, require more wiring. The baseline and post-change test runs will show it.
+- The definitions of the shared reader and result object were not read in full.
