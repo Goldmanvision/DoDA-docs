@@ -717,3 +717,17 @@ Status: the owner pushed the doda-core branch at 1:26 PM EST on December 2, 2026
 - The remote branch head was checked against the local commit after the push. Sixteen unrelated uncommitted entries stayed unchanged.
 - No pull request, review or merge exists. Export All has not been run, so input_binding_catalog.json does not exist in the project.
 - Nothing is delivered to the game, Unity or any key configuration. There is no Unity implementation or runtime validation.
+
+## Export All result
+
+Status: Export All was run in the Workbench on December 2, 2026 at about 1:32 PM EST and checked by a read-only script.
+
+- input_binding_catalog.json was generated: schema doda.input_binding_catalog, toolVersion 0.2.0, 9 actions and 9 bindings matching the CSV rows, all ON_TAP and ON_HOLD durations 250 ms (placeholders), BND_4_TAP_SECONDARY and BND_LEAN_SWITCH_HAND exported as inactive, authoringOnly true, runtimeImplemented false. The file is not git-ignored.
+- Export All also changed 25 tracked generated files and the pk3. Twenty-three catalogs changed by two timestamp lines each. The manifest and validation report changed only in timestamp, projectRoot and the hash of department_content.json, which itself changed only by its timestamp. The pk3 held the same four entries and was 12 bytes smaller because its embedded manifest has a shorter project path. The input catalog is not listed in the manifest and is not in the pk3.
+- The owner ran a guarded restore at 1:47 PM EST. All 25 generated files and the pk3 were restored from HEAD, with backups kept. Only the untracked input catalog remained as a new entry alongside 16 unrelated entries.
+- The Workbench Activity Log output for this run was not supplied, so whether it showed errors or warnings is not recorded.
+- The owner approved committing the catalog locally. No report of that commit has been supplied, so it is not recorded as done.
+
+### Ticket 13
+
+Ticket 13, Workbench Command-Line Interface, is proposed as a result of this run. See Unity-DoDA_Ticket_13.md and record GDD-410.
