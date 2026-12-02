@@ -162,3 +162,31 @@ These files would change, none have yet: the weapons CSV, the weapon validator a
 ### Not read
 
 The editor field and table definitions, how the editor handles blank integers, the consistency check function and its tests, and whether the generated weapon JSON is tracked in version control.
+
+## doda-core editor definitions and tracking, December 1, 2026
+
+Source: local `E:\Dev\doda-core`, branch `feature/workbench-data-bridge`, commit `c97e60e`, read-only, with no tracked changes. Line ranges were read from `doda_page_registry.py` (SHA-256 ECA8FB81), with searches across the Workbench Python files. The code was read as written and not run.
+
+### Editor field definitions
+
+- Each editor field has a name, a label, a kind (text, integer, boolean, choice or reference), a required flag, a list of choices, a reference table and a multiline flag.
+- A table definition lists its fields, and its column list is the field names in order. The consistency check builds a list of problems by comparing each table's column list with the validator's column list. Weapons is among the tables compared.
+- A future fire mode field would be optional text, the default mode would be an optional choice field, and the burst count would be an optional integer field.
+
+### Blank integers
+
+- The bulk editor rejects a blank only for required fields, and checks integer format only when a value is present.
+- Other validators use an optional-integer pattern in which a blank gives no value.
+- So an optional integer with a blank is supported in those paths. The single-row editor path was not read.
+
+### Column placement proposal
+
+Other tables keep the source reference, description, sort order and active columns last. The proposal is to place the three new columns after `tags` and before `source_reference`. The order would be weapon_id, display_name, weapon_type, engine_class, tags, fire_modes, default_fire_mode, burst_rounds, source_reference, description, sort_order, active. This changes the column order of a tracked file, so it needs owner approval. The readers look up columns by header name, so the order affects the editor and the consistency check, not the validator.
+
+### Version control
+
+Both `data_authoring\source\weapons.csv` and `generated\data\weapon_catalog.json` are tracked and not ignored. Their last commits were 99cb697 on 2026-10-13 and d4a07ec on 2026-10-16. A regenerated JSON would show as a tracked change, which is expected.
+
+### Not read
+
+The name of the function that holds the consistency check, which tests run it, the single-row editor path for blank integers, and the results of the full Workbench test suite. The planned change would run the full suite before and after.
