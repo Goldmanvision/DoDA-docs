@@ -573,3 +573,19 @@ Status: source capture of bounded read-only excerpts from the game repository (c
 
 - Page group: Territory and Missions (beside Weapons), Equipment, or a new Input group, which means a change to GROUP_ORDER.
 - Whether to seed the source files in this change, or add them empty.
+
+## Owner decisions: Player Data group and seeding
+
+Status: owner decisions given December 2, 2026 at 12:37 PM EST, in answer to the two questions in the proposed change plan. No code has been changed yet.
+
+### Decisions
+
+- The input catalog pages go in a new navigation group named Player Data.
+- Weapons belong with the Equipment group. The weapons page is recorded as moving from Territory and Missions to Equipment in the same change. The owner statement does not say when the move happens, so it is to be confirmed at build review.
+- The first build seeds input_actions.csv and input_bindings.csv with the settled decisions. Bindings that are still open are seeded inactive, and the 250 ms hold and double-tap durations remain placeholders.
+
+### Still open
+
+- Where Player Data sits in the group order. Until the owner chooses, the build puts it after Equipment.
+- Whether C needs per-hand behavior in Akimbo, the status of the legacy B key, tap 4 in single-weapon mode, the lean key, and the TAPLINE and legacy key 1 holster items stay open and inactive.
+- Exact anchor lines in the GUI, editor and registry files for the build have not been captured yet.
