@@ -707,3 +707,13 @@ The owner confirmed that all four Workbench checks passed: Player Data appears a
 - Seed bindings for key 4 tap and the lean key remain inactive until the owner decides them.
 - Tap, hold and double-tap durations remain placeholders.
 - Nothing is delivered to the game, Unity or any key configuration. There is no Unity implementation or runtime validation.
+
+## Branch push
+
+Status: the owner pushed the doda-core branch at 1:26 PM EST on December 2, 2026. This supersedes the "not pushed" statements in the previous section.
+
+- Remote: origin, https://github.com/Goldmanvision/doda-core.git.
+- Branch feature/workbench-data-bridge moved from 7769b49e5fb0bf3697cfe41769afc821dfe9d22f to 2da419741b4911b2a27395a5db036fb508d52ded. The push was a fast-forward and no force was used.
+- The remote branch head was checked against the local commit after the push. Sixteen unrelated uncommitted entries stayed unchanged.
+- No pull request, review or merge exists. Export All has not been run, so input_binding_catalog.json does not exist in the project.
+- Nothing is delivered to the game, Unity or any key configuration. There is no Unity implementation or runtime validation.
