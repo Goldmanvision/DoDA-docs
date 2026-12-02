@@ -61,7 +61,7 @@ See also: [Data Reference](DataReference.html) and [GDD Conventions](GddConventi
 
 ## Fire mode columns proposal, December 1, 2026
 
-Status: the three columns were approved by the owner on December 1, 2026 and are not yet implemented. No file in `doda-core` was changed, and no table on this page was changed.
+Status: the three columns were approved by the owner on December 1, 2026 and implemented in `doda-core` commit 7769b49; see Fire mode columns implemented in doda-core below. No table on this page was changed.
 
 ### Evidence
 
@@ -83,7 +83,7 @@ Status: the three columns were approved by the owner on December 1, 2026 and are
 
 ### Changes this would need in doda-core
 
-Add the columns to the column list, add value, membership and burst checks to the validator, add the matching keys to the exported JSON, add tests, raise the tool version and regenerate the JSON. None of this was done.
+Add the columns to the column list, add value, membership and burst checks to the validator, add the matching keys to the exported JSON, add tests, raise the tool version and regenerate the JSON. All of this was done in `doda-core` commit 7769b49.
 
 ### Not proposed
 
@@ -105,7 +105,7 @@ The owner approved these three columns for the weapons catalog, as proposed abov
 
 The approval covers the columns, not the candidate values. The MP5kSD default mode and burst round count are still inferred from legacy code. The Beretta M92 and the pump-action shotgun stay blank until the owner decides.
 
-Implementation is a separate task in `doda-core`: the column list, the validator checks, the exported JSON keys, the tests, the tool version and the regenerated JSON. It has not started, and no `doda-core` file was changed. The current mode is Unity game state, tracked per hand, and is not a catalog column.
+Implementation is a separate task in `doda-core`: the column list, the validator checks, the exported JSON keys, the tests, the tool version and the regenerated JSON. It was completed in `doda-core` commit 7769b49. The current mode is Unity game state, tracked per hand, and is not a catalog column.
 
 ## doda-core weapon catalog dependencies, December 1, 2026
 
@@ -157,7 +157,7 @@ Source: local `E:\Dev\doda-core`, branch `feature/workbench-data-bridge`, commit
 
 ### Proposed change set
 
-These files would change, none have yet: the weapons CSV, the weapon validator and exporter, the editor definition in the page registry, the weapon tests, and the regenerated weapon catalog JSON. The validator must treat blank values in the new columns as valid.
+These files were changed in `doda-core` commit 7769b49: the weapons CSV, the weapon validator and exporter, the editor definition in the page registry, the weapon tests, and the regenerated weapon catalog JSON. The validator must treat blank values in the new columns as valid.
 
 ### Not read
 
@@ -211,7 +211,7 @@ A blank fire_modes value means a single fixed mode. The MP5kSD default mode and 
 
 ### Planned validator rules
 
-These rules are planned and not yet implemented or tested:
+These rules were implemented and tested in `doda-core` commit 7769b49:
 
 - Each fire mode must be one of SEMI, BURST or AUTO, with no repeats, in cycle order.
 - The default mode must appear in the list. A blank default means the first mode listed.
@@ -222,4 +222,35 @@ These rules are planned and not yet implemented or tested:
 
 ### Implementation status
 
-Not started. No file in `doda-core` was changed. The planned change runs the full Workbench test suite as a baseline, backs up every file it touches, changes the CSV first, then the validator, the editor definition, the weapon tests and the regenerated JSON, reruns the tests, and restores from backup on any failure.
+Completed in `doda-core` commit 7769b49; see Fire mode columns implemented in doda-core below.
+
+## Fire mode columns implemented in doda-core, December 1, 2026
+
+The change is in `doda-core` commit 7769b49e5fb0bf3697cfe41769afc821dfe9d22f on branch `feature/workbench-data-bridge`, with parent `c97e60e`. The commit was pushed and the remote branch was verified to match it.
+
+### Files changed
+
+| File | SHA-256 (first 8) |
+|---|---|
+| `data_authoring\source\weapons.csv` | 15B090F5 |
+| `tools\doda_content_workbench\doda_weapon_rules.py` | 8BE6B10B |
+| `tools\doda_content_workbench\doda_page_registry.py` | A785DD14 |
+| `tools\doda_content_workbench\tests\test_weapon_rules.py` | 9C6FCBF4 |
+| `generated\data\weapon_catalog.json` | D488EA33 |
+
+### Results
+
+- The full Workbench test suite passed before the change with 1433 tests and after it with 1437 tests, the four new fire mode tests being the difference.
+- Weapon validation passed for the three catalog rows.
+- The editor definition's column list was compared directly with the validator's column list and matched.
+- The exported JSON entry for the MP5kSD was checked: fire modes SEMI, BURST and AUTO, default SEMI, and 3 burst rounds.
+- The column order is the approved one, with the three new columns after `tags`. The Beretta M92 and the pump-action shotgun have blank values. The tool version was raised to 0.2.0.
+- The validator rules are the ones listed above under planned validator rules.
+- Two earlier script attempts stopped before writing, and one rolled back after a helper error. None of them left changes.
+
+### Not verified
+
+- Workbench GUI behavior, including how the editor handles a blank optional choice field and the single-row editor path for a blank integer.
+- The MP5kSD default mode and the burst count, which come from the legacy code and have not been checked at runtime.
+- Any Unity implementation of fire modes.
+- The Workbench data review register in this documentation was not updated.
