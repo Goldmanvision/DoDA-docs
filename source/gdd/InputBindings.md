@@ -817,3 +817,30 @@ Status: the two Ticket 13 commits were pushed to the doda-core branch feature/wo
 Not done: re-reading the PR description after the update, per-file review of the 8,893 changed files, a real export-all, validate-all or diff-summary run on the real project, GUI launch, Unity or runtime validation, manual document review, acceptance.
 
 Open question: whether the committed data_authoring/backups files belong in the PR given its new .gitignore entry for that folder.
+
+## Real-project CLI runs and backups untracking, December 2, 2026
+
+### Recorded
+
+- Real-project runs of the Ticket 13 command-line interface at doda-core def6412, about 3:15 PM EST: validate-all exited 0 with zero errors and 25 warnings (13 task_templates draft requirements and timing, 12 task_template_flows draft amounts and weights).
+- export-all exited 0 with RESULT: PASS. The network rules export reported 0 errors and 17 warnings: the 12 flow warnings, the DESKTOP and LAPTOP families with no active models, MAP04 with no objective, and the Tier 5 capstone mission with no map (listed twice).
+- diff-summary against HEAD classified 26 generated JSON files as noise-only and build/doda-generated-content.pk3 as unclassified. The printed changed lines and a pk3 member comparison showed only generatedAtUtc, projectRoot (E:\Dev\uzdoom_src\doda-core in the committed files, E:\Dev\doda-core now) and one manifest hash for department_content.json.
+- The 27 regenerated tracked files were restored to HEAD. The working tree kept the same 16 untracked MAPS files. DoDA/Generated/WorkbenchCatalog.zs was regenerated and matched the committed file.
+- Owner decision: data_authoring/backups is not necessary in the repository. Commit 3fae86d untracks all 112 tracked files there (27 are tracked on master) and keeps the files on disk. It was pushed to feature/workbench-data-bridge as a fast-forward at about 3:20 PM EST.
+- PR 1 read at about 3:20 PM EST: head 3fae86d, 36 commits, 8,829 changed files, 386,300 additions, 7,844 deletions. Its description was updated at about 3:23 PM EST to state the new head, the backups commit and these run results.
+
+### Limitations
+
+- These runs are Workbench command-line evidence only. They are not Unity implementation, runtime validation, a GUI launch or manual review.
+- The pk3 was compared by member checksums and changed lines, not opened in the game.
+- The PR description was not re-read after the 3:23 PM update.
+- Two earlier script reports showing a status count of 1 came from a counting defect in the script. The git status listings and the restore report confirm 0 modified tracked files and 16 untracked files.
+- The committed generated files still record the old projectRoot, so every export shows them as modified until a refreshed set is committed. That is not decided.
+
+### Not done
+
+Not done: GUI launch, Unity or runtime validation, manual document review, per-file review of the PR 1 changes, Ticket 13 acceptance.
+
+Resolved: the open question above about the committed data_authoring/backups files is closed by the owner decision recorded here.
+
+Open question: whether to commit a refreshed generated set with the current projectRoot.

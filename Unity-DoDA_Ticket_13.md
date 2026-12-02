@@ -71,3 +71,11 @@ Proposed ticket text exported December 2, 2026 with records GDD-409 and GDD-410.
 ## Push record
 
 Recorded December 2, 2026. Commits 316602d8e7933f530cbbd0e706afd2cd3825d70f and def64126a0c717ac6e22bcb92eb6a41466067d07 were pushed to feature/workbench-data-bridge at about 3:00 PM EST (fast-forward, no force; remote tip before 36e4a4d, after def6412). Draft PR 1 into master now has head def6412 and covers the whole feature branch (35 commits, 8,893 changed files), not only the Workbench commits. Its title and description were updated to say so. This supersedes the not-pushed wording in the implementation record above. Not accepted. See GDD-418 and NA-224.
+
+## Real-project run record
+
+- 2026-12-02, about 3:15 PM EST, doda-core def6412: validate-all exit 0, zero errors, 25 draft-content warnings. export-all exit 0, RESULT: PASS, network rules 0 errors and 17 warnings. diff-summary: 26 generated JSON files noise-only, pk3 unclassified; only generatedAtUtc, projectRoot and one manifest hash differed. The 27 regenerated files were restored to HEAD.
+- Owner decision: data_authoring/backups is not needed. Commit 3fae86d untracks its 112 files (files kept on disk) and was pushed at about 3:20 PM EST. PR 1 head is 3fae86d.
+- Records: GDD-419 and NA-225. Detail is in source/gdd/InputBindings.md.
+- Status is unchanged: approved, scope locked, not accepted.
+- Not claimed: GUI launch, Unity or runtime validation, manual document review, acceptance.
