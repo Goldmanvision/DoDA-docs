@@ -488,3 +488,24 @@ Status: result of a test run of the legacy Python Workbench before any change, D
 - The 16 untracked map editor files were present during the run.
 - Only the last lines and the count were reviewed. The full output is in the Workbench logs folder.
 - This is the reference for the input catalog build. A later failure can be compared against it.
+
+## Workbench baseline test run, clean re-run
+
+Status: result of a second test run of the legacy Python Workbench, December 2, 2026 at 12:12 PM EST. It replaces the first run above as the reference baseline. This is not Unity or game runtime validation.
+
+### Result
+
+- Game repository commit 7769b49 on branch feature/workbench-data-bridge, using the Workbench virtual environment with Python 3.14.6.
+- A check before the run found no Workbench-related processes running.
+- The unittest runner ran 1,437 tests in 36.317 seconds. The exit code was 0, the runner reported OK, and no test failed or errored.
+- Git status had the same 16 entries before and after the run, with no new entries.
+
+### Relation to the first run
+
+- The first run gave the same count (1,437 tests, OK) in 37.166 seconds. The Workbench was open during it, and the section above does not say so.
+- The two runs agree, so the open Workbench did not change the result. The first run is kept as a record, and this run is the reference for the input catalog build.
+
+### Limits
+
+- The 16 untracked map editor files were present during the run.
+- Only the summary lines were reviewed. The full output is in the Workbench logs folder.
