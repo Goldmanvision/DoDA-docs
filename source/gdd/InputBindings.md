@@ -782,3 +782,13 @@ Open decisions before the scope lock
 - Pull request: the owner asked for one, and it has not been opened.
 
 Not done: any implementation, the scope lock, an update to the Ticket 13 file status or to NA-221, Unity implementation, runtime validation.
+
+## Ticket 13 scope lock
+
+Status: Ticket 13, Workbench Command-Line Interface, is approved and its scope is locked as of December 2, 2026. Implementation has not started.
+
+- The owner confirmed all five open decisions as recommended: export-all rebuilds the pk3 like the GUI, dry-run is validation plus a list of files that would be written, diff-summary classifies timestamp and path noise without changing export output, the modules are doda_headless.py and doda_workbench_cli.py, and the ticket stays in the docs tickets.
+- The locked decisions, commands and test plan are in Unity-DoDA_Ticket_13.md. The approval record is NA-222 and the decision record is GDD-416.
+- Test impact: two tests assert on the GUI source strings and move to the headless module with equivalent assertions. Two tests scan for calls on a rules module and need only a path change. Two tests run the GUI method with mocked modules and move to running the headless functions the same way. The headless functions must keep the doda_ module names visible in their own code and must not import tkinter.
+- The pull request into master was requested by the owner and is awaiting approval of its final text.
+- Not done: implementation, the post-change test run, Unity implementation or runtime validation.
