@@ -310,3 +310,29 @@ Status: owner decisions and a correction stated on December 2, 2026 at 10:26 and
 - Where the fourth weapon slot and the MP5KSD select key went, since the owner-set keys list 1 to 3 as slots and 4 as the special action. The rows after 4 were not in the screenshot.
 - Whether Akimbo needs separate fire modes per hand with a single fire mode key, and what a hand swap does to the fire mode.
 - What R does in Akimbo, where each hand holds a weapon.
+
+## Racking, key 4 and weapon slots
+
+Status: owner decisions stated on December 2, 2026 at 10:33 AM EST. Where this section differs from earlier sections on this page, this section governs. The earlier text has not been edited.
+
+### Decided
+
+- Holding R racks the weapon. Racking loads the first round from a magazine and also clears a jam. This replaces the clear a jam function that the owner-set keys table gave to key 4.
+- V is the primary weapon action. Key 4 is exclusively the secondary weapon action.
+- The player has three weapon slots, on keys 1, 2 and 3. Weapons are placed in the slots from the inventory.
+
+### Superseded
+
+- Clear a jam on key 4, including the seed row in the earlier update.
+- The earlier four slot decision, and key 4 as the MP5KSD select key.
+
+### Assumption to confirm
+
+- Setting the fire mode stays on key 4 for weapons with more than one fire mode, as a secondary weapon action. The owner did not restate this.
+
+### Not decided
+
+- What the secondary weapon action is for weapons that have no fire modes.
+- How key 4 behaves in Akimbo, where each hand can hold a weapon with its own fire mode, and what a hand swap does to the fire mode.
+- How equipment is selected, since the owner-set keys table describes keys 1 to 3 as selecting equipment or a weapon slot, and the legacy key configuration uses key 1 for holster.
+- What R does in Akimbo, where each hand holds a weapon.
