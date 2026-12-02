@@ -650,3 +650,36 @@ Status: owner decision and observation given December 2, 2026 at 12:59 PM EST, i
 ### Still open from the build review
 
 - Where Player Data sits in the group order, and whether the three schema additions are accepted (context and duration errors, and the warning for an active binding with no key).
+
+## ON_TAP change and approvals
+
+Status: owner approvals given December 2, 2026 at 1:12 PM EST, and the resulting change report at 1:14 PM EST. The change is in the game repository working tree and is not committed. It is authoring only.
+
+### Approvals
+
+The owner approved all five items proposed after the ON_TAP decision:
+
+- A new tap_ms column, required for ON_TAP, with a 250 ms placeholder.
+- The seeded tap bindings switch from ON_RELEASE to ON_TAP.
+- A new warning when an active ON_PRESS or ON_RELEASE binding shares a key with an active ON_TAP, ON_HOLD or ON_DOUBLE_TAP binding in overlapping contexts.
+- Player Data stays after Equipment in the group order.
+- The three schema additions from the build are accepted: a blank or unknown context is an error, a non-positive duration is an error, and an active binding with no key is a warning.
+
+These resolve the open items in the build review and in the proposed ON_TAP details.
+
+### Schema now in the working tree
+
+- input_bindings.csv columns: binding_id, action_id, key, trigger_type, tap_ms, hold_ms, double_tap_ms, source_reference, description, sort_order, active.
+- Triggers: ON_PRESS, ON_RELEASE, ON_TAP, ON_HOLD, ON_DOUBLE_TAP. Tap, hold and double-tap durations are all 250 ms placeholders, not owner decisions.
+- The seeded R tap, V tap (Akimbo swap and single weapon) and the inactive key 4 tap bindings use ON_TAP. R hold, V hold and key 4 hold use ON_HOLD, and C uses ON_PRESS.
+
+### Result
+
+- Module version 0.2.0. Syntax check passed. Seed validation passed with no warnings.
+- The input tests ran 19 tests and passed. The full suite ran 1,456 tests with no failure or error, which is the clean baseline of 1,437 plus 19.
+- Git status is unchanged at 23 entries, the same seven build entries. Backups are in the Workbench logs folder.
+
+### Not done
+
+- The changes are not committed in the game repository, and the generated catalog JSON was not exported to the real project.
+- The owner reported the two Input pages as accurate. The Player Data group position, Weapons under Equipment, and Validate All and Export All results have not been confirmed, and no manual review or Unity validation was done.
