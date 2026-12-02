@@ -368,3 +368,33 @@ Status: owner decisions stated on December 2, 2026 at 10:44 AM EST. Where this s
 - Which secondary actions each weapon has, and whether the weapons catalog should carry them as data.
 - What a hand swap does to the fire mode.
 - How slot and equipment management works inside TAPLINE, including the holster function that the legacy key configuration puts on key 1. The TAPLINE design itself is still undecided.
+
+## Workbench wiring findings and change plan
+
+Status: findings from a read-only inspection of the game repository at commit 7769b49 on December 2, 2026 at 10:46 AM EST, plus a proposed plan. Nothing in the game repository has been changed. The inspection output was pasted with underscores and path separators stripped, so file names below are reconstructed and unverified.
+
+### How a catalog is wired
+
+- A rules module under the Workbench folder holds the file name, the column list, any fixed value lists and the validation. Examples are the congressional support rules module and the weapon rules module.
+- The page registry imports the rules module, adds a page entry and a table entry with a key column, and adds one field entry per column. A choice field takes its values from a list in the rules module. The fire mode dropdown works this way.
+- The network editor module lists each catalog.
+- Cross-catalog checks hang off a rules module. The territory rules module calls the support rules validation.
+- Each catalog has its own test file.
+- Some dropdowns check values against groups in the enum catalog instead of a fixed list.
+- The weapon rules module, the page registry and the weapon tests already carry the fire mode columns, with the fixed list SEMI, BURST and AUTO.
+- The inspection also listed a KEYCONF audit tool, a content export module and a zscript catalog module. They have not been read.
+
+### Proposed change plan (not started)
+
+- Add a rules module for input bindings with the file names, the column lists, a fixed list of trigger types (on_press, on_release, on_hold, on_double_tap, tap), the hold_ms and double_tap_ms requirements, and the conflict checks.
+- Add two tables to the page registry, one for contexts and one for actions, with a choice field for the trigger type and a reference field from an action to its context.
+- Add both catalogs to the network editor list.
+- Add the two CSV files to the authoring source folder with seed rows from the owner decisions on this page. The default hold and double tap values are 250 ms.
+- Add a test file for the new rules.
+
+### Not yet read
+
+- How validation results carry warnings. The weapon rules append errors, and the conflict rule needs warnings that do not block a save.
+- What the KEYCONF audit tool already checks, which may overlap with the conflict logic.
+- How the content export and the zscript catalog would carry bindings to the game, if at all.
+- How the editor renders choice and reference fields.
