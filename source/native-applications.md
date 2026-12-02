@@ -3087,3 +3087,29 @@ Status: owner decision and read-only inventory of the legacy game repository, De
 - The 16 uncommitted entries, the temp_push folder and the generated folder have not been inspected.
 - The native application register and the Workbench data review register were not updated because their schemas have not been inspected.
 - Next: classify the files, review the uncommitted entries, then extract in stages with verification.
+
+## Legacy repository open-item findings
+
+Status: findings from a second read-only inspection of the legacy game repository, December 2, 2026 at 11:00 AM EST. Nothing has been created, moved or archived.
+
+### Uncommitted entries
+
+- All 16 uncommitted entries are untracked map editor autosave and backup files for MAP01 and MAP05 under the MAPS folder, from 41 KB to 676 KB each. None is Workbench material.
+- Because they are not in git, only a full-folder copy preserves them. An archive of the git history alone would lose them.
+
+### Tracked content and ignore rules
+
+- The generated folder has 7,409 tracked files. A scratch folder named _tests_tmp holds 8,071 files on disk and looks like test output. The real generated output is about 52 files across the backups, data, language, manifest and reports folders.
+- The temp_push folder has 81 tracked files, 80 text and 1 Markdown, dated October 13, 2026 and named like verification, checkpoint and inspection captures.
+- Only the Workbench virtual environment is covered by an ignore rule. The generated, temp_push and backups folders are not ignored.
+- Tracked counts differ from on-disk counts for generated (7,409 and 8,124), tools (1,387 and 1,286), backups (177 and 163) and data_authoring (193 and 196). The cause is not yet known.
+
+### Registers
+
+- The native application register (220 rows) and the Workbench data review register (73 rows) use the same 11 columns as the main register, so they can be written to by the same method. Which register holds each finding has not been decided.
+
+### Open
+
+- Whether the scratch output and the temp_push captures move to the new repository or only to the archive.
+- How the map editor files are treated. They are game content and belong with the archive, not the Workbench.
+- Which register holds the separation records.
