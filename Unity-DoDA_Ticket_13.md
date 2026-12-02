@@ -50,4 +50,4 @@ Not accepted.
 
 ## Export status
 
-Proposed ticket text exported December 2, 2026 with records GDD-409 and GDD-410. Scope remains a proposal until the owner approves it. A paired entry in native-application-register.csv has not been made.
+Proposed ticket text exported December 2, 2026 with records GDD-409 and GDD-410. Scope remains a proposal until the owner approves it. Paired entry NA-221 in native-application-register.csv recorded December 2, 2026.
