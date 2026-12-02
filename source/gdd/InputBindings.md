@@ -471,3 +471,20 @@ The content GUI calls an export function for each rules module. That function va
 - Which page group should hold the two new pages.
 - Whether other tests, such as editor coverage or navigation tests, require more wiring. The baseline and post-change test runs will show it.
 - The definitions of the shared reader and result object were not read in full.
+
+## Workbench baseline test run
+
+Status: result of a test run of the legacy Python Workbench before any change, December 2, 2026 at 12:03 PM EST. This is not Unity or game runtime validation.
+
+### Result
+
+- Game repository commit 7769b49 on branch feature/workbench-data-bridge, using the Workbench virtual environment with Python 3.14.6.
+- The unittest runner discovered and ran 1,437 tests in 37.166 seconds. The exit code was 0 and the runner reported OK. No test was listed as failing or erroring.
+- Git status had the same 16 entries before and after the run, all of them the untracked map editor files. The run wrote its scratch files to the user temp folder and added nothing to the repository.
+- The output included the lines RESULT: PASS and, once, RESULT: FAIL (catalog stale or missing). The run still ended OK, so that line appears to come from a test of the stale-catalog check. This has not been verified by reading the test.
+
+### Limits
+
+- The 16 untracked map editor files were present during the run.
+- Only the last lines and the count were reviewed. The full output is in the Workbench logs folder.
+- This is the reference for the input catalog build. A later failure can be compared against it.
