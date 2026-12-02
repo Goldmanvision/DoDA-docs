@@ -281,3 +281,32 @@ Leaning also switches the single weapon hand, but it is a consequence of the lea
 - Whether fire mode cycling keeps one key or returns to separate left and right keys.
 - Where the catalogs are registered in the Workbench code, and how the rules module and GUI pick them up. This needs a read of the Workbench code.
 - Whether the Workbench exports the bindings to a game file, and in what form.
+
+## Fire mode key and timing updates
+
+Status: owner decisions and a correction stated on December 2, 2026 at 10:26 and 10:28 AM EST. Where this section differs from earlier sections on this page, this section governs. The earlier text has not been edited.
+
+### Corrected
+
+- Fire mode is set with the 4 key, not C. The owner-set keys table lists 4 as the secondary special weapon action, which clears a jam and sets the fire mode, and lists C as the dual wield toggle. The earlier statement that C changes fire mode, and the fire mode row in the seed rows above, are superseded.
+- The legacy key configuration in the game repository differs from the Unity owner-set keys. It binds C to the left hand fire mode, B to the right hand fire mode, N to the akimbo toggle and 4 to weapon slot 4. The Unity table is the design. The legacy file is unchanged.
+
+### Decided
+
+- The hold time for V and R is 250 ms for now. This is the point where a press becomes a hold instead of a tap.
+- The double tap window is 250 ms for now.
+- Both values are provisional and may become per-action values in the schema.
+
+### Seed row changes
+
+| Action | Key | Trigger |
+|---|---|---|
+| Set fire mode | 4 | Not decided |
+| Clear a jam | 4 | Not decided |
+
+### Not decided
+
+- How key 4 separates clearing a jam from setting the fire mode, for example by tap and hold or by weapon state.
+- Where the fourth weapon slot and the MP5KSD select key went, since the owner-set keys list 1 to 3 as slots and 4 as the special action. The rows after 4 were not in the screenshot.
+- Whether Akimbo needs separate fire modes per hand with a single fire mode key, and what a hand swap does to the fire mode.
+- What R does in Akimbo, where each hand holds a weapon.
