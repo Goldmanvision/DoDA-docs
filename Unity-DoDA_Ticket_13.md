@@ -3,7 +3,7 @@
 Date proposed: December 2, 2026
 Date approved: December 2, 2026
 Status: APPROVED / SCOPE LOCKED
-Implementation: Not started
+Implementation: Implemented in two local commits, not pushed; not accepted
 Acceptance: Not accepted
 Depends on: None recorded
 
@@ -51,7 +51,14 @@ Test plan: the full suite passed at 1456 tests before any change (GDD-415) and m
 
 ## Implementation record
 
-Not started.
+Recorded December 2, 2026. Both commits are on feature/workbench-data-bridge in doda-core and are not pushed.
+
+- Commit 316602d8e7933f530cbbd0e706afd2cd3825d70f adds doda_headless.py, doda_workbench_cli.py and tests/test_workbench_cli.py with 24 tests. The full suite after it ran 1,480 tests and passed.
+- Commit def64126a0c717ac6e22bcb92eb6a41466067d07 makes the GUI method run_network_rules a wrapper over doda_headless, repoints test_export_freshness_v136, test_task_prerequisite_integration, test_vehicle_integration, test_authored_mission_rules and test_progression_identity_wiring, adds one test that the wrapper only delegates, and documents the command line and the test command in tools/doda_content_workbench/README.md. The full suite after it ran 1,481 tests and passed on Python 3.14.6.
+- Commands: validate-all, export-all with a dry-run option, check-registry, list-pages and diff-summary, with root and JSON options. Exit code 0 is pass, 1 is failure, 2 is a root or git problem.
+- Real-project checks run after the first commit: check-registry passed, list-pages listed 69 pages, and export-all with dry-run passed and left git status unchanged.
+- Rules export keeps the GUI order: nine exports first, then 14 more only if those are valid, then the ZScript catalog only if the equipment, care, condition, agent attribute, personal-care, time and recreation content exports are valid.
+- Not done: a real export-all run, validate-all and diff-summary on the real project, launching the GUI, Unity or runtime validation, pushing the commits, and acceptance.
 
 ## Acceptance record
 

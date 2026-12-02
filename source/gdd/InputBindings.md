@@ -792,3 +792,15 @@ Status: Ticket 13, Workbench Command-Line Interface, is approved and its scope i
 - Test impact: two tests assert on the GUI source strings and move to the headless module with equivalent assertions. Two tests scan for calls on a rules module and need only a path change. Two tests run the GUI method with mocked modules and move to running the headless functions the same way. The headless functions must keep the doda_ module names visible in their own code and must not import tkinter.
 - The pull request into master was requested by the owner and is awaiting approval of its final text.
 - Not done: implementation, the post-change test run, Unity implementation or runtime validation.
+
+## Ticket 13 implementation
+
+Status: Ticket 13 is implemented in two local commits in doda-core. It is not pushed, not accepted and not validated beyond the automated suite.
+
+- Commit 316602d adds the shared headless module doda_headless.py, the command-line module doda_workbench_cli.py and 24 new tests. Commit def6412 turns the GUI run_network_rules into a wrapper, repoints the five source-reading tests, adds a delegation test and records the commands and test command in the Workbench README.
+- Test results: 1,456 tests before the work (GDD-415), 1,480 after the first commit and 1,481 after the second, all passing on Python 3.14.6.
+- Real-project checks after the first commit: check-registry passed, list-pages listed 69 pages, and export-all with dry-run passed with git status unchanged.
+- Design points: the headless functions keep the doda module names visible in their own code because the tests discover and mock them that way; export-all stops if the content export fails and reports an incomplete export if the rules export fails, as the GUI does; the dry-run list is a table checked by a test against the modules that write the files.
+- The pull request into master exists as PR 1 in doda-core, an open draft created on December 2, 2026 with head 36e4a4d. It contains only the pushed commits. This supersedes the earlier line saying the pull request was awaiting approval.
+- Unresolved: whether to push the two commits so PR 1 includes them; the Activity Log result still has no clear answer on warnings; a real export-all and validate-all run on the real project; acceptance.
+- Not done: Unity implementation, runtime validation, launching the GUI, manual document review.
