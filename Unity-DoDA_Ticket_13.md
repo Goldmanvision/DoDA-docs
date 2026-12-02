@@ -3,7 +3,7 @@
 Date proposed: December 2, 2026
 Date approved: December 2, 2026
 Status: APPROVED / SCOPE LOCKED
-Implementation: Implemented in two local commits, not pushed; not accepted
+Implementation: Implemented in two commits, pushed to feature/workbench-data-bridge on December 2, 2026 (GDD-418); not accepted
 Acceptance: Not accepted
 Depends on: None recorded
 
@@ -67,3 +67,7 @@ Not accepted.
 ## Export status
 
 Proposed ticket text exported December 2, 2026 with records GDD-409 and GDD-410. Scope remains a proposal until the owner approves it. Paired entry NA-221 in native-application-register.csv recorded December 2, 2026.
+
+## Push record
+
+Recorded December 2, 2026. Commits 316602d8e7933f530cbbd0e706afd2cd3825d70f and def64126a0c717ac6e22bcb92eb6a41466067d07 were pushed to feature/workbench-data-bridge at about 3:00 PM EST (fast-forward, no force; remote tip before 36e4a4d, after def6412). Draft PR 1 into master now has head def6412 and covers the whole feature branch (35 commits, 8,893 changed files), not only the Workbench commits. Its title and description were updated to say so. This supersedes the not-pushed wording in the implementation record above. Not accepted. See GDD-418 and NA-224.

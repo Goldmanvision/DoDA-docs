@@ -804,3 +804,16 @@ Status: Ticket 13 is implemented in two local commits in doda-core. It is not pu
 - The pull request into master exists as PR 1 in doda-core, an open draft created on December 2, 2026 with head 36e4a4d. It contains only the pushed commits. This supersedes the earlier line saying the pull request was awaiting approval.
 - Unresolved: whether to push the two commits so PR 1 includes them; the Activity Log result still has no clear answer on warnings; a real export-all and validate-all run on the real project; acceptance.
 - Not done: Unity implementation, runtime validation, launching the GUI, manual document review.
+
+## Ticket 13 push and PR scope correction
+
+Status: the two Ticket 13 commits were pushed to the doda-core branch feature/workbench-data-bridge on December 2, 2026 at about 3:00 PM EST. This supersedes the not-pushed statements in the Ticket 13 implementation section above, in GDD-417 and in NA-223. The ticket is not accepted.
+
+- Push: fast-forward, no force. Remote tip before the push was 36e4a4d9363ee54161368909f0de1140ace137d0; remote tip after was def64126a0c717ac6e22bcb92eb6a41466067d07, equal to the local tip. Git status entries stayed at 16.
+- Draft PR 1 into master now has head def6412. A GitHub read at 3:01 PM EST showed 35 commits, 8,893 changed files, 390,214 additions and 7,596 deletions. PR 1 therefore covers the whole feature branch since master f62bef7, not only the Workbench commits listed in its earlier description of three commits.
+- Non-Workbench content seen in the PR file list: map files, models, KEYCONF, MAPINFO and CVARINFO changes, FOIMS-X and catalog ZScript, a generated pk3 under build, and many data_authoring/backups CSV files (the PR also adds a .gitignore entry for that folder).
+- The owner chose to keep PR 1 as the single review. Its title and description were updated at about 3:02 PM EST to state the real scope, the five Workbench commits, the 1,481-test result at def6412 and the items not validated.
+
+Not done: re-reading the PR description after the update, per-file review of the 8,893 changed files, a real export-all, validate-all or diff-summary run on the real project, GUI launch, Unity or runtime validation, manual document review, acceptance.
+
+Open question: whether the committed data_authoring/backups files belong in the PR given its new .gitignore entry for that folder.
