@@ -626,3 +626,27 @@ Status: the build was made in the game repository working tree on December 2, 20
 
 - The changes are not committed in the game repository.
 - No manual review, GUI check or Unity validation.
+
+## Owner decision: ON_TAP trigger
+
+Status: owner decision and observation given December 2, 2026 at 12:59 PM EST, in answer to the review items in the input catalog build. No code has been changed for this decision yet.
+
+### Decision
+
+- The input catalog gets a separate ON_TAP trigger that tracks the timing of a press and its release. The owner remembers Unreal Engine Enhanced Input solving the same problem in a similar way.
+- Reason: ON_PRESS can interfere with ON_HOLD on the same key, and ON_RELEASE can too, so neither suits a tap that shares a key with a hold.
+- Reference: Epic documents its Tap trigger as an input that is pressed and then released within a time threshold, and its Hold trigger as one that fires after the input stays pressed for a threshold. This is a design reference only, not a DoDA requirement.
+
+### Observation
+
+- The owner reports that the Input Actions and Input Bindings pages appear in the Workbench accurately. The report does not mention the Player Data group position, the weapons page under Equipment, or the results of Validate All and Export All.
+
+### Proposed details (not yet decided)
+
+- Add ON_TAP to the trigger list, with a new column tap_ms holding the longest press-to-release time that counts as a tap, seeded at the 250 ms placeholder. tap_ms would be required for ON_TAP.
+- Change the seeded tap bindings (R tap reload, V tap swap hands, V tap single weapon) from ON_RELEASE to ON_TAP.
+- Add a warning when an active ON_PRESS or ON_RELEASE binding shares a key with an active timed trigger (ON_TAP, ON_HOLD or ON_DOUBLE_TAP) in overlapping contexts.
+
+### Still open from the build review
+
+- Where Player Data sits in the group order, and whether the three schema additions are accepted (context and duration errors, and the warning for an active binding with no key).
