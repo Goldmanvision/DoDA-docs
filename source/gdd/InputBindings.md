@@ -589,3 +589,40 @@ Status: owner decisions given December 2, 2026 at 12:37 PM EST, in answer to the
 - Where Player Data sits in the group order. Until the owner chooses, the build puts it after Equipment.
 - Whether C needs per-hand behavior in Akimbo, the status of the legacy B key, tap 4 in single-weapon mode, the lean key, and the TAPLINE and legacy key 1 holster items stay open and inactive.
 - Exact anchor lines in the GUI, editor and registry files for the build have not been captured yet.
+
+## Input catalog build (authoring only)
+
+Status: the build was made in the game repository working tree on December 2, 2026 (report at 12:53 PM EST). It is not committed. It is authoring only: nothing is delivered to the game, to Unity or to any key configuration.
+
+### Anchors captured for the build
+
+- The editor candidate check (validate_candidate in doda_network_editor.py) copies every file listed in TABLE_METADATA into a temporary project root, so the two new tables are copied without a separate list.
+- A new table is wired in the same places as hostiles: the registry (import, PageSpec, TableSpec, check_registry), the editor (import, candidate validation, tab list) and the GUI (import, export branch, validate branch).
+- read_table strips values, skips blank rows and adds a line number. The boolean helper accepts true, false, 1, 0, yes and no in any case, and its error message says active even for other fields.
+- Python sources use LF line endings with no BOM. weapons.csv uses CRLF with no BOM and lowercase true and false.
+
+### What was built
+
+- New module doda_input_rules.py with the approved columns, contexts and triggers, a validate function, and an export that writes generated\data\input_binding_catalog.json marked authoringOnly and not runtime implemented. It has validate and export commands.
+- New source files input_actions.csv (9 actions) and input_bindings.csv (9 bindings, 7 active and 2 inactive), seeded from the settled decisions.
+- Registry: a new Player Data group after Equipment, the weapons page moved from Territory and Missions to Equipment, and Input Actions and Input Bindings pages and tables with registry checks. Editor and GUI: tabs and validate and export calls.
+- New tests in test_input_rules.py (15 tests) covering rules, export and registry wiring.
+
+### Result
+
+- Syntax check passed. Seed validation passed with no warnings. The 15 new tests passed.
+- The full suite ran 1,452 tests with no failure or error. That is the clean baseline of 1,437 plus the 15 new tests.
+- Git status went from 16 to 23 entries. The seven new entries are the three patched files and the four new files.
+- Backups of the three patched files are in the Workbench logs folder. The generated catalog JSON was not exported to the real project, and the Workbench GUI was not opened.
+
+### Interpretations and additions to review
+
+- Tap is seeded as ON_RELEASE before the hold threshold, and hold as ON_HOLD with a 250 ms placeholder. This is an interpretation of the owner decisions.
+- Tap on key 4 and the lean binding are seeded inactive. The lean binding has no key.
+- Beyond the approved schema, a blank or unknown context is a blocking error, a non-positive duration is a blocking error, and an active binding with no key is a warning.
+- Player Data sits after Equipment in the group order because the owner has not chosen a position.
+
+### Not done
+
+- The changes are not committed in the game repository.
+- No manual review, GUI check or Unity validation.
