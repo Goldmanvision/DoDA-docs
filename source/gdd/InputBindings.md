@@ -683,3 +683,27 @@ These resolve the open items in the build review and in the proposed ON_TAP deta
 
 - The changes are not committed in the game repository, and the generated catalog JSON was not exported to the real project.
 - The owner reported the two Input pages as accurate. The Player Data group position, Weapons under Equipment, and Validate All and Export All results have not been confirmed, and no manual review or Unity validation was done.
+
+## Workbench confirmation and local commit
+
+Status: owner confirmation at 1:22 PM EST and commit report at 1:24 PM EST on December 2, 2026. The commit is local only.
+
+### Owner confirmation
+
+The owner confirmed that all four Workbench checks passed: Player Data appears after Equipment, Weapons sits under Equipment, Validate All passes with no new warnings from the input catalog, and Input Bindings shows the Tap (ms) field. This closes the limitation in the previous section that these checks were unconfirmed. It is an owner statement, not an independent log or screenshot.
+
+### Local commit
+
+- Repository: doda-core, branch feature/workbench-data-bridge, parent 7769b49e5fb0bf3697cfe41769afc821dfe9d22f.
+- Commit: 2da419741b4911b2a27395a5db036fb508d52ded. It is not pushed.
+- Files: input_actions.csv, input_bindings.csv, doda_content_gui.py, doda_input_rules.py, doda_network_editor.py, doda_page_registry.py and tests/test_input_rules.py.
+- The full suite was re-run before the commit: 1,456 tests, no failure or error.
+- Sixteen unrelated entries remain uncommitted in the repository.
+
+### Still open
+
+- The commit is not pushed, and no pull request exists.
+- Export All has not been run, so input_binding_catalog.json does not exist in the project.
+- Seed bindings for key 4 tap and the lean key remain inactive until the owner decides them.
+- Tap, hold and double-tap durations remain placeholders.
+- Nothing is delivered to the game, Unity or any key configuration. There is no Unity implementation or runtime validation.
