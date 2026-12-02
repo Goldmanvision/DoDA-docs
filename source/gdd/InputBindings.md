@@ -752,3 +752,33 @@ Status: the doda-core branch with the input catalog commit was pushed at about 2
 - Export All Activity Log: the owner reported on December 2, 2026 that no errors were shown. The wording did not separately confirm warnings, and the log text was not captured. This narrows the not-supplied statement in the Export All result section but does not replace it with a captured log.
 - The earlier statements that Export All has not been run are historical. The Export All result section and the later sections supersede them.
 - Not done: a pull request, a merge, Unity implementation or runtime validation.
+
+## Ticket 13 approval and baseline
+
+Status: the owner approved Ticket 13, Workbench Command-Line Interface, on December 2, 2026. The scope lock is not yet recorded, because several design decisions remain open.
+
+Owner decisions
+- Ticket 13 approved for implementation, 2:09 PM EST.
+- Option 1 approved at 2:19 PM EST: a shared headless module holds the validate and export logic, the GUI method run_network_rules becomes a wrapper around it, and a new command-line module provides the commands. The existing tests that read or execute the GUI source for run_network_rules are repointed at the new module without weakening any assertion.
+- The owner stated that AGENTS.md is an old file and likely irrelevant. The test command is therefore to be recorded in the docs and in a doda-core README, not in AGENTS.md.
+
+Code findings (read-only inspection of doda-core at 36e4a4d9363ee54161368909f0de1140ace137d0)
+- export_content in doda_content_export.py runs the source validator, writes department_content.json, the language fragment and the manifest, and always rebuilds the pk3. The generatedAtUtc and projectRoot values are the timestamp and path noise.
+- The GUI Export All runs the exporter as a subprocess and then calls run_network_rules with the export mode in-process. The rules exports run in a fixed order. A first block runs unconditionally. A second block of about 15 exports runs only if the first block is valid. The ZScript catalog is regenerated only if seven specific results are valid. The input catalog export is in the second block.
+- The GUI Validate All runs the source validator as a subprocess, then run_network_rules in validate mode, which calls 24 validators in a fixed order and adds export freshness warnings when valid.
+- check_registry in doda_page_registry.py returns a list of problem strings. doda_export_freshness.py is a read-only freshness check that reports CURRENT, STALE, MISSING or UNVERIFIED.
+- Five existing tests read or execute the GUI run_network_rules source: test_export_freshness_v136, test_task_prerequisite_integration, test_vehicle_integration, test_authored_mission_rules and test_progression_identity_wiring. They need repointing under option 1. test_export_chain.py mocks run_network_rules and is expected to be unaffected if the signature (mode, announce) is kept.
+
+Baseline test result
+- On December 2, 2026 at about 2:19 PM EST, the full Workbench suite ran from tools\doda_content_workbench with python -B -m unittest discover -s tests -p test_*.py on Python 3.14.6. Result: 1456 tests, OK, no failures or errors, in 37.576 seconds. The git status of doda-core had 16 entries before and after, with no differences.
+- The report printed a truncated HEAD value because of a script defect, so the HEAD comparison covered only the first character of the hash. The status comparison was complete.
+
+Open decisions before the scope lock
+- pk3 default for export-all: recommended to match the GUI and rebuild the pk3.
+- Dry-run scope: recommended validation plus a list of files an export would write.
+- Noise handling: recommended that diff-summary classifies timestamp and path changes and that export output is left unchanged in this ticket.
+- Module names: recommended doda_headless.py and doda_workbench_cli.py.
+- Ticket location: recommended the docs tickets, with NA-221 as the paired record.
+- Pull request: the owner asked for one, and it has not been opened.
+
+Not done: any implementation, the scope lock, an update to the Ticket 13 file status or to NA-221, Unity implementation, runtime validation.
