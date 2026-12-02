@@ -79,3 +79,19 @@ Recorded December 2, 2026. Commits 316602d8e7933f530cbbd0e706afd2cd3825d70f and 
 - Records: GDD-419 and NA-225. Detail is in source/gdd/InputBindings.md.
 - Status is unchanged: approved, scope locked, not accepted.
 - Not claimed: GUI launch, Unity or runtime validation, manual document review, acceptance.
+
+## Criteria evidence map
+
+Recorded December 2, 2026 after the real-project runs. This is evidence only: the evidence checklist boxes and the acceptance record are unchanged.
+
+1. validate-all: met. The real run exited 0 with zero errors and 25 warnings. Tests test_validate_all_stops_when_source_is_invalid, test_validate_all_passes_and_fails_with_rules and test_validators_run_in_gui_order cover the failure path and the GUI order.
+2. export-all with a root option and a dry-run option: met. The real run exited 0 with PASS. Tests cover the dry run writing nothing, the full export order, the failure gates and the pk3 rebuild.
+3. check-registry and list-pages: met. Both passed on the real project (69 pages). test_check_registry_exit_codes and test_list_pages_json_matches_registry cover them.
+4. diff-summary: met. Tests cover timestamp and path noise, a row change as a content change, new and deleted files, and manifest hash follow-through. On the real project it classified 26 files as noise-only and the pk3 as unclassified.
+5. Text by default and a JSON option: met. check-registry --json and list-pages --json exited 0 and parsed as JSON. test_json_mode_keeps_stdout_machine_readable covers JSON mode. JSON output of the other three commands was not run on the real project.
+6. Shared headless functions: met in code. test_run_network_rules_only_delegates_to_headless and test_headless_and_cli_import_without_tkinter cover it. The GUI was not launched.
+7. Tests for each command and the test command recorded in AGENTS.md: met as worded after commit 4dd6367. tests/test_workbench_cli.py has 25 tests (1456 before, 1481 after). Before 4dd6367 the test command was only in tools/doda_content_workbench/README.md, which the locked decisions name.
+
+Limitations: test names were read, not test bodies. The GUI was not launched. The pk3 is unclassified by the current diff-summary rule. Not claimed: Unity or runtime validation, manual document review, acceptance.
+
+Records: GDD-420 and NA-226.

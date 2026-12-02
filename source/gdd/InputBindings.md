@@ -844,3 +844,21 @@ Not done: GUI launch, Unity or runtime validation, manual document review, per-f
 Resolved: the open question above about the committed data_authoring/backups files is closed by the owner decision recorded here.
 
 Open question: whether to commit a refreshed generated set with the current projectRoot.
+
+## AGENTS.md test command and Ticket 13 criteria, December 2, 2026
+
+### Recorded
+
+- doda-core commit 4dd6367 adds a Content Workbench tests subsection to AGENTS.md (16 lines, nothing removed, BOM and CRLF kept; new AGENTS.md sha256 9008F72C9E020B508FFABB831C786DB6BCA5EEEB899CF4FF0F43C0F1BA41F4C2). It records the Workbench test command, says Workbench unit tests are not GZDoom parser, map-load or gameplay evidence, and says export-all rewrites files under generated/ and build/. It was pushed to feature/workbench-data-bridge as a fast-forward at about 3:37 PM EST. PR 1 head is 4dd6367 (37 commits, 8,830 changed files).
+- The change was made because acceptance criterion 7 of Ticket 13 names AGENTS.md, while AGENTS.md had no test command; the locked decisions name a README. Both now hold. The owner approved the exact text before it was applied.
+- A criterion-by-criterion evidence map is in Unity-DoDA_Ticket_13.md. Its verdicts are met for all seven criteria, based on tests named in tests/test_workbench_cli.py (25 tests), the real-project runs and the pushed commits.
+
+### Limitations
+
+- The test evidence rests on test names and the passing 1481-test suite; the test bodies were not read.
+- JSON output was checked on the real project only for check-registry and list-pages.
+- diff-summary classified only noise on the real project, and the pk3 is unclassified by the current rule.
+- The GUI was never launched, so the wrapper behavior (dialogs, logging) is not runtime-verified.
+- The PR 1 description still describes head 3fae86d until it is updated.
+
+Not done: GUI launch, Unity or runtime validation, manual document review, Ticket 13 acceptance.
