@@ -539,3 +539,37 @@ Status: source capture of bounded read-only listings and excerpts from the game 
 - Which module calls the weapons export, and where the generated JSON is written, have not been read.
 - The page group for the input catalog is not decided.
 - The root KEYCONF and the project copy have not been compared.
+
+## Workbench export wiring and proposed change plan
+
+Status: source capture of bounded read-only excerpts from the game repository (commit 7769b49, branch feature/workbench-data-bridge), December 2, 2026 at 12:33 PM EST, plus a proposed change plan. The plan is not approved. Nothing was built or changed. This is not Unity or game runtime validation.
+
+### Weapons export path
+
+- doda_weapon_rules.py defines WEAPONS_FILE, WEAPON_COLUMNS, allowed values, validate_weapons, export and a command line main with validate and export commands and a root option. It imports doda_network_rules as net and uses net.Result, which holds error and warning lists and a valid flag.
+- export validates first. If invalid it returns the result and no path. Otherwise it writes generated\data\weapon_catalog.json through a .json.tmp file that replaces the target. The payload holds a schema name, tool version, UTC timestamp, the validated data, the rules, the open items and runtimeImplemented set to false.
+- The GUI (doda_content_gui.py) imports the weapons module and runs it inside run_network_rules, which takes a mode and an announce flag. In export mode it calls the weapons export, adds its errors and warnings to the shared result, and logs the written path. In validate mode it calls validate_weapons. Warnings are merged from each rules module, and Validate All tells the user to read the Activity Log for warnings.
+- doda_network_rules.py has a loader that records a warning, not an error, when a source file is missing (table skipped).
+
+### Page registry and editor wiring
+
+- PageSpec holds page id, group, label, tab text prefix, tables and subgroup. GROUP_ORDER has ten groups: Overview, Department, Facilities and Staffing, Tasks, Territory and Missions, Personnel and Care, Equipment, Network and Transfers, Content, Administration. There is no input group. The weapons page is in Territory and Missions.
+- TableSpec holds a table name, file name, key and fields. FieldSpec kinds are text, int, bool, choice and ref. A ref field takes its choices from the key of another table, which suits a binding that points to an action. Composite keys are written with a plus sign.
+- check_registry compares each table's metadata columns with the columns in its rules module, and the weapons table is in that list. PAGE_SUBGROUPS only covers personnel and care pages, and the navigation test only requires a subgroup for that group.
+- doda_network_editor.py imports the weapons module and builds the editor tabs in a list of table and title pairs, with Weapons among them.
+- data_authoring\source has weapons.csv (530 bytes) and no input_actions.csv or input_bindings.csv. generated\data has weapon_catalog.json (2,007 bytes) and no input catalog.
+
+### Proposed change plan (awaiting owner approval)
+
+1. New module doda_input_rules.py, modelled on the weapons module. It holds the approved columns, the context and trigger values, a validate function with the approved errors and warnings, and an export that writes generated\data\input_binding_catalog.json marked as authoring only.
+2. New source files input_actions.csv and input_bindings.csv, seeded with the settled owner decisions. Unsettled bindings are inactive, and the 250 ms durations are placeholders.
+3. Page registry: two TableSpec entries, two PageSpec entries, and two check_registry entries.
+4. Network editor: two entries in the editor tab list.
+5. GUI: an import, a call in the export branch and a call in the validate branch of run_network_rules.
+6. Tests: a new test file for the input rules, and a check whether TAB_TEXTS in test_page_registry.py needs the new tabs.
+7. After the change, run the full test suite and compare with the clean baseline of 1,437 tests.
+
+### Decisions needed
+
+- Page group: Territory and Missions (beside Weapons), Equipment, or a new Input group, which means a change to GROUP_ORDER.
+- Whether to seed the source files in this change, or add them empty.
