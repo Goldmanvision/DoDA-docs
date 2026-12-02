@@ -398,3 +398,29 @@ Status: findings from a read-only inspection of the game repository at commit 77
 - What the KEYCONF audit tool already checks, which may overlap with the conflict logic.
 - How the content export and the zscript catalog would carry bindings to the game, if at all.
 - How the editor renders choice and reference fields.
+
+## Workbench warnings and export findings
+
+Status: findings from a second read-only inspection of the game repository at commit 7769b49 on December 2, 2026 at 10:49 AM EST. Nothing in the game repository has been changed. This section adds to the change plan above and governs where they differ.
+
+### Warnings
+
+- Validation results carry a separate warnings list next to the errors list. Rules modules append non-blocking problems to it. Examples are the support rules warning that an active input is missing a floor, cap or weight, and the care rules warning that an active service has no duration.
+- The content GUI Validate All merges the warnings from each rules module and reports that validation passed with warnings in the Activity Log. Conflict warnings for input bindings can use this path without blocking a save.
+- A new rules module also needs its own call and warning merge in the content GUI Validate All. The weapon result is merged at about line 1758.
+
+### Registry and export
+
+- The page registry defines PageSpec, FieldSpec and TableSpec as frozen dataclasses.
+- The content export module loads named tables, runs the validator, and writes JSON, language text and a pk3 package. The zscript catalog module generates the department, task and staffing catalogs. No generator for weapons or key bindings appeared in the function lists.
+- The first phase can stay authoring only. Getting bindings into a game file needs a new generator or an added table, and depends on whether the target is the legacy key configuration or the Unity project.
+
+### Updated plan
+
+- Add the Validate All call and warning merge to the five items already in the change plan.
+- Keep the first phase free of export changes.
+
+### Not decided or not found
+
+- The KEYCONF audit tool was not found at the path assumed from the first inspection, so its name or folder differs. What it checks is unknown.
+- Whether bindings should ever export to the legacy key configuration, to Unity, or stay as authoring data.
