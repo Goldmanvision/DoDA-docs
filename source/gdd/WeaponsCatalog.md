@@ -181,7 +181,7 @@ Source: local `E:\Dev\doda-core`, branch `feature/workbench-data-bridge`, commit
 
 ### Column placement proposal
 
-Other tables keep the source reference, description, sort order and active columns last. The proposal is to place the three new columns after `tags` and before `source_reference`. The order would be weapon_id, display_name, weapon_type, engine_class, tags, fire_modes, default_fire_mode, burst_rounds, source_reference, description, sort_order, active. This changes the column order of a tracked file, so it needs owner approval. The readers look up columns by header name, so the order affects the editor and the consistency check, not the validator.
+Other tables keep the source reference, description, sort order and active columns last. The proposal is to place the three new columns after `tags` and before `source_reference`. The order would be weapon_id, display_name, weapon_type, engine_class, tags, fire_modes, default_fire_mode, burst_rounds, source_reference, description, sort_order, active. The owner approved this placement on December 1, 2026; see Fire mode column placement and first values approval below. The readers look up columns by header name, so the order affects the editor and the consistency check, not the validator.
 
 ### Version control
 
@@ -190,3 +190,36 @@ Both `data_authoring\source\weapons.csv` and `generated\data\weapon_catalog.json
 ### Not read
 
 The name of the function that holds the consistency check, which tests run it, the single-row editor path for blank integers, and the results of the full Workbench test suite. The planned change would run the full suite before and after.
+
+## Fire mode column placement and first values approval, December 1, 2026
+
+The owner approved both of the following on December 1, 2026.
+
+### Column placement
+
+The three new columns go after `tags` and before `source_reference`. The full column order is weapon_id, display_name, weapon_type, engine_class, tags, fire_modes, default_fire_mode, burst_rounds, source_reference, description, sort_order and active.
+
+### First-row values
+
+| Weapon | fire_modes | default_fire_mode | burst_rounds |
+|---|---|---|---|
+| Beretta M92 | blank | blank | blank |
+| Pump-action shotgun | blank | blank | blank |
+| MP5kSD | SEMI;BURST;AUTO | SEMI | 3 |
+
+A blank fire_modes value means a single fixed mode. The MP5kSD default mode and burst round count were inferred from the legacy code and have not been verified. The owner approved them as the starting data, and they remain open to correction.
+
+### Planned validator rules
+
+These rules are planned and not yet implemented or tested:
+
+- Each fire mode must be one of SEMI, BURST or AUTO, with no repeats, in cycle order.
+- The default mode must appear in the list. A blank default means the first mode listed.
+- A default mode with no fire modes listed is an error.
+- The burst round count must be a positive whole number. It is required when BURST is listed and must be blank otherwise.
+- Blank values in all three columns are valid.
+- The exported JSON would add the keys fireModes, defaultFireMode and burstRounds, and the tool version would be raised.
+
+### Implementation status
+
+Not started. No file in `doda-core` was changed. The planned change runs the full Workbench test suite as a baseline, backs up every file it touches, changes the CSV first, then the validator, the editor definition, the weapon tests and the regenerated JSON, reruns the tests, and restores from backup on any failure.
