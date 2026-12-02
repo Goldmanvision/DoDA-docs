@@ -3060,3 +3060,30 @@ The player assigns recruited field agents and analysts. A dead player reloads a 
 ### Limitations and unresolved questions
 
 The user answer numbered 6 is not recorded because its question is not visible. Speed values, restore and alert behavior, secondary objectives, failure conditions, assignment flow, save design and the Development Plan numbering mismatch remain open. The Development Plan and GDD pages were not edited.
+
+## Workbench separation decision and doda-core inventory
+
+Status: owner decision and read-only inventory of the legacy game repository, December 2, 2026. Nothing has been created, moved or archived.
+
+### Owner decision
+
+- The Content Workbench and its prerequisites will be separated from the legacy game repository into a new repository at E:\Dev\DoDA-Workbench. The folder has not been created.
+- After the information, documentation, data and notes have been extracted and verified, the legacy repository will be retired to D:\_devArchive. The original stays in place until the owner confirms, and nothing is deleted.
+- The separation comes after the input binding catalog work. The owner has not yet approved the build for that work.
+- Open: what happens to the legacy game files such as the key configuration and the zscript files, whether extracted for reference or archived as they are.
+
+### Inventory of the legacy repository
+
+- Branch feature/workbench-data-bridge at commit 7769b49, with origin on GitHub and a tracked master branch. No stashes. No commits exist only locally.
+- 16 uncommitted entries exist and have not been reviewed. They must be reviewed and saved before any archive move.
+- 12,256 files and 85.44 MB, excluding the .git folder and the virtual environments.
+- Largest folders by file count: generated 8,124, SPRITES 1,885, tools 1,286, data_authoring 196, backups 163, docs 103, GRAPHICS 88, ZDoom_Documentation 88, DoDA 86, temp_push 81, wiki 51.
+- The Workbench has its own virtual environment under its tools folder. It was excluded from the count and should be recreated in the new repository, not copied.
+- 361 files in the legacy repository mention its path or a hardcoded drive path, many inside the backups folder. The launcher has 4 such files. This documentation repository has 28, mostly registers and source pages that hold historical references.
+
+### Limits and next steps
+
+- The file manifest with hashes was written to the Workbench logs folder and has not been reviewed here. Files have not been classified.
+- The 16 uncommitted entries, the temp_push folder and the generated folder have not been inspected.
+- The native application register and the Workbench data review register were not updated because their schemas have not been inspected.
+- Next: classify the files, review the uncommitted entries, then extract in stages with verification.
