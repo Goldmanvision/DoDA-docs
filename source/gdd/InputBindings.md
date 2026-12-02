@@ -742,3 +742,13 @@ Status: the input catalog was committed locally in doda-core at 1:57 PM EST on D
 - Sixteen unrelated uncommitted entries remain in the repository.
 - The Workbench Activity Log result for the Export All run was not supplied, so it is not recorded.
 - Not done: pushing this commit, a pull request, Unity implementation or runtime validation.
+
+## Input catalog push
+
+Status: the doda-core branch with the input catalog commit was pushed at about 2:07 PM EST on December 2, 2026.
+
+- Repository doda-core, branch feature/workbench-data-bridge. The remote head moved from 2da419741b4911b2a27395a5db036fb508d52ded to 36e4a4d9363ee54161368909f0de1140ace137d0 as a fast-forward with no force. The remote head was checked after the push.
+- This supersedes the not-pushed statements in the Input catalog commit section and in GDD-411.
+- Export All Activity Log: the owner reported on December 2, 2026 that no errors were shown. The wording did not separately confirm warnings, and the log text was not captured. This narrows the not-supplied statement in the Export All result section but does not replace it with a captured log.
+- The earlier statements that Export All has not been run are historical. The Export All result section and the later sections supersede them.
+- Not done: a pull request, a merge, Unity implementation or runtime validation.
