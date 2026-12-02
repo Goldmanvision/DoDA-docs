@@ -3113,3 +3113,22 @@ Status: findings from a second read-only inspection of the legacy game repositor
 - Whether the scratch output and the temp_push captures move to the new repository or only to the archive.
 - How the map editor files are treated. They are game content and belong with the archive, not the Workbench.
 - Which register holds the separation records.
+
+## Archive-only decisions
+
+Status: owner decisions, December 2, 2026. Nothing has been created, moved or archived.
+
+### Decisions
+
+- The map editor autosave and backup files in the legacy game repository are archive-only. They are not extracted to the new Workbench repository.
+- Temp and tmp files and folders are archive-only. This includes the _tests_tmp scratch folder under generated and the temp_push folder.
+- The archive is a full-folder copy, so untracked files such as the map editor files are preserved.
+
+### Definition of a temp file
+
+A file or folder counts as temp only if its name contains temp or tmp as a separate word, for example temp_push, _tests_tmp or a file ending in .tmp. Names such as template, attempt and tempo do not count. This matters because the Workbench has task template editors and catalogs that must be extracted. Each match is reviewed against the file manifest before it is excluded from extraction.
+
+### Limits and open items
+
+- The contents of temp_push and the map editor files have not been inspected.
+- This resolves part of the open issue on scratch output, temp_push captures and map editor files. Still open: which register holds the separation records, and the differences between tracked and on-disk file counts.
