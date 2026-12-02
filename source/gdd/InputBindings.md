@@ -336,3 +336,35 @@ Status: owner decisions stated on December 2, 2026 at 10:33 AM EST. Where this s
 - How key 4 behaves in Akimbo, where each hand can hold a weapon with its own fire mode, and what a hand swap does to the fire mode.
 - How equipment is selected, since the owner-set keys table describes keys 1 to 3 as selecting equipment or a weapon slot, and the legacy key configuration uses key 1 for holster.
 - What R does in Akimbo, where each hand holds a weapon.
+
+## Secondary action, hand targeting and TAPLINE
+
+Status: owner decisions stated on December 2, 2026 at 10:44 AM EST. Where this section differs from earlier sections on this page, this section governs. The earlier text has not been edited.
+
+### Decided
+
+- Setting the fire mode stays on key 4 as a secondary weapon action. This confirms the assumption in the previous section.
+- The secondary weapon action depends on the weapon. Examples given are toggling canted sights, toggling a laser or flashlight attachment, changing the grip, and toggling classic aim down sights mode, where the camera and the crosshair are synced. Fire mode is also one of these actions.
+- In dual wield and in Akimbo, holding key 4 uses the secondary weapon action on the left hand weapon.
+- While leaning or in dual wield mode, R and key 4 act on the active weapon hand.
+- Weapon slots and equipment are managed through TAPLINE in real time. The game does not pause in TAPLINE during a mission. The in-world reason is that all operational equipment must be logged in FOIMS-X through TAPLINE for real time tracking.
+
+### Seed rows implied by these decisions
+
+| Action | Context | Key | Trigger | Basis |
+|---|---|---|---|---|
+| Secondary action on the active hand | any | 4 | tap | Implied, not stated |
+| Secondary action on the left hand weapon | dual wield and akimbo | 4 | on_hold | Stated |
+
+### Resolved from earlier lists
+
+- What the secondary action is for weapons with no fire modes: it depends on the weapon, as listed above.
+- What R does in Akimbo: R acts on the active weapon hand.
+- How equipment is selected: through TAPLINE, in real time.
+
+### Not decided
+
+- Whether a tap on key 4 acts on the active hand, as implied, and whether a hold on the left hand weapon still applies when the left hand is already active.
+- Which secondary actions each weapon has, and whether the weapons catalog should carry them as data.
+- What a hand swap does to the fire mode.
+- How slot and equipment management works inside TAPLINE, including the holster function that the legacy key configuration puts on key 1. The TAPLINE design itself is still undecided.
