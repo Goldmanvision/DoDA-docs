@@ -217,3 +217,67 @@ The Project Files copy of the legacy key configuration binds C to Cycle Left-Han
 - What the hold R slide pull does when the chamber is empty or a magazine is out, and how it interacts with reload.
 - How leaning switches the single weapon hand, for example on every lean or only when the lean direction changes.
 - Cleanup of earlier Proposed and Open entries on this page that these decisions replace.
+
+## Workbench input binding schema proposal
+
+Status: proposal only, requested by the owner on December 2, 2026. No file in the game repository has been created or changed. The column names assume the snake_case style of the existing Workbench catalogs. The inspection output that informed this was pasted with punctuation stripped, so exact file names are unverified.
+
+### Owner requirements
+
+- A Workbench catalog that shows every required input so the owner can bind keys in one place.
+- Conflicts post a warning. They are not blocking errors.
+- Actions that cannot fire at the same time may share a bind without a warning.
+- A dropdown for the trigger type: on press, on release, on hold with a duration, and on double tap.
+- The owner chose a separate tap trigger, meaning a release before the hold time. A combined press and release trigger is not in the first schema.
+
+### Proposed catalogs
+
+Two catalogs, following the existing pattern of an identifier, a display name, a source reference, a description, a sort order and an active flag.
+
+| Catalog | Columns |
+|---|---|
+| input_contexts.csv | context_id, display_name, exclusion_set, source_reference, description, sort_order, active |
+| input_actions.csv | input_action_id, display_name, context_id, trigger_type, hold_ms, double_tap_ms, default_key, shared_bind_group, source_reference, description, sort_order, active |
+
+The trigger type values would live in the shared enum catalog as a new group named input_trigger_type, with the values on_press, on_release, on_hold, on_double_tap and tap.
+
+Contexts that share an exclusion_set can never be active together. The weapon type is part of the context, so a separate weapon group column is not needed. A first context list that fits the owner decisions is any, single_pistol, single_rack_weapon, single_other_weapon and akimbo. The last four share one exclusion set.
+
+### Proposed conflict rules
+
+- Two active rows with the same key in overlapping contexts post a warning.
+- The warning is suppressed when the contexts share an exclusion set and differ, or when both rows name the same shared_bind_group.
+- On press and on hold, or on press and tap, on one key in one context post a specific warning, because the press fires before the hold or tap can be told apart.
+- Tap and on hold on one key are allowed only when their hold_ms values match, so the two actions cannot overlap.
+- hold_ms is required for on_hold and tap. double_tap_ms is required for on_double_tap.
+
+### Seed rows implied by the owner decisions
+
+| Action | Context | Key | Trigger |
+|---|---|---|---|
+| Reload | any | R | tap |
+| Slide pull back | single_pistol, single_other_weapon | R | on_hold |
+| Slide release | single_pistol, single_other_weapon | R | on_release |
+| Rack pull back | single_rack_weapon | V | on_press |
+| Rack release | single_rack_weapon | V | on_release |
+| Swap pistol hand | single_pistol | V | tap |
+| Swap hands | akimbo | V | tap |
+| Aim | akimbo | V | on_hold |
+| Cycle fire mode | any | C | on_press |
+
+Leaning also switches the single weapon hand, but it is a consequence of the lean keys, not a separate key, so it has no row. Hold durations are not set.
+
+### Evidence from the inspection
+
+- The live catalogs sit in a source folder under the authoring data folder, with a staging copy of the enum catalog. The weapons catalog already carries the fire mode columns.
+- The commit that added the Congressional Support Inputs catalog is a broad commit that also touched generated catalog and package files. It is not a clean template for adding a catalog.
+- Backup manifests from earlier catalog additions list the same kinds of files each time: a page registry, an editor module, the content GUI, the content workbench module, a rules module, tests and a design decisions document. This is inferred from file names and is not a read of the code.
+
+### Not decided
+
+- Hold durations and the double tap window.
+- Whether the combined press and release trigger is ever needed.
+- What R does in Akimbo, where each hand holds a weapon.
+- Whether fire mode cycling keeps one key or returns to separate left and right keys.
+- Where the catalogs are registered in the Workbench code, and how the rules module and GUI pick them up. This needs a read of the Workbench code.
+- Whether the Workbench exports the bindings to a game file, and in what form.
