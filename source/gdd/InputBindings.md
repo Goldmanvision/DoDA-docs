@@ -181,3 +181,39 @@ See [Prototype Controls and Weapon Handling](PrototypeControlsAndWeaponHandling.
 ## Legacy fire mode keys, December 1, 2026
 
 In the legacy prototype, fire mode has its own default keys: C cycles the left-hand fire mode and B cycles the right-hand fire mode, which does nothing in single-weapon mode. V is the secondary action and swap hands key. The table of default keys and the code path are on [Prototype Controls and Weapon Handling](PrototypeControlsAndWeaponHandling.html). The owner decided on December 1, 2026 that Unity changes fire mode with the V special action key, tracked per hand; see Prototype Controls and Weapon Handling.
+
+## Weapon handling owner decisions
+
+Status: owner design decisions stated on December 2, 2026 at 9:57 and 10:00 AM EST. They are decisions only. No Unity implementation and no legacy runtime change exists for them. Where this section differs from earlier Proposed or Open entries on this page, this section governs. The earlier text has not been edited and still needs a cleanup pass.
+
+### Decided
+
+| Input | Situation | Behavior |
+|---|---|---|
+| Tap R | Any weapon | Reload |
+| Hold R, then release | Pistols and other weapons that are not racked after every shot, including the MP5KSD | Pressing pulls the slide back and releasing lets it go |
+| Tap V | Akimbo | Swap hands |
+| Tap V | Shotguns and other weapons racked after every shot, such as bolt-action, lever-action and bolt-type SMGs | Rack the weapon. Pressing pulls the slide back and releasing pushes it forward |
+| Tap V | Single pistol | Move the pistol to the other hand or shoulder |
+| Hold V | Akimbo | Aim |
+| Hold V | Single weapon | No hold action. A held V still performs the tap action |
+| Lean | Single weapon | Leaning also switches the weapon to the other hand |
+| C | Weapons with more than one fire mode | Change fire mode |
+
+The owner stated that C does not conflict with any other proposed binding.
+
+### Legacy evidence for C
+
+The Project Files copy of the legacy key configuration binds C to Cycle Left-Hand Fire Mode and B to Cycle Right-Hand Fire Mode. It binds V to Weapon Secondary Action and Swap Hands, R to reload, N to Toggle Akimbo, Z and X to equip the left and right hand weapons, and Q and E to lean. A separate Manual Weapon Action and Fire Mode entry uses the same event as legacy C. This copy was not compared with the local repository.
+
+### Not decided
+
+- What C changes in Akimbo, where each hand can hold a weapon with its own fire mode. Options include the left hand as in legacy, the active hand, or both.
+- Whether the legacy B key for the right hand fire mode is kept or dropped.
+- What fire mode does when hands are swapped.
+- The tap and hold time threshold, and whether a tap acts on press or on release when V also drives the shotgun rack on press and release.
+- What V does with a shotgun or other rack-every-shot weapon in Akimbo, where tap V swaps hands.
+- Which weapons belong to the rack-every-shot group, and whether that becomes a weapon catalog field.
+- What the hold R slide pull does when the chamber is empty or a magazine is out, and how it interacts with reload.
+- How leaning switches the single weapon hand, for example on every lean or only when the lean direction changes.
+- Cleanup of earlier Proposed and Open entries on this page that these decisions replace.
