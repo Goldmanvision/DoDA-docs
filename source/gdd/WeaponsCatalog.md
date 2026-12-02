@@ -250,7 +250,50 @@ The change is in `doda-core` commit 7769b49e5fb0bf3697cfe41769afc821dfe9d22f on 
 
 ### Not verified
 
-- Workbench GUI behavior, including how the editor handles a blank optional choice field and the single-row editor path for a blank integer.
+- Workbench GUI behavior beyond the checks recorded in Workbench GUI check and launcher below. Those checks cover the table display and three editing cases.
 - The MP5kSD default mode and the burst count, which come from the legacy code and have not been checked at runtime.
 - Any Unity implementation of fire modes.
 - The Workbench data review register in this documentation was not updated.
+
+## Workbench GUI check and launcher
+
+Status: user-reported checks of the Workbench Weapons table on December 2, 2026, made after the fire mode columns were committed in `doda-core` commit 7769b49. The results come from a screenshot and from the owner's statements. No script validated them.
+
+### Table display
+
+- The Weapons table shows Fire Modes, Default Fire Mode and Burst Rounds after Tags, in the approved order.
+- The MP5kSD row shows `SEMI;BURST;AUTO`, default `SEMI` and 3 burst rounds, with the `SUPPRESSED` tag. The Beretta M92 and pump-action shotgun rows are blank in all three columns. All three rows are inactive.
+- Several column headers and the MP5kSD fire modes cell are clipped by the default column widths. This is cosmetic and the data is intact.
+
+### Editing checks
+
+| Check | Result |
+|---|---|
+| Leave the default fire mode blank on a weapon row | Reported as passed by the owner |
+| Enter BURST in the fire modes with Burst Rounds blank | Reported as passed by the owner |
+| Enter a burst count on a row without BURST | Reported as passed by the owner |
+| `doda-core` after the checks | HEAD 7769b49, no tracked changes, `weapons.csv` hash unchanged |
+
+The owner reported the three editing checks as successful. The exact error messages were not pasted back. The check with blank Burst Rounds on a row that has no BURST was not reported separately.
+
+### Workbench launcher
+
+The original launcher file could not be found and is believed to have been deleted. A replacement was built outside both repositories.
+
+| Item | Value |
+|---|---|
+| Folder | `E:\Dev\DoDA-Workbench-Launcher` |
+| Source | `DoDAWorkbenchLauncher.cs`, SHA-256 starting 9B7407EF |
+| Executable | `DoDAWorkbenchLauncher.exe`, version 0.1.1.0, 7680 bytes, SHA-256 starting 0DD2B1E9 |
+| Starts | `doda_content_gui.py` in `tools\doda_content_workbench` with the folder's own `.venv` Python |
+| Setting | `PYTHONDONTWRITEBYTECODE=1`, added in version 0.1.1.0 |
+| On early failure | Shows the last lines of `%LOCALAPPDATA%\DoDA\workbench-launch.log` |
+
+The first version of the launcher opened the Workbench, as the screenshot shows. That launch rewrote two tracked bytecode files in `doda-core`, which were restored with `git checkout`. After the rebuild, the owner launched and closed the Workbench and `doda-core` showed no tracked changes.
+
+### Open after this check
+
+- Two `__pycache__` bytecode files are tracked in `doda-core`. Untracking them and ignoring the folder would be a separate `doda-core` change that has not been made.
+- The owner did not separately report that version 0.1.1.0 opened the Workbench window.
+- The MP5kSD default mode and burst count are still from legacy code and are not runtime-checked.
+- Unity fire mode behavior and the questions in GDD-357 remain open.
