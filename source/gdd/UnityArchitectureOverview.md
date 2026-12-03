@@ -151,3 +151,7 @@ The owner does not yet know how authored data reaches Unity, so no route is deci
 Proposed starting route, not decided: JSON exported by the Workbench, placed in `StreamingAssets` and read through an `ICatalogSource<TSnapshot>` implementation. That keeps the snapshot pattern, with versioned validation, unchanged. It is untested in this project.
 
 Status: WIP. The routes come from general references, not from a verified project test.
+
+## Data delivery decision
+
+Status: WIP. Added December 3, 2026. The owner stated that DoDA is single-player, that modding is supported and encouraged and that Workbench owns authored content while Unity owns runtime state, and approved that ownership split. The proposed contract that follows from this, including JSON as the Unity-facing format and one runtime loader for base data and mods, is on [Data Delivery Contract](DataDeliveryContract.html). Most of that contract is proposed and not decided. It narrows the proposed starting route above and does not close the open items on how authored catalogs reach Unity.

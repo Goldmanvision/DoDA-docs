@@ -114,6 +114,7 @@
     { "id": "effect-levels", "title": "Effect Levels", "source": "source/gdd/EffectLevels.md", "output": "pages/EffectLevels.html", "type": "markdown", "parent": "systems-and-rules" },
     { "id": "mysticism", "title": "Mysticism", "source": "source/gdd/Mysticism.md", "output": "pages/Mysticism.html", "type": "markdown", "parent": "systems-and-rules" },
     { "id": "unity-architecture-overview", "title": "Unity Architecture Overview", "source": "source/gdd/UnityArchitectureOverview.md", "output": "pages/UnityArchitectureOverview.html", "type": "markdown", "parent": "gdd-overview" },
+    { "id": "data-delivery-contract", "title": "Data Delivery Contract", "source": "source/gdd/DataDeliveryContract.md", "output": "pages/DataDeliveryContract.html", "type": "markdown", "parent": "unity-architecture-overview" },
     { "id": "spell-data-model", "title": "Spell Data Model", "source": "source/gdd/SpellDataModel.md", "output": "pages/SpellDataModel.html", "type": "markdown", "parent": "mysticism" },
     { "id": "spellcasting-architecture", "title": "Spellcasting Architecture", "source": "source/gdd/SpellcastingArchitecture.md", "output": "pages/SpellcastingArchitecture.html", "type": "markdown", "parent": "mysticism" }
   ],

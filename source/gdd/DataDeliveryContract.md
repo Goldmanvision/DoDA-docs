@@ -1,0 +1,100 @@
+# Data Delivery Contract
+
+Status: WIP. Basis: owner statements and one approval on December 3, 2026, the Unity Architecture Overview and the Workbench exports described there. Owner-accepted items are the ownership split, the single-player and modding facts and the plan for a custom importer. Everything under Proposed is not decided. Nothing here is implemented or tested in Unity, and no Unity API or package named here was checked against the installed Unity Manual.
+
+## Purpose
+
+This page writes down how authored data should reach the Unity project, so the importer, the Workbench exports and the modding story share one contract. It narrows the data delivery options on [Unity Architecture Overview](UnityArchitectureOverview.html) and does not replace them. Unity documentation supports technical behavior and is not evidence of a DoDA design decision.
+
+## Owner-accepted
+
+- DoDA is a single-player game with friendly, neutral and hostile NPCs.
+- Modding is supported and encouraged. The production tools, DoDA Content Workbench and DoDA Docs, are intended to be released with the game.
+- The owner intends to build a custom importer that works with Workbench and any other tools used.
+- The main purpose of Workbench is to edit game data in a dedicated UI that exchanges data with the DoDA Unity project.
+- Both JSON and CSV matter. The owner said JSON probably makes more sense for the Unity side, and CSV presents better in documentation. This is a leaning, not a final decision.
+- Workbench owns authored content and exports it to Unity. Unity owns runtime state such as saves. The owner approved this split.
+
+## Ownership
+
+| Kind of data | Owner | Direction | Notes |
+| --- | --- | --- | --- |
+| Authored content such as catalogs and rules | Workbench | Workbench exports to Unity | Authored in CSV source files and validated before export |
+| Runtime state such as saves and progress | Unity | Stays in Unity | Workbench does not read or write it |
+| Mod data | The mod author, using Workbench | Exported to a mod folder | Same schema and validation as base data |
+| Import from the Unity project into Workbench | Not defined | Open | Needs a direction and a conflict rule before design |
+
+## What exists today
+
+- The Workbench authoring source is CSV, validated by the Workbench rules, and it exports validated JSON catalogs that carry a schema name and a tool version. See [Unity Architecture Overview](UnityArchitectureOverview.html) and [Data Reference](DataReference.html).
+- The Unity project already uses a snapshot pattern: a source returns a versioned snapshot that a validator accepts or rejects. See [Unity Architecture Overview](UnityArchitectureOverview.html).
+- No importer or loader exists in Unity yet.
+
+## Proposed contract
+
+None of this is decided.
+
+### Formats
+
+- CSV stays the authoring source and the documentation view.
+- JSON is the only format the Unity side reads, so Unity needs no CSV parser.
+
+### Catalog file envelope
+
+```json
+{
+  "schema": "doda.example_catalog",
+  "schemaVersion": 1,
+  "toolVersion": "0.0.0",
+  "generatedAtUtc": "2026-12-03T00:00:00Z",
+  "records": []
+}
+```
+
+The existing exports already carry a schema name and a tool version. The integer `schemaVersion` is new and proposed. The example above shows the shape only and is not a real catalog.
+
+### Manifest
+
+A small manifest beside each export would list every catalog file with its schema name, schema version, record count and a content hash. The importer checks the manifest before loading. The hash catches stale, partial or hand-edited exports. It is not a security measure.
+
+### One runtime loader
+
+- One loader, written without any Unity Editor dependency, reads the JSON catalogs for base data and for mods.
+- It follows the snapshot pattern: it returns a snapshot that reports validation problems and does not throw.
+- Base data would ship with the game. Mod data would load from an external folder whose location is not decided.
+- Mods load after base data in a defined order. A mod can add new IDs and may override existing IDs. The exact override rules are open.
+- An invalid or incompatible mod file is skipped and logged, and it must never crash the game.
+- An edit-time bake into ScriptableObjects stays a possible later optimization, only if startup loading proves slow.
+
+### Security
+
+- No encryption and no anti-cheat are proposed. A key shipped inside a single-player game can be recovered, and mods are encouraged, so the real risks are accidents: corrupted exports, a mod built for another schema version and a bad mod.
+- If online features are ever added, this decision must be reopened.
+
+### Mod authoring
+
+Workbench validation is the main feedback for mod authors. A mode that validates a mod folder against the base data is proposed and not designed.
+
+## Spike
+
+A small Unity spike is proposed after the chapters are written. Its aim is to test this contract, not to build gameplay.
+
+- Load one real Workbench catalog through the runtime loader into a snapshot shown in a test scene.
+- Load one mod override of that catalog.
+- Reject a file with an unsupported schema version without a crash.
+- Record the result back on this page.
+
+The spike has not started and no catalog has been chosen.
+
+## Open items
+
+- The direction and conflict rule for importing data from the Unity project into Workbench.
+- Which JSON library or API to use in Unity, checked against the installed Unity Manual.
+- Where base data lives in the build and where the mod folder lives.
+- Mod ID namespacing, load order and the rules for override versus add.
+- The manifest format and hash algorithm.
+- How schema versions map to mod compatibility.
+- Whether a baked cache is ever needed.
+- A Workbench mode that validates a mod folder.
+- Which catalog the spike uses and what counts as a pass.
+- Verified links to the installed Unity Manual pages for the chosen APIs.
