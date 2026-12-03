@@ -884,3 +884,19 @@ Not done: GUI launch, Unity or runtime validation, manual document review, Ticke
 - Test bodies other than the delegation test were not read.
 
 Not done: Unity or runtime validation, manual document review, browser rendering, Ticket 13 acceptance, removal of tracked cache files, any fix for the repeated warning.
+
+## GUI dialog wording supplement, December 2, 2026
+
+### Recorded
+
+- Owner-supplied screenshot, December 2, 2026 about 10:24 PM EST: after Validate All, the Workbench 0.13.0 showed an information dialog titled DoDA Content Workbench with the text "Validate All passed. See the Activity Log for warnings." and an OK button. This replaces the earlier owner paraphrase ("no errors or warnings in the Activity Log"), which was not the dialog text. The dialog does not state that there were no warnings.
+- Same screenshot, Project Status panel: Validation PASS, 0 errors, 25 warnings, report stamped 2026-12-03T03:24:14 UTC (10:24 PM EST). Export BUILT, doda-generated-content.pk3, 11,044 bytes, built 2026-12-02 15:18:15; department export CURRENT; catalog versus JSON CURRENT.
+- Owner-pasted Activity Log, 10:09 PM and 10:24 PM EST runs: validation process exit code 0, then network rules validate PASS with 0 errors and 17 warnings. The capstone warning for MISSION_TIER5_CAPSTONE_01 printed twice in both runs, so the repeat reproduces in the GUI. The cause is the two validate_authored_missions calls found by the earlier probe. Whether it predates the Ticket 13 wrapper was not verified.
+- Script evidence: each GUI Validate All run rewrote generated/reports/content_validation_report.json. After the 10:24 PM run it was restored with git restore and doda-core returned to 0 tracked changes and 16 untracked files at 4dd6367.
+
+### Limitations
+
+- The dialog wording comes from an owner-supplied screenshot, not from a script capture.
+- This is the dialog from the Validate All button. The dialog, if any, from the Actions > Rules Only (No PK3) > Validate Network, Transfer, and Equipment Only path, which is the path the Ticket 13 wrapper changed, was not captured.
+- The failure dialog, the exception path and the dirty-draft note were not exercised.
+- No Unity or runtime validation, manual document review, browser rendering or Ticket 13 acceptance is claimed.
