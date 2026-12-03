@@ -107,3 +107,9 @@ Records: GDD-421 and NA-227.
 Recorded December 2, 2026. An owner-supplied screenshot of the Workbench after Validate All shows an information dialog reading "Validate All passed. See the Activity Log for warnings." with an OK button. The earlier paraphrase that the dialog said there were no errors or warnings was not the dialog text. The accompanying Activity Log again showed network rules validate PASS with 0 errors and 17 warnings, including the repeated capstone mission warning. This is the Validate All dialog only; the dialog from the Rules Only network path that the wrapper changed was not captured, and the failure and exception paths were not exercised. Status is unchanged: approved, scope locked, not accepted. The checklist boxes and the acceptance record are unchanged.
 
 Records: GDD-422 and NA-228, supplementing GDD-421 and NA-227.
+
+## Rules Only dialog wording supplement
+
+Recorded December 3, 2026. An owner-supplied screenshot of the Workbench Rules Only network validation shows an information dialog reading "Network rules validate passed (17 warnings)." with an OK button. The accompanying Activity Log shows two network rules runs, each PASS with 0 errors and 17 warnings, including the capstone mission warning printed twice, so the dialog count includes the duplicate. The menu item used is not named in the log, which run the screenshot belongs to is not established, and the failure and exception paths were not exercised. Status is unchanged: approved, scope locked, not accepted. The checklist boxes and the acceptance record are unchanged.
+
+Records: GDD-423 and NA-229, supplementing GDD-422 and NA-228.

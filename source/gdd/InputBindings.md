@@ -900,3 +900,19 @@ Not done: Unity or runtime validation, manual document review, browser rendering
 - This is the dialog from the Validate All button. The dialog, if any, from the Actions > Rules Only (No PK3) > Validate Network, Transfer, and Equipment Only path, which is the path the Ticket 13 wrapper changed, was not captured.
 - The failure dialog, the exception path and the dirty-draft note were not exercised.
 - No Unity or runtime validation, manual document review, browser rendering or Ticket 13 acceptance is claimed.
+
+## Rules Only dialog wording supplement, December 3, 2026
+
+### Recorded
+
+- Owner-supplied screenshot, December 3, 2026 about 1:33 AM EST: the Workbench showed an information dialog titled DoDA Content Workbench with the text "Network rules validate passed (17 warnings)." and an OK button. The owner reported this as the Rules Only network validation dialog.
+- Owner-pasted Activity Log: source data refreshed at 01:33:05, then two network rules runs at 01:33:17 and 01:33:27, each ending "Network rules validate: PASS (0 errors, 17 warnings)". Each run listed the same 17 warnings: 2 equipment_models, 1 maps (MAP04), 2 authored_missions (the same MISSION_TIER5_CAPSTONE_01 line twice) and 12 task_template_flows. The dialog count of 17 therefore includes the duplicated capstone warning; 16 distinct warnings were listed.
+- Script evidence: after this session the guarded restore script found 0 tracked changes and 16 untracked files in doda-core at 4dd6367, so no tracked file was observed changed by this run.
+
+### Limitations
+
+- The dialog wording comes from an owner-supplied screenshot, not a script capture.
+- The log shows two runs and one screenshot was supplied; which run the screenshot belongs to was not established. The log does not name the menu item used, so the Rules Only path rests on the owner report.
+- The failure dialog, the exception path and the dirty-draft note were not exercised.
+- Whether the duplicated capstone warning predates the Ticket 13 wrapper was not verified. No code was changed.
+- No Unity or runtime validation, manual document review, browser rendering or Ticket 13 acceptance is claimed.
