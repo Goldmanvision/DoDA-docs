@@ -862,3 +862,25 @@ Open question: whether to commit a refreshed generated set with the current proj
 - The PR 1 description still describes head 3fae86d until it is updated.
 
 Not done: GUI launch, Unity or runtime validation, manual document review, Ticket 13 acceptance.
+
+## GUI launch and network rules check, December 2, 2026
+
+### Recorded
+
+- Script evidence: the Workbench GUI was launched on the real doda-core project from commit 4dd6367 at about 3:47 PM EST and closed at about 3:49 PM EST. Exit code 0, no stdout or stderr output, no tracked files modified, and the untracked count stayed at 16 (the map backup and autosave files).
+- Script evidence: the full Workbench suite exited 0 at 4dd6367 at about 7:20 PM EST. The output tail did not show the test count.
+- Owner-pasted evidence: the Validate All Activity Log at about 7:24 PM EST showed the main validation exit code 0 with 25 warnings and zero errors, then the network rules validate verdict PASS with 0 errors and 17 warnings. The owner reported that the GUI appeared correctly and that a dialog appeared.
+- Code read: test_run_network_rules_only_delegates_to_headless parses doda_content_gui.py and checks that run_network_rules calls doda_headless.export_rules and doda_headless.validate_rules and no other doda module. It does not run the method.
+- The GUI run rewrote generated/reports/content_validation_report.json (2 lines added, 2 removed by numstat) and recompiled the tracked doda_weapon_rules.cpython-314.pyc. Both were restored with git restore and tracked changes returned to 0. Nothing was staged or committed.
+- Finding: the capstone warning for MISSION_TIER5_CAPSTONE_01 appears twice in the network rules result. A probe wrapping validate_authored_missions showed two calls in one validate_rules pass: one from doda_territory_rules.py line 590 (validate_territory) and one from doda_headless.py line 179. The 17 network warnings therefore include one repeated warning. Whether this predates the Ticket 13 wrapper was not verified. No code was changed.
+- Finding: 115 tracked files in doda-core are __pycache__ or .pyc files, including backups/ copies and the live tools/doda_content_workbench cache.
+- The PR 1 description was updated to head 4dd6367 and read back.
+
+### Limitations
+
+- The exact wording of the dialog was not captured. The owner described it as saying no errors or warnings in the Activity Log, which does not match the log (42 warnings across validation and network rules). Treat the dialog as unresolved.
+- The GUI-side logging and dialog lines of run_network_rules are not run by any test seen. The failure dialog, the exception path, the success dialog with announce true and the dirty-draft note were not exercised.
+- The main validation in Validate All ran as a separate subprocess, not through the headless code.
+- Test bodies other than the delegation test were not read.
+
+Not done: Unity or runtime validation, manual document review, browser rendering, Ticket 13 acceptance, removal of tracked cache files, any fix for the repeated warning.

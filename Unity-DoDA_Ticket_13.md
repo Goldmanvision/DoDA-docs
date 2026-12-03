@@ -95,3 +95,9 @@ Recorded December 2, 2026 after the real-project runs. This is evidence only: th
 Limitations: test names were read, not test bodies. The GUI was not launched. The pk3 is unclassified by the current diff-summary rule. Not claimed: Unity or runtime validation, manual document review, acceptance.
 
 Records: GDD-420 and NA-226.
+
+## GUI launch and network rules check
+
+Recorded December 2, 2026. The Workbench GUI launched on the real project at 4dd6367 and closed with exit code 0, no console output and no tracked changes. The owner pasted a Validate All Activity Log showing the network rules validate verdict PASS with 0 errors and 17 warnings. The GUI run changed two tracked files (the validation report and one .pyc); both were restored. The delegation test is a source check only, the dialog wording was not captured, and the failure paths were not exercised. The 17 network warnings include one repeated warning (the capstone mission has no map), caused by two calls to the mission validator in one validate_rules pass; whether it predates this ticket was not verified. Status is unchanged: approved, scope locked, not accepted. The checklist boxes and the acceptance record are unchanged.
+
+Records: GDD-421 and NA-227.
