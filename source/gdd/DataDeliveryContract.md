@@ -86,6 +86,26 @@ A small Unity spike is proposed after the chapters are written. Its aim is to te
 
 The spike has not started and no catalog has been chosen.
 
+## Import and mod folder decisions
+
+Owner-accepted and recorded as GDD-429 and GDD-430. Remaining questions are recorded in GDD-431.
+
+Import direction:
+
+- Workbench exports authored data to Unity. Unity reads exports only.
+- Unity writes runtime snapshots to its own writable location.
+- Workbench may read snapshots read-only to inspect and compare.
+- Workbench never writes to runtime or save data. Anything learned is re-authored and re-exported.
+
+Mod folder:
+
+- Base data ships in StreamingAssets.
+- Mods live in persistentDataPath under mods, one folder per mod ID, mirroring the base layout.
+- A mod contains only the files it changes. The loader checks the mod folder first, then falls back to the base file.
+- An optional configured search path allows external mod locations such as Steam Workshop.
+
+Limits: the convention comes from community sources. Unity APIs are not yet verified against the installed Manual. Nothing is tested. The override rule is still open.
+
 ## Open items
 
 - The direction and conflict rule for importing data from the Unity project into Workbench.
