@@ -106,6 +106,30 @@ Mod folder:
 
 Limits: the convention comes from community sources. Unity APIs are not yet verified against the installed Manual. Nothing is tested. The override rule is still open.
 
+## Mod merge and load order
+
+Owner-accepted and recorded as GDD-432 to GDD-435. Remaining questions are recorded in GDD-436.
+
+Merge:
+
+- Mod data merges with base data row by row by record ID.
+- A mod file contains only the rows it adds or changes.
+- Rows a mod does not mention stay as in the base data.
+
+Load order and conflicts:
+
+- The player sets the mod load order as a list.
+- Mods load in list order on top of the base data.
+- If two mods change the same record ID, the later mod in the list wins for the whole row.
+- The loader logs each overridden record ID with the winning and losing mod.
+
+Deleting rows:
+
+- Mods cannot physically delete base rows.
+- A mod can set an explicit disabled flag on a row. The row stays so record IDs still resolve.
+
+Limits: the conflict and delete rules were chosen by the assistant as design judgment and accepted by the owner. The disabled flag name is provisional. List storage and editing, mod ID namespacing and new-column handling are not decided. Nothing is implemented or tested.
+
 ## Open items
 
 - The direction and conflict rule for importing data from the Unity project into Workbench.
