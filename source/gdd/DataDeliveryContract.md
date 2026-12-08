@@ -130,6 +130,23 @@ Deleting rows:
 
 Limits: the conflict and delete rules were chosen by the assistant as design judgment and accepted by the owner. The disabled flag name is provisional. List storage and editing, mod ID namespacing and new-column handling are not decided. Nothing is implemented or tested.
 
+## Mod IDs and manifest hash
+
+Owner-accepted and recorded as GDD-437 and GDD-438.
+
+Mod IDs:
+
+- Each mod has a unique ID in an author.modname style.
+- Every new record ID a mod adds starts with its mod ID, for example author.modname.facility_01.
+- A mod may still change base rows by using their existing IDs.
+
+Manifest hash:
+
+- The manifest uses SHA-256 content hashes.
+- The hash checks integrity and detects accidental corruption. It is not a security measure.
+
+Limits: both were recommended by the assistant as design judgment and accepted by the owner. The mod ID format rules, manifest file format and the installed Unity and .NET hashing API are not verified. Nothing is implemented or tested.
+
 ## Open items
 
 - The direction and conflict rule for importing data from the Unity project into Workbench.
