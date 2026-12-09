@@ -27,12 +27,7 @@ The vials this tier carries. The list is drawn from `records\tier-vials.csv` (GD
 
 ## Spells
 
-![ref:Fire](../assets/images/fire.png)
-![ref:Lightning](../assets/images/lightning.png)
-![ref:Psychic damage](../assets/images/psychicdamage.png)
-![ref:Telekinesis](../assets/images/telekinesis.png)
-
-Also a forcefield spell. Its icon is not yet supplied.
+![ref:](@tierspells:3a)
 
 :::
 :::
@@ -54,9 +49,15 @@ Also a forcefield spell. Its icon is not yet supplied.
 | Toughness | Difficult to kill and takes many shots. A headshot deals noticeably higher damage than a body shot but does not kill instantly, for both the levitating and walking versions. | GDD-494, GDD-543 |
 | Grouping | Alone or in groups. They do not coordinate attacks, and all relentlessly hunt the player when alerted. | GDD-497 |
 | Drops | None. A defeated cultist explodes into clouds of dark magical energy and splashes of black ichor. | GDD-496 |
-| Spells | Fire, lightning, psychic damage, forcefield and telekinesis (launches throwable objects on the level or map). Damage, range, cooldown and which attacks use which spell are not recorded. | GDD-716 |
+| Spells | Fire, lightning, psychic damage, forcefield and telekinesis (launches throwable objects on the level or map). The spell properties are provisional placeholders (GDD-717). | GDD-716 |
 
 The rows from Weapons to Drops were recorded for Tier 3 before the split. Which of them apply to this sub-class, to the other, or to both is not decided.
+
+## Spell properties
+
+Placeholder values in relative terms, shown for every spell this tier can cast. They are provisional, and the final values are tweakable values set in Unity (GDD-483, GDD-703, GDD-717). Drop-off is how much a spell weakens with range. Mana cost is what the player pays to cast the spell.
+
+@spelltable:3a
 
 ## Design notes
 
@@ -71,6 +72,7 @@ The rows from Weapons to Drops were recorded for Tier 3 before the split. Which 
 - lightning.png: Lightning spell icon placeholder, supplied by the owner (GDD-716).
 - psychicdamage.png: Psychic damage spell icon placeholder, supplied by the owner (GDD-716).
 - telekinesis.png: Telekinesis spell icon placeholder, supplied by the owner (GDD-716).
+- forcefield.png: Forcefield spell icon placeholder, supplied by the owner (GDD-717).
 
 Both uniform images are in the Uniform section at the top of the page, with the robe on the left and the cloak on the right. Costume details are not recorded (GDD-482). Added December 9, 2026.
 

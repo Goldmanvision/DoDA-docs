@@ -76,6 +76,59 @@ function New-TierVialsHtml([int]$Tier) {
     return ($parts -join '')
 }
 
+# DoDA patch: tierspells 1
+function Get-SpellRegisters {
+    $g = Get-Variable -Name DodaSpellReg -Scope Global -ErrorAction SilentlyContinue
+    if ($g) { return $g.Value }
+    $reg = @{ spell = @{}; tier = @() }
+    $p1 = Join-Path $global:DodaImgRoot 'records\spells.csv'
+    if (Test-Path -LiteralPath $p1) { foreach ($r in @(Import-Csv -LiteralPath $p1 -Encoding UTF8)) { $reg.spell[([string]$r.Spell).Trim()] = $r } }
+    $p2 = Join-Path $global:DodaImgRoot 'records\tier-spells.csv'
+    if (Test-Path -LiteralPath $p2) { $reg.tier = @(Import-Csv -LiteralPath $p2 -Encoding UTF8) }
+    $global:DodaSpellReg = $reg
+    return $reg
+}
+
+function New-TierSpellsHtml([string]$Tier) {
+    $reg = Get-SpellRegisters
+    $box = '<span class="doc-ref-item doc-ref-missing"><span class="doc-ref-cap">'
+    $mine = @($reg.tier | Where-Object { ([string]$_.Tier).Trim() -eq $Tier })
+    if ($mine.Count -eq 0) { return $box + 'Tier ' + (Escape-Html $Tier) + ': spells not recorded</span></span>' }
+    $parts = New-Object 'System.Collections.Generic.List[string]'
+    foreach ($r in $mine) {
+        $key = ([string]$r.Spell).Trim()
+        if (-not $reg.spell.ContainsKey($key)) { $parts.Add($box + (Escape-Html ('Unknown spell: ' + $key)) + '</span></span>'); continue }
+        $sp = $reg.spell[$key]
+        $cap = ([string]$sp.Label).Trim()
+        $extra = ([string]$r.Caption).Trim()
+        if ($extra -ne '') { $cap = $cap + ' ' + $extra }
+        $icon = ([string]$sp.Icon).Trim()
+        if ($icon -eq '') { $parts.Add($box + (Escape-Html ($cap + ': no icon yet')) + '</span></span>'); continue }
+        $img = '../assets/images/' + $icon
+        $parts.Add('<span class="doc-ref-item"><a class="doc-ref-link" href="' + (Escape-Html $img) + '"><img class="doc-img doc-ref" src="' + (Escape-Html $img) + '" alt="' + (Escape-Html $cap) + '"></a><span class="doc-ref-cap">' + (Escape-Html $cap) + '</span></span>')
+    }
+    return ($parts -join '')
+}
+
+function New-TierSpellTableHtml([string]$Tier) {
+    $reg = Get-SpellRegisters
+    $mine = @($reg.tier | Where-Object { ([string]$_.Tier).Trim() -eq $Tier })
+    if ($mine.Count -eq 0) { return '<p>Tier ' + (Escape-Html $Tier) + ': spell properties not recorded.</p>' }
+    $heads = @('Spell', 'Damage', 'Range', 'Cooldown', 'Drop-off', 'Mana cost (player)', 'Record')
+    $ths = ($heads | ForEach-Object { '<th>' + (Escape-Html $_) + '</th>' }) -join ''
+    $rows = New-Object 'System.Collections.Generic.List[string]'
+    foreach ($r in $mine) {
+        $key = ([string]$r.Spell).Trim()
+        if (-not $reg.spell.ContainsKey($key)) { $rows.Add('<tr><td colspan="7">' + (Escape-Html ('Unknown spell: ' + $key)) + '</td></tr>'); continue }
+        $sp = $reg.spell[$key]
+        $name = ([string]$sp.Label).Trim()
+        $extra = ([string]$r.Caption).Trim()
+        if ($extra -ne '') { $name = $name + ' ' + $extra }
+        $cells = @($name, ([string]$sp.Damage).Trim(), ([string]$sp.Range).Trim(), ([string]$sp.Cooldown).Trim(), ([string]$sp.DropOff).Trim(), ([string]$sp.ManaCost).Trim(), ([string]$sp.Record).Trim())
+        $rows.Add('<tr>' + (($cells | ForEach-Object { '<td>' + (Escape-Html $_) + '</td>' }) -join '') + '</tr>')
+    }
+    return '<table><thead><tr>' + $ths + '</tr></thead><tbody>' + ($rows -join '') + '</tbody></table>'
+}
 function Convert-InlineCore([string]$Text, $Store) {
     $t = Protect-Matches $Text '`([^`]+)`' $Store {
         param($m, $s)
@@ -88,6 +141,7 @@ function Convert-InlineCore([string]$Text, $Store) {
         if ($raw -match '^(thumb|ref):') { $kind = $Matches[1]; $raw = $raw.Substring($kind.Length + 1).Trim() }
         $src = $m.Groups[2].Value
         if ($src -match '^@tiervials:(\d+)$') { New-TierVialsHtml ([int]$Matches[1]) }
+        elseif ($src -match '^@tierspells:([A-Za-z0-9]+)$') { New-TierSpellsHtml ([string]$Matches[1]) }
         else {
             $missing = ''
             if ($src -match '^@(vial|img):(.+)$') {
@@ -188,6 +242,13 @@ function Convert-Markdown([string]$Markdown) {
             continue
         }
 
+        # DoDA patch: tierspells 1
+        if ($line -match '^@spelltable:([A-Za-z0-9]+)\s*$') {
+            & $flush
+            $out.Add((New-TierSpellTableHtml ([string]$Matches[1])))
+            $i++
+            continue
+        }
         # DoDA patch: containers 1
         if ($line -match '^:::\s*([A-Za-z][A-Za-z0-9-]*)\s*$') {
             & $flush

@@ -28,8 +28,7 @@ The vials this tier carries. The list is drawn from `records\tier-vials.csv` (GD
 
 ## Spells
 
-![ref:Fire](../assets/images/fire.png)
-![ref:Lightning](../assets/images/lightning.png)
+![ref:](@tierspells:7)
 
 :::
 :::
@@ -48,6 +47,12 @@ The vials this tier carries. The list is drawn from `records\tier-vials.csv` (GD
 | Headshots | Same damage as a body shot. No bonus and no instant kill. | GDD-545 |
 | Drops | The sword, shield and dagger only. | GDD-535, GDD-542 |
 | Spells | Fire and lightning attacks bound to its pact weapons, the sword and dagger. Which weapon carries which element is not recorded. | GDD-716 |
+
+## Spell properties
+
+Placeholder values in relative terms, shown for every spell this tier can cast. They are provisional, and the final values are tweakable values set in Unity (GDD-483, GDD-703, GDD-717). Drop-off is how much a spell weakens with range. Mana cost is what the player pays to cast the spell.
+
+@spelltable:7
 
 ## Design notes
 
