@@ -1,12 +1,25 @@
 # Cultist Tier 3
 
-![thumb:Tier 3 cultist yellow cloak](../assets/images/yellowcultist.png)
-
 Status: WIP. Evidence: owner decisions in the GDD register, cited per row. Nothing here is implemented or verified in Unity, and no Workbench change is approved. Values are broad and relative (GDD-483).
 
 Part of [Cultist Enemy Classes](CultistEnemyClasses.html). Shared drops, ammunition and headshot rules are on that page.
 
 Working description: Magicians and necromancers. See [Cultist Tier 3a: Magician](CultistTier3a.html) and [Cultist Tier 3b: Necromancer](CultistTier3b.html).
+
+::: tierbox
+::: tier-uniform
+## Uniform
+
+![ref:Tier 3 cultist yellow cloak](../assets/images/yellowcultist.png)
+
+:::
+::: tier-gear
+## Weapons and equipment
+
+![ref:Dagger](../assets/images/dagger.png)
+
+:::
+:::
 
 ## Attributes
 
@@ -27,13 +40,11 @@ Working description: Magicians and necromancers. See [Cultist Tier 3a: Magician]
 
 - Tier 3 does not use or interact with alchemy vials, so it has no alchemy belt (GDD-711, GDD-712).
 
-## Reference Images
-
-![ref:Dagger](../assets/images/dagger.png)
+## Image notes
 
 - dagger.png: Dagger, reference image only. Basis: GDD-493. Placeholder, to be replaced with in-game photographs (GDD-704).
 
-The robe image at the top right of the page is the yellow cloak (yellowcultist.png, added December 9, 2026), supplied by the owner. It is worn over a brown robe by magicians and a black robe by necromancers (GDD-711). The 3a and 3b pages show each combination. Costume details are not recorded (GDD-482).
+The robe image in the Uniform section at the top of the page is the yellow cloak (yellowcultist.png, added December 9, 2026), supplied by the owner. It is worn over a brown robe by magicians and a black robe by necromancers (GDD-711). The 3a and 3b pages show each combination. Costume details are not recorded (GDD-482).
 
 ## Open items
 

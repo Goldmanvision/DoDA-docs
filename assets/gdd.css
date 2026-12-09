@@ -30,3 +30,18 @@ a.doc-ref-link { border: 0; text-decoration: none; }
 .doc-ref-item img.doc-img.doc-ref { max-width: 100%; margin: 0 auto; }
 .doc-ref-item .doc-ref-cap { overflow-wrap: anywhere; text-align: center; }
 .doc-ref-item.doc-ref-missing { width: auto; max-width: 28em; box-sizing: border-box; }
+
+/* DoDA patch: tierbox 1 - uniform, alchemy vials and equipment block on cultist tier pages; sizes follow page width */
+.doc-tierbox { display: grid; grid-template-columns: minmax(0, 22%) minmax(0, 1fr); gap: 1.5vw; align-items: start; margin: 1em 0 1.5em; }
+.doc-tierbox:has(.doc-tier-uniform .doc-ref-item + .doc-ref-item) { grid-template-columns: minmax(0, 34%) minmax(0, 1fr); }
+.doc-tierbox:not(:has(.doc-tier-gear)) { grid-template-columns: minmax(0, 36%); }
+.doc-tierbox h2 { margin-top: 0; }
+.doc-tier-uniform p:has(.doc-ref-item), .doc-tier-gear p:has(.doc-ref-item) { display: flex; flex-wrap: wrap; gap: 0.8vw; margin: 0.5em 0 1em; }
+.doc-tier-uniform .doc-ref-item { flex: 1 1 0; min-width: 0; width: auto; margin: 0; }
+.doc-tier-gear .doc-ref-item { flex: 0 0 auto; width: clamp(72px, 9vw, 260px); margin: 0; }
+.doc-tierbox .doc-ref-item img.doc-img.doc-ref { width: 100%; height: auto; max-width: 100%; max-height: none; margin: 0 auto; }
+.doc-tier-gear .doc-ref-item img.doc-img.doc-ref { max-height: clamp(110px, 14vw, 380px); object-fit: contain; }
+@media (max-width: 700px) {
+  .doc-tierbox, .doc-tierbox:has(.doc-tier-uniform .doc-ref-item + .doc-ref-item), .doc-tierbox:not(:has(.doc-tier-gear)) { grid-template-columns: minmax(0, 1fr); }
+  .doc-tier-gear .doc-ref-item { width: 28vw; }
+}

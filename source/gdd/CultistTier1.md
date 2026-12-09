@@ -1,12 +1,32 @@
 # Cultist Tier 1: Servitor
 
-![thumb:Tier 1 cultist robe, dark brown](../assets/images/darkbrowncultist.png)
-
 Status: WIP. Evidence: owner decisions in the GDD register, cited per row. Nothing here is implemented or verified in Unity, and no Workbench change is approved. Values are broad and relative (GDD-483).
 
 Part of [Cultist Enemy Classes](CultistEnemyClasses.html). Shared drops, ammunition and headshot rules are on that page.
 
 Working description: Servitors of the cult (working title, GDD-461).
+
+::: tierbox
+::: tier-uniform
+## Uniform
+
+![ref:Tier 1 cultist robe, dark brown](../assets/images/darkbrowncultist.png)
+
+:::
+::: tier-gear
+## Alchemy vials
+
+The vials this tier carries. The list is drawn from `records\tier-vials.csv` (GDD-702) and the colors from `records\vial-roles.csv` (GDD-700), so a change there updates this page. Reference images only.
+
+![ref:](@tiervials:1)
+
+## Weapons and equipment
+
+![ref:Alchemy pouch](../assets/images/alchemypouch.png)
+![ref:.38 hammerless](../assets/images/38hammerless.png)
+
+:::
+:::
 
 ## Attributes
 
@@ -30,21 +50,12 @@ Working description: Servitors of the cult (working title, GDD-461).
 
 - Costuming is already handled. The accessory purchases are due in January 2027 (GDD-482).
 
-## Vials carried
-
-The vials this tier carries. The list is drawn from `records\tier-vials.csv` (GDD-702) and the colors from `records\vial-roles.csv` (GDD-700), so a change there updates this page. Reference images only.
-
-![ref:](@tiervials:1)
-
-## Reference Images
-
-![ref:Alchemy pouch](../assets/images/alchemypouch.png)
-![ref:.38 hammerless](../assets/images/38hammerless.png)
+## Image notes
 
 - alchemypouch.png: Alchemy pouch, reference image only. Basis: GDD-472, GDD-698. Placeholder, to be replaced with in-game photographs (GDD-704).
 - 38hammerless.png: .38 hammerless, reference image only. Basis: GDD-472. Placeholder, to be replaced with in-game photographs (GDD-704).
 
-The robe image at the top right of the page is the Tier 1 cultist image (darkbrowncultist.png, added December 9, 2026), supplied by the owner. The file name indicates a dark brown robe. Costume details are not recorded (GDD-482).
+The robe image in the Uniform section at the top of the page is the Tier 1 cultist image (darkbrowncultist.png, added December 9, 2026), supplied by the owner. The file name indicates a dark brown robe. Costume details are not recorded (GDD-482).
 
 ## Open items
 

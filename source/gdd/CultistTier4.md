@@ -1,12 +1,33 @@
 # Cultist Tier 4: Assassin
 
-![thumb:Tier 4 cultist robe, black](../assets/images/blackcultist.png)
-
 Status: WIP. Evidence: owner decisions in the GDD register, cited per row. Nothing here is implemented or verified in Unity, and no Workbench change is approved. Values are broad and relative (GDD-483).
 
 Part of [Cultist Enemy Classes](CultistEnemyClasses.html). Shared drops, ammunition and headshot rules are on that page.
 
 Working description: Fast stealth enemies.
+
+::: tierbox
+::: tier-uniform
+## Uniform
+
+![ref:Tier 4 cultist robe, black](../assets/images/blackcultist.png)
+
+:::
+::: tier-gear
+## Alchemy vials
+
+The vials this tier carries. The list is drawn from `records\tier-vials.csv` (GDD-702) and the colors from `records\vial-roles.csv` (GDD-700), so a change there updates this page. Reference images only. Each drop holds 0 to 2 vials in total across all types (GDD-706).
+
+![ref:](@tiervials:4)
+
+## Weapons and equipment
+
+![ref:Alchemy pouch](../assets/images/alchemypouch.png)
+![ref:Beretta M92](../assets/images/berettam92.png)
+![ref:Dagger](../assets/images/dagger.png)
+
+:::
+:::
 
 ## Attributes
 
@@ -24,23 +45,13 @@ Working description: Fast stealth enemies.
 
 - Design references for the feel only: the Black Ops in Half-Life and the Elite Guard in Return to Castle Wolfenstein (GDD-503).
 
-## Vials carried
-
-The vials this tier carries. The list is drawn from `records\tier-vials.csv` (GDD-702) and the colors from `records\vial-roles.csv` (GDD-700), so a change there updates this page. Reference images only. Each drop holds 0 to 2 vials in total across all types (GDD-706).
-
-![ref:](@tiervials:4)
-
-## Reference Images
-
-![ref:Alchemy pouch](../assets/images/alchemypouch.png)
-![ref:Beretta M92](../assets/images/berettam92.png)
-![ref:Dagger](../assets/images/dagger.png)
+## Image notes
 
 - alchemypouch.png: Alchemy pouch, reference image only. Basis: GDD-499, GDD-698. Placeholder, to be replaced with in-game photographs (GDD-704).
 - berettam92.png: Beretta M92, reference image only. Basis: GDD-499. Placeholder, to be replaced with in-game photographs (GDD-704).
 - dagger.png: Dagger, reference image only. Basis: GDD-499. Placeholder, to be replaced with in-game photographs (GDD-704).
 
-The robe image at the top right of the page is the Tier 4 cultist image (blackcultist.png, added December 9, 2026), supplied by the owner. The file name indicates a black robe. Costume details are not recorded (GDD-482).
+The robe image in the Uniform section at the top of the page is the Tier 4 cultist image (blackcultist.png, added December 9, 2026), supplied by the owner. The file name indicates a black robe. Costume details are not recorded (GDD-482).
 
 ## Open items
 

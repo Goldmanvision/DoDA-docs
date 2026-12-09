@@ -154,6 +154,7 @@ function Convert-Markdown([string]$Markdown) {
     $para = New-Object 'System.Collections.Generic.List[string]'
     $items = New-Object 'System.Collections.Generic.List[string]'
     $listTag = @('')
+    $divDepth = @(0)
     $title = ''
 
     $flush = {
@@ -187,6 +188,20 @@ function Convert-Markdown([string]$Markdown) {
             continue
         }
 
+        # DoDA patch: containers 1
+        if ($line -match '^:::\s*([A-Za-z][A-Za-z0-9-]*)\s*$') {
+            & $flush
+            $out.Add('<div class="doc-' + $Matches[1] + '">')
+            $divDepth[0]++
+            $i++
+            continue
+        }
+        if ($line -match '^:::\s*$') {
+            & $flush
+            if ($divDepth[0] -gt 0) { $out.Add('</div>'); $divDepth[0]-- }
+            $i++
+            continue
+        }
         if ($line -match '^\s*$') { & $flush; $i++; continue }
 
         if ($line -match '^(#{1,6})\s+(.+?)(\s+#+)?\s*$') {
@@ -270,6 +285,7 @@ function Convert-Markdown([string]$Markdown) {
         $i++
     }
     & $flush
+    while ($divDepth[0] -gt 0) { $out.Add('</div>'); $divDepth[0]-- }
 
     return [pscustomobject]@{
         Html  = ($out -join "`n")
