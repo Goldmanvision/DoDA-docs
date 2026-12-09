@@ -1,8 +1,8 @@
 Tier,Role,Amount,Record
-1,health-potion,,GDD-702
-2,health-potion,,GDD-702
-2,flashbang,,GDD-702
-2,smoke-gas,,GDD-702
+1,none,Tier 1 carries no gameplay vials. The belt vials are cosmetic narcotic elixirs only (GDD-472).,GDD-703
+2,health-potion,randomized amount,GDD-702; GDD-703
+2,flashbang,randomized amount,GDD-702; GDD-703
+2,smoke-gas,randomized amount,GDD-702; GDD-703
 3,none,,GDD-702
 7,none,,GDD-702
 4,health-potion,randomized amount,GDD-702

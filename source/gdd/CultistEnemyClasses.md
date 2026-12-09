@@ -44,6 +44,7 @@ The vials that cultists drop and carry on their alchemy belts are color coded. T
 | Attribute | Decision | Record |
 | --- | --- | --- |
 | Drop chance | Completely random. No fixed drop table and no guaranteed drop. Each kill rolls its drop. The per-tier drop lines above give what each tier may drop. | GDD-536, GDD-557 |
+| Final numbers | The drop numbers and ranges on this page and the tier pages are provisional. The final values are tweakable values set in Unity. | GDD-703 |
 | Drop types | Health items, grenade vials, ammunition, equipped and stored weapons, dagger, sword, shield, body armor and various evidence types. Drops are not ammo only. | GDD-558, GDD-559 |
 | Disarmed weapons | A revolver or Beretta drops only if it is not damaged or inoperable from being disarmed. | GDD-559 |
 | Sword and armor | For now only Tier 6 and Tier 7 carry the sword and body armor (provisional). Every tier is photographed with and without body armor in case that changes. | GDD-560 |

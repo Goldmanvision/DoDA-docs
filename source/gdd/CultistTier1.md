@@ -22,7 +22,7 @@ Working description: Servitors of the cult (working title, GDD-461).
 | Alerting | When a cultist in a cluster notices the player or an agent, it alerts the cultists nearby after a short delay. The alert spreads through the cluster. | GDD-479 |
 | Morale | Fights to the end and never flees. | GDD-480 |
 | Drops | A defeated cultist drops between zero and three .38 rounds. | GDD-473 |
-| Alchemy belt | Carries health vials (GDD-702). An earlier decision describes the vials as narcotic elixirs the cultist drinks, cosmetic and lore only, and the belt pouch as holding .38 bullets. Whether the narcotic elixirs are the health vials is open. | GDD-472, GDD-702 |
+| Alchemy belt | Cosmetic and lore only. The vials hold narcotic elixirs the cultist drinks, and the belt pouch holds .38 bullets. It carries no gameplay vials (GDD-703). | GDD-472, GDD-703 |
 | Audio | Open. | GDD-481 |
 | Appearance | The costuming is already handled. The costume accessory purchases will be completed in January 2027. No costume details are recorded here. | GDD-482 |
 
@@ -51,7 +51,6 @@ The robe image at the top right of the page is a shared placeholder reference (c
 - Audio: speech, callouts or wordless noises (GDD-481).
 - Whether the pouch bullets have any gameplay effect, and how the zero to three count is chosen.
 - Whether Servitors of the Other Gods names Tier 1 only or the whole conglomerate (GDD-462).
-- Whether the narcotic elixirs in the Tier 1 belt (GDD-472) are the health vials (GDD-702).
 - Numeric values (GDD-483).
 
 ## Navigation

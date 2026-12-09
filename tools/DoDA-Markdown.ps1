@@ -64,7 +64,7 @@ function New-TierVialsHtml([int]$Tier) {
     $parts = New-Object 'System.Collections.Generic.List[string]'
     foreach ($r in $mine) {
         $role = ([string]$r.Role).Trim()
-        if ($role -eq 'none') { $parts.Add($box + 'Tier ' + $Tier + ' carries no vials</span></span>'); continue }
+        if ($role -eq 'none') { $nt = 'Tier ' + $Tier + ' carries no vials'; if (([string]$r.Amount).Trim() -ne '') { $nt = ([string]$r.Amount).Trim() }; $parts.Add($box + (Escape-Html $nt) + '</span></span>'); continue }
         $res = Resolve-ImageTag 'vial' $role
         if (-not $res.Ok) { $parts.Add($box + (Escape-Html $res.Caption) + '</span></span>'); continue }
         $cap = $res.Caption

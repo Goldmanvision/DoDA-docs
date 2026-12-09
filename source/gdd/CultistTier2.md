@@ -24,7 +24,7 @@ Working description: Trained special forces.
 | Tactics | Several Tier 2 cultists in combat use flanking techniques. | GDD-489 |
 | Alerting | Prioritizes killing the player before alerting others. Gunfire alerts cultists within earshot that are not ordered to stand in position. | GDD-490 |
 | Healing | Retreats at low health to drink the healing potions on its belt. | GDD-490 |
-| Alchemy belt | Holds healing potions, and also flashbang and smoke gas vials (GDD-702). Only one or two potions are unbroken when it falls. It does not drink the narcotic potions of Tier 1. | GDD-486, GDD-487, GDD-491, GDD-702 |
+| Alchemy belt | Holds healing potions, and also flashbang and smoke gas vials, in randomized amounts (GDD-702, GDD-703). Only one or two potions are unbroken when it falls. It does not drink the narcotic potions of Tier 1. | GDD-486, GDD-487, GDD-491, GDD-702, GDD-703 |
 | Drops | 9mm ammunition (0 to 15 rounds), 0 to 2 healing potions and .38 ammunition (0 to 3 rounds). | GDD-488 |
 | Grouping | Alone or in groups. The first encounters are with one at a time, and later with fire teams and squads. | GDD-492 |
 
