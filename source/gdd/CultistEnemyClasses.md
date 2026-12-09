@@ -78,7 +78,7 @@ This section describes the current repository state. It is not a design decision
 - The hostile source table has the columns hostile_id, display_name, engine_class, weapon_id, tier_id, authored_only, placeholder, source_reference, description, sort_order and active. It has no health, speed, perception, behavior, melee or drop columns (GDD-467).
 - A hostile has a single weapon_id, and the weapon catalog has no .38 revolver (GDD-472). Tiers 2, 4, 5 and 6 carry two or three weapons, and the catalog's coverage of the Beretta M92, dagger, sword and shield has not been checked.
 - The Workbench rule requires a hostile tier_id to match a mission tier (GDD-468). Cultist tiers are a separate ranking (GDD-471), so a cultist strength rank would need its own field.
-- Balance values such as hit points and damage are not authored (HOST-OPEN-02, GDD-468).
+- Balance values such as hit points and damage are not authored (HOST-OPEN-02, GDD-468). Vial drop totals and allowed vial types are the approved exception (GDD-709, [Hostiles Catalog](HostilesCatalog.html#approved-vial-drop-schema)).
 - Any new hostile field, weapon entry or rule change is a proposal and needs a separate approved ticket. No ticket exists yet.
 
 See the [Hostiles Catalog](HostilesCatalog.html), the [Weapons Catalog](WeaponsCatalog.html) and the [Mission Tiers Catalog](MissionTiersCatalog.html).

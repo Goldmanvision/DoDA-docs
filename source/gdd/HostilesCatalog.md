@@ -57,8 +57,57 @@ The text below was copied on 2026-11-30 from the Workbench Data Review section [
 - No hostile references weapons.csv because weapon_id is blank. weapons.csv has only the pistol, pump shotgun and MP5KSD (all inactive, TERR-09) and no minigun row. The file defining hostile tiers is not identified; tier_id columns in metric_tiers.csv and network_tiers.csv may be unrelated.
 - Not checked: allowed engine_class values and how code uses authored_only and placeholder.
 
+## Approved vial drop schema
+
+Status: approved design decision (GDD-709, owner approval December 9, 2026). Not implemented in doda-core or the Workbench. The columns table above shows the file as captured on 2026-11-30 and does not yet include these fields.
+
+Each hostile that carries vials has a total range across all vial types, plus a list of the vial types it may carry.
+
+### Fields on hostiles.csv
+
+| Field | Rule |
+| --- | --- |
+| `vial_drop_min` | Whole number, 0 or more. The fewest vials dropped in total across all types. |
+| `vial_drop_max` | Whole number, at least `vial_drop_min`. The most vials dropped in total across all types. |
+
+Both fields are blank together or set together. A blank pair means no vial rule.
+
+### New table hostile_vial_types.csv
+
+| Field | Rule |
+| --- | --- |
+| `hostile_id` | Must exist in `hostiles.csv`. |
+| `vial_role` | One of health-potion, concussion-bang, flashbang, smoke-gas, poison-gas. |
+| `sort_order` | Same convention as the other catalogs. |
+| `active` | Same convention as the other catalogs. |
+
+### Planned values by cultist tier
+
+| Cultist tier | Total range | Allowed vial types |
+| --- | --- | --- |
+| [Tier 1](CultistTier1.html) | 0 to 0 | None |
+| [Tier 2](CultistTier2.html) | 0 to 2 | health-potion, flashbang, smoke-gas |
+| [Tier 3](CultistTier3.html) | Blank | Not covered (GDD-707) |
+| [Tier 4](CultistTier4.html), [Tier 5](CultistTier5.html), [Tier 6](CultistTier6.html) | 0 to 2 | All five types |
+| [Tier 7](CultistTier7.html) | Blank | Not covered (GDD-707) |
+
+### Validation
+
+- Reject a minimum above the maximum.
+- Reject an unknown `hostile_id` or `vial_role`.
+- Reject vial types on a hostile with no range.
+- Warn when an active hostile has a range but no allowed types.
+
+### Limitations and open questions
+
+- The hostile catalog rule against authoring balance values is amended to allow these fields. HOST-OPEN-02 still covers hit points, damage and other balance values. See [Cultist Enemy Classes](CultistEnemyClasses.html).
+- `tier_id` in `hostiles.csv` refers to mission tiers. How hostiles map to cultist tiers 1 to 7 is undecided.
+- How vial types are chosen within the total (weights) is undecided.
+- Drop values other than vials are undefined.
+- Nothing is implemented. Workbench changes need separate owner approval.
+
 ## Design status
 
-Approved design for this catalog is not yet documented in the GDD. The findings above describe what the file contained at review time and are not design decisions.
+Approved design for this catalog is limited to the vial drop schema above (GDD-709). The rest is not yet documented in the GDD. The findings above describe what the file contained at review time and are not design decisions.
 
 See also: [Data Reference](DataReference.html) and [GDD Conventions](GddConventions.html).
