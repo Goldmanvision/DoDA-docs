@@ -10,7 +10,7 @@ Working description: A Tier 2 variant that dual-wields two Beretta M92 pistols (
 ::: tier-uniform
 ## Uniform
 
-![ref:Tier 2b cultist robe, grey (shared with Tier 2a for now)](../assets/images/greycultist.png)
+![ref:Tier 2b cultist robe, green (shared with Tier 2a)](../assets/images/greencultist.png)
 
 :::
 ::: tier-gear
@@ -48,7 +48,7 @@ The vials this tier carries. The list is drawn from `records\tier-vials.csv` (GD
 
 - berettam92.png: Beretta M92, shown twice for the two pistols, reference image only. Basis: GDD-721. Placeholder, to be replaced with in-game photographs (GDD-704).
 - alchemypouch.png: Alchemy pouch, reference image only. Basis: GDD-722, GDD-698. Placeholder, to be replaced with in-game photographs (GDD-704).
-- greycultist.png: the Tier 2 robe image (GDD-710). Tier 2b shows it until the owner supplies its own image (GDD-721).
+- greencultist.png: the Tiers 2a and 2b robe image, supplied by the owner (GDD-723). Tier 2b shows it until the owner supplies its own image.
 
 ## Open items
 

@@ -10,7 +10,7 @@ Working description: Trained special forces.
 ::: tier-uniform
 ## Uniform
 
-![ref:Tier 2 cultist robe, grey](../assets/images/greycultist.png)
+![ref:Tier 2a cultist robe, green](../assets/images/greencultist.png)
 
 :::
 ::: tier-gear
@@ -59,7 +59,7 @@ The vials this tier carries. The list is drawn from `records\tier-vials.csv` (GD
 - 38hammerless.png: .38 hammerless, reference image only. Basis: GDD-484. Placeholder, to be replaced with in-game photographs (GDD-704).
 - berettam92.png: Beretta M92, reference image only. Basis: GDD-484. Placeholder, to be replaced with in-game photographs (GDD-704).
 
-The robe image in the Uniform section at the top of the page is the Tier 2 cultist image (greycultist.png, added December 9, 2026), supplied by the owner. The file name indicates a grey robe. Costume details are not recorded (GDD-482).
+The robe image in the Uniform section at the top of the page is the Tiers 2a and 2b cultist image (greencultist.png), supplied by the owner (GDD-723). It replaces greycultist.png. The file name indicates a green robe. Costume details are not recorded (GDD-482).
 
 ## Open items
 

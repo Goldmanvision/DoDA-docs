@@ -6,7 +6,7 @@ vial-blue,bluevial.png,Vial with blue fluid,vial,Reference image only. Meaning s
 vial-green,greenvial.png,Vial with green fluid,vial,Reference image only. Meaning set in vial-roles.csv.
 vial-red,redvial.png,Vial with red fluid,vial,Reference image only. Meaning set in vial-roles.csv.
 "cultist-tier-1","darkbrowncultist.png","Tier 1 cultist robe, dark brown","cultist","Owner-supplied tier image (GDD-708). Robe colour taken from the file name."
-"cultist-tier-2","greycultist.png","Tier 2 cultist robe, grey","cultist","Owner-supplied tier image (GDD-708). Robe colour taken from the file name."
+"cultist-tier-2","greencultist.png","Tiers 2a and 2b cultist robe, green","cultist","Owner-supplied tier image (GDD-723). Robe colour taken from the file name. Replaces greycultist.png (GDD-708, GDD-710)."
 "cultist-tier-3","yellowcultist.png","Tier 3 cultist robe, yellow","cultist","Owner-supplied tier image (GDD-708). Robe colour taken from the file name."
 "cultist-tier-4","blackcultist.png","Tier 4 cultist robe, black","cultist","Owner-supplied tier image (GDD-708). Robe colour taken from the file name."
 "cultist-tier-5","redcultist.png","Tier 5 cultist robe, red","cultist","Owner-supplied tier image (GDD-708). Robe colour taken from the file name."
