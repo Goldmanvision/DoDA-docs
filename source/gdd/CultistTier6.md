@@ -1,0 +1,42 @@
+# Cultist Tier 6
+
+Status: WIP. Evidence: owner decisions in the GDD register, cited per row. Nothing here is implemented or verified in Unity, and no Workbench change is approved. Values are broad and relative (GDD-483).
+
+Part of [Cultist Enemy Classes](CultistEnemyClasses.html). Shared drops, ammunition and headshot rules are on that page.
+
+Working description: Armored special enemies.
+
+## Attributes
+
+| Attribute | Decision | Record |
+| --- | --- | --- |
+| Identity | A special enemy and the second-to-last cultist tier. It behaves like Tier 3 but wields no magic. | GDD-519 |
+| Equipment | A Kevlar vest, and a shield strapped to the left arm. A dagger and a sword on its back. A Beretta M92 in a hip holster. | GDD-514, GDD-520 |
+| Draw | In combat it draws the sword with the right hand and the pistol with the left hand. | GDD-520 |
+| Dagger | Used only if it is disarmed of the sword and the Beretta M92. | GDD-540 |
+| Combat style | Randomized and unpredictable. Some close in for melee, some concentrate volleys of 9mm fire, some mix melee and ranged, and some charge with sword and shield. | GDD-522 |
+| Coordination | Limited. It waits to fire if another cultist is in the way or in melee with the player. It does not throw flash or smoke grenades if other cultists are in the blast area. | GDD-521 |
+| Toughness | Wears body armor and has been blessed by Tier 3 cultists. It takes a lot of hits to take down, but only two or three headshots to kill. | GDD-523 |
+| Undead | A random chance that it is undead when the player encounters it. Alive and undead are cosmetic and animation changes only, with mechanically identical behavior. The live-action sprite performer adopts an undead position, movement and attacks for the undead sprites. | GDD-526, GDD-527 |
+| Drops | Standard ammo, a potion, a grenade, a dagger, a shield and a sword. The sword, dagger and shield are special temporary pickups that cannot be added to inventory and can only be held and dropped. | GDD-525, GDD-561 |
+| Set piece | Planned: the player can listen to a conversation between a living and an undead Tier 6. The living cultist gets frustrated because the undead can only grunt and moan. | GDD-528 |
+
+## Design notes
+
+- Every tier is photographed with and without body armor in case the owner changes the mapping (GDD-560).
+
+## Reference images
+
+No reference images are recorded for this tier yet. When images are added, list each file with what it shows and the date.
+
+## Open items
+
+- The chance that a Tier 6 cultist is undead (GDD-526).
+- Whether NPCs have voiced lines or only subtitled lines, which affects the planned set piece (GDD-528, GDD-529).
+- Whether Tier 6 body armor has an armor health value (GDD-560, GDD-570).
+
+## Navigation
+
+- Previous tier: [Cultist Tier 5](CultistTier5.html)
+- Next tier: [Cultist Tier 7](CultistTier7.html)
+- [Cultist Enemy Classes](CultistEnemyClasses.html)

@@ -1,0 +1,46 @@
+# Cultist Tier 2
+
+Status: WIP. Evidence: owner decisions in the GDD register, cited per row. Nothing here is implemented or verified in Unity, and no Workbench change is approved. Values are broad and relative (GDD-483).
+
+Part of [Cultist Enemy Classes](CultistEnemyClasses.html). Shared drops, ammunition and headshot rules are on that page.
+
+Working description: Trained special forces.
+
+## Attributes
+
+| Attribute | Decision | Record |
+| --- | --- | --- |
+| Identity | Military or law-enforcement trained, using rehearsed combat tactics. Tier 1 are grunts and untrained henchmen, and Tier 2 are trained special forces. | GDD-491 |
+| Weapons | A Beretta M92 in a shoulder holster and a .38 revolver in a hip holster. It switches to the revolver before reloading the Beretta. | GDD-484 |
+| Disarming | If the Beretta is disarmed it switches to the revolver. If the revolver is also disarmed it runs for cover and sneaks around looking for another M92 or .38 revolver. | GDD-484 |
+| Melee | Pistol whip and kick, as Tier 1. Used when it has no weapon in hand and no time to find one, and the player is visible and within melee range. | GDD-484, GDD-487 |
+| Mobility | Crouches, strafes, dodges, rolls and moves in a serpentine path. Hides behind cover and sneaks. Harder to hit than Tier 1. | GDD-485 |
+| Toughness | Goes down with one or two shots, like Tier 1. | GDD-486 |
+| Accuracy | More accurate than Tier 1 but fires more slowly. | GDD-486 |
+| Speed | As fast as the player. | GDD-489 |
+| Perception | Higher than Tier 1. | GDD-489 |
+| Tactics | Several Tier 2 cultists in combat use flanking techniques. | GDD-489 |
+| Alerting | Prioritizes killing the player before alerting others. Gunfire alerts cultists within earshot that are not ordered to stand in position. | GDD-490 |
+| Healing | Retreats at low health to drink the healing potions on its belt. | GDD-490 |
+| Alchemy belt | Holds healing potions. Only one or two are unbroken when it falls. It does not drink the narcotic potions of Tier 1. | GDD-486, GDD-487, GDD-491 |
+| Drops | 9mm ammunition (0 to 15 rounds), 0 to 2 healing potions and .38 ammunition (0 to 3 rounds). | GDD-488 |
+| Grouping | Alone or in groups. The first encounters are with one at a time, and later with fire teams and squads. | GDD-492 |
+
+## Design notes
+
+- No additional owner notes are recorded yet.
+
+## Reference images
+
+No reference images are recorded for this tier yet. When images are added, list each file with what it shows and the date.
+
+## Open items
+
+- Which Tier 2 attributes Tier 5 carries over before the shield breaks (GDD-506).
+- Numeric values (GDD-483).
+
+## Navigation
+
+- Previous tier: [Cultist Tier 1](CultistTier1.html)
+- Next tier: [Cultist Tier 3](CultistTier3.html)
+- [Cultist Enemy Classes](CultistEnemyClasses.html)

@@ -107,10 +107,26 @@
     { "id": "story-memo-17", "title": "Memo 17: Radiocarbon report 94-1187", "source": "source/gdd/story-memos/StoryMemo17.md", "output": "pages/StoryMemo17.html", "type": "markdown", "parent": "story-memos" },
     { "id": "story-memo-18", "title": "Memo 18: LONGSHOREMAN note to ARPA", "source": "source/gdd/story-memos/StoryMemo18.md", "output": "pages/StoryMemo18.html", "type": "markdown", "parent": "story-memos" },
     { "id": "player-character", "title": "Player Character", "source": "source/gdd/PlayerCharacter.md", "output": "pages/PlayerCharacter.html", "type": "markdown", "parent": "game-design" },
+    {
+        "id":  "player-combat-and-movement",
+        "title":  "Player Combat and Movement",
+        "source":  "source/gdd/PlayerCombatAndMovement.md",
+        "output":  "pages/PlayerCombatAndMovement.html",
+        "type":  "markdown",
+        "parent":  "game-design"
+    },
     { "id": "input-bindings", "title": "Input Bindings", "source": "source/gdd/InputBindings.md", "output": "pages/InputBindings.html", "type": "markdown", "parent": "game-design" },
     { "id": "core-gameplay-loop", "title": "Core Gameplay Loop", "source": "source/gdd/CoreGameplayLoop.md", "output": "pages/CoreGameplayLoop.html", "type": "markdown", "parent": "game-design" },
     { "id": "personnel", "title": "Personnel", "source": "source/gdd/Personnel.md", "output": "pages/Personnel.html", "type": "markdown", "parent": "game-design" },
     { "id": "department-management", "title": "Department Management", "source": "source/gdd/DepartmentManagement.md", "output": "pages/DepartmentManagement.html", "type": "markdown", "parent": "game-design" },
+    {
+        "id":  "save-and-profiles",
+        "title":  "Save and Profiles",
+        "source":  "source/gdd/SaveAndProfiles.md",
+        "output":  "pages/SaveAndProfiles.html",
+        "type":  "markdown",
+        "parent":  "game-design"
+    },
     { "id": "systems-and-rules", "title": "Systems and Rules", "source": "source/gdd/SystemsAndRules.md", "output": "pages/SystemsAndRules.html", "type": "markdown", "parent": "gdd-overview" },
     { "id": "tasks", "title": "Tasks", "source": "source/gdd/Tasks.md", "output": "pages/Tasks.html", "type": "markdown", "parent": "systems-and-rules" },
     { "id": "task-staffing-prerequisites", "title": "Task Staffing and Prerequisites", "source": "source/gdd/TaskStaffingAndPrerequisites.md", "output": "pages/TaskStaffingAndPrerequisites.html", "type": "markdown", "parent": "systems-and-rules" },
@@ -132,6 +148,62 @@
     { "id": "tier6-gate-capstone", "title": "Tier 6 Gate and Capstone", "source": "source/gdd/Tier6GateAndCapstone.md", "output": "pages/Tier6GateAndCapstone.html", "type": "markdown", "parent": "systems-and-rules" },
     { "id": "hostiles-missions", "title": "Hostiles and Missions", "source": "source/gdd/HostilesAndMissions.md", "output": "pages/HostilesAndMissions.html", "type": "markdown", "parent": "systems-and-rules" },
     { "id": "cultist-enemy-classes", "title": "Cultist Enemy Classes", "source": "source/gdd/CultistEnemyClasses.md", "output": "pages/CultistEnemyClasses.html", "type": "markdown", "parent": "hostiles-missions" },
+    {
+        "id":  "cultist-tier-1",
+        "title":  "Cultist Tier 1",
+        "source":  "source/gdd/CultistTier1.md",
+        "output":  "pages/CultistTier1.html",
+        "type":  "markdown",
+        "parent":  "cultist-enemy-classes"
+    },
+    {
+        "id":  "cultist-tier-2",
+        "title":  "Cultist Tier 2",
+        "source":  "source/gdd/CultistTier2.md",
+        "output":  "pages/CultistTier2.html",
+        "type":  "markdown",
+        "parent":  "cultist-enemy-classes"
+    },
+    {
+        "id":  "cultist-tier-3",
+        "title":  "Cultist Tier 3",
+        "source":  "source/gdd/CultistTier3.md",
+        "output":  "pages/CultistTier3.html",
+        "type":  "markdown",
+        "parent":  "cultist-enemy-classes"
+    },
+    {
+        "id":  "cultist-tier-4",
+        "title":  "Cultist Tier 4",
+        "source":  "source/gdd/CultistTier4.md",
+        "output":  "pages/CultistTier4.html",
+        "type":  "markdown",
+        "parent":  "cultist-enemy-classes"
+    },
+    {
+        "id":  "cultist-tier-5",
+        "title":  "Cultist Tier 5",
+        "source":  "source/gdd/CultistTier5.md",
+        "output":  "pages/CultistTier5.html",
+        "type":  "markdown",
+        "parent":  "cultist-enemy-classes"
+    },
+    {
+        "id":  "cultist-tier-6",
+        "title":  "Cultist Tier 6",
+        "source":  "source/gdd/CultistTier6.md",
+        "output":  "pages/CultistTier6.html",
+        "type":  "markdown",
+        "parent":  "cultist-enemy-classes"
+    },
+    {
+        "id":  "cultist-tier-7",
+        "title":  "Cultist Tier 7",
+        "source":  "source/gdd/CultistTier7.md",
+        "output":  "pages/CultistTier7.html",
+        "type":  "markdown",
+        "parent":  "cultist-enemy-classes"
+    },
     { "id": "effect-levels", "title": "Effect Levels", "source": "source/gdd/EffectLevels.md", "output": "pages/EffectLevels.html", "type": "markdown", "parent": "systems-and-rules" },
     { "id": "mysticism", "title": "Mysticism", "source": "source/gdd/Mysticism.md", "output": "pages/Mysticism.html", "type": "markdown", "parent": "systems-and-rules" },
     { "id": "unity-architecture-overview", "title": "Unity Architecture Overview", "source": "source/gdd/UnityArchitectureOverview.md", "output": "pages/UnityArchitectureOverview.html", "type": "markdown", "parent": "gdd-overview" },
