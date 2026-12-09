@@ -13,7 +13,7 @@ Working description: Shield bearers.
 | Attribute | Decision | Record |
 | --- | --- | --- |
 | Weapons | A Kevlar shield cut as a small medieval kite shield, an eldritch metal dagger and a Beretta M92. | GDD-504 |
-| Alchemy belt | Carries every vial type in randomized amounts. | GDD-698, GDD-702 |
+| Alchemy belt | Carries every vial type in randomized amounts, 0 to 2 vials dropped in total across all types. | GDD-698, GDD-702, GDD-706 |
 | Movement | As Tier 3. It moves to an attack position, then stands still and fires from behind the shield in a crouched position. | GDD-504 |
 | Weapon use | In combat it switches to the dagger before reloading. If it loses the player's position, it reloads the Beretta and resumes until the magazine is empty again. | GDD-505 |
 | Shield coverage | The front half only, with no side or rear cover. The cultist stops firing while the shield is blocking. | GDD-507, GDD-509, GDD-571 |

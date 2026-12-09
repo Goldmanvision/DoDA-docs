@@ -1,22 +1,22 @@
-Tier,Role,Amount,Record
-1,none,Tier 1 carries no gameplay vials. The belt vials are cosmetic narcotic elixirs only (GDD-472).,GDD-703
-2,health-potion,randomized amount,GDD-702; GDD-703
-2,flashbang,randomized amount,GDD-702; GDD-703
-2,smoke-gas,randomized amount,GDD-702; GDD-703
-3,none,,GDD-702
-7,none,,GDD-702
-4,health-potion,randomized amount,GDD-702
-4,concussion-bang,randomized amount,GDD-702
-4,flashbang,randomized amount,GDD-702
-4,smoke-gas,randomized amount,GDD-702
-4,poison-gas,randomized amount,GDD-702
-5,health-potion,randomized amount,GDD-702
-5,concussion-bang,randomized amount,GDD-702
-5,flashbang,randomized amount,GDD-702
-5,smoke-gas,randomized amount,GDD-702
-5,poison-gas,randomized amount,GDD-702
-6,health-potion,randomized amount,GDD-702
-6,concussion-bang,randomized amount,GDD-702
-6,flashbang,randomized amount,GDD-702
-6,smoke-gas,randomized amount,GDD-702
-6,poison-gas,randomized amount,GDD-702
+"Tier","Role","Amount","Record"
+"1","none","Tier 1 carries no gameplay vials. The belt vials are cosmetic narcotic elixirs only (GDD-472).","GDD-703"
+"2","health-potion","randomized, 0 to 2 vials in total across all types","GDD-702; GDD-703; GDD-706"
+"2","flashbang","randomized, 0 to 2 vials in total across all types","GDD-702; GDD-703; GDD-706"
+"2","smoke-gas","randomized, 0 to 2 vials in total across all types","GDD-702; GDD-703; GDD-706"
+"3","none","","GDD-702"
+"7","none","","GDD-702"
+"4","health-potion","randomized, 0 to 2 vials in total across all types","GDD-702; GDD-706"
+"4","concussion-bang","randomized, 0 to 2 vials in total across all types","GDD-702; GDD-706"
+"4","flashbang","randomized, 0 to 2 vials in total across all types","GDD-702; GDD-706"
+"4","smoke-gas","randomized, 0 to 2 vials in total across all types","GDD-702; GDD-706"
+"4","poison-gas","randomized, 0 to 2 vials in total across all types","GDD-702; GDD-706"
+"5","health-potion","randomized, 0 to 2 vials in total across all types","GDD-702; GDD-706"
+"5","concussion-bang","randomized, 0 to 2 vials in total across all types","GDD-702; GDD-706"
+"5","flashbang","randomized, 0 to 2 vials in total across all types","GDD-702; GDD-706"
+"5","smoke-gas","randomized, 0 to 2 vials in total across all types","GDD-702; GDD-706"
+"5","poison-gas","randomized, 0 to 2 vials in total across all types","GDD-702; GDD-706"
+"6","health-potion","randomized, 0 to 2 vials in total across all types","GDD-702; GDD-706"
+"6","concussion-bang","randomized, 0 to 2 vials in total across all types","GDD-702; GDD-706"
+"6","flashbang","randomized, 0 to 2 vials in total across all types","GDD-702; GDD-706"
+"6","smoke-gas","randomized, 0 to 2 vials in total across all types","GDD-702; GDD-706"
+"6","poison-gas","randomized, 0 to 2 vials in total across all types","GDD-702; GDD-706"

@@ -14,7 +14,7 @@ Working description: Fast stealth enemies.
 | --- | --- | --- |
 | Identity | Fast stealth enemies. The owner's design references for the feel are the Black Ops in Half-Life and the Elite Guard in Return to Castle Wolfenstein. | GDD-499, GDD-503 |
 | Weapons | Dual wields a dagger and a Beretta M92. Fires the Beretta until it can close the distance, then makes rapid dagger attacks. | GDD-499 |
-| Alchemy belt | Smoke and flash grenades in the form of potion vials, which it throws at the player. It carries every vial type in randomized amounts (GDD-702). | GDD-499, GDD-702 |
+| Alchemy belt | Smoke and flash grenades in the form of potion vials, which it throws at the player. It carries every vial type in randomized amounts, 0 to 2 vials dropped in total across all types (GDD-702, GDD-706). | GDD-499, GDD-702, GDD-706 |
 | Mobility | Faster than the player. Jumps onto elevations and over obstacles. Stays hidden until it can attack. | GDD-500 |
 | Tactics | Always attacks in groups and is highly coordinated. Tries to lure, trap, corner and flank the player. | GDD-500 |
 | Toughness | Two or three shots. | GDD-501 |

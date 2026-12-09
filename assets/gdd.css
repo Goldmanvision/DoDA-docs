@@ -24,3 +24,9 @@ a.doc-ref-link { border: 0; text-decoration: none; }
 .doc-ref-cap { display: block; margin-top: 4px; font-size: 0.85em; line-height: 1.25; }
 .doc-ref-item img { display: block; margin: 0 auto; }
 .doc-ref-missing { border: 1px dashed currentColor; padding: 8px 10px; opacity: 0.8; }
+
+/* Reference image tiles: fixed width, wrapped captions */
+.doc-ref-item { width: 170px; }
+.doc-ref-item img.doc-img.doc-ref { max-width: 100%; margin: 0 auto; }
+.doc-ref-item .doc-ref-cap { overflow-wrap: anywhere; text-align: center; }
+.doc-ref-item.doc-ref-missing { width: auto; max-width: 28em; box-sizing: border-box; }

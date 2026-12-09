@@ -14,7 +14,7 @@ Working description: Armored special enemies.
 | --- | --- | --- |
 | Identity | A special enemy and the second-to-last cultist tier. It behaves like Tier 3 but wields no magic. | GDD-519 |
 | Equipment | A Kevlar vest, and a shield strapped to the left arm. A dagger and a sword on its back. A Beretta M92 in a hip holster. | GDD-514, GDD-520 |
-| Alchemy belt | Carries every vial type in randomized amounts. | GDD-698, GDD-702 |
+| Alchemy belt | Carries every vial type in randomized amounts, 0 to 2 vials dropped in total across all types. | GDD-698, GDD-702, GDD-706 |
 | Draw | In combat it draws the sword with the right hand and the pistol with the left hand. | GDD-520 |
 | Dagger | Used only if it is disarmed of the sword and the Beretta M92. | GDD-540 |
 | Combat style | Randomized and unpredictable. Some close in for melee, some concentrate volleys of 9mm fire, some mix melee and ranged, and some charge with sword and shield. | GDD-522 |
