@@ -13,6 +13,104 @@
   var supported = !!(window.speechSynthesis && window.SpeechSynthesisUtterance);
   var hasHighlight = !!(window.CSS && window.CSS.highlights && window.Highlight);
 
+  var KEY_MEMO_VOICES = 'doda-readaloud-memo-voices-2';
+  function memoVoicesOn() { return load(KEY_MEMO_VOICES, '0') === '1'; }
+  var DEFAULT_VOICE_NAME = 'Christopher';
+  function defaultNamedVoice() {
+    var list = [];
+    try { list = window.speechSynthesis.getVoices() || []; } catch (e) { list = []; }
+    var re = new RegExp('\\b' + DEFAULT_VOICE_NAME + '\\b', 'i');
+    var fallback = null;
+    for (var i = 0; i < list.length; i++) {
+      var nm = String(list[i].name);
+      if (String(list[i].lang || '').toLowerCase().indexOf('en') !== 0 || !re.test(nm)) { continue; }
+      if (/multilingual/i.test(nm)) { if (!fallback) { fallback = list[i]; } continue; }
+      return list[i];
+    }
+    return fallback;
+  }
+  var KEY_VOICE_OVERRIDE = 'doda-readaloud-voice-override';
+  function shortVoiceName(n) {
+    return String(n).replace(/^Microsoft\s+/i, '').replace(/\s+-\s+.*$/, '').replace(/\s*\(Natural\)/i, '').replace(/\s+Online$/i, '');
+  }
+  function englishVoiceNames() {
+    var list = [];
+    try { list = window.speechSynthesis.getVoices() || []; } catch (e) { list = []; }
+    var all = [], nat = [];
+    for (var i = 0; i < list.length; i++) {
+      var nm = String(list[i].name);
+      if (String(list[i].lang || '').toLowerCase().indexOf('en') !== 0) { continue; }
+      if (/multilingual/i.test(nm) || /\b(Ana|Ava|Guy)\b/.test(nm)) { continue; }
+      if (all.indexOf(nm) < 0) { all.push(nm); }
+      if (/natural|online/i.test(nm) && nat.indexOf(nm) < 0) { nat.push(nm); }
+    }
+    var r = nat.length ? nat : all;
+    r.sort(function (a, b) { var x = shortVoiceName(a), y = shortVoiceName(b); return x < y ? -1 : (x > y ? 1 : 0); });
+    return r;
+  }
+  function overrideVoice() {
+    var n = load(KEY_VOICE_OVERRIDE, '');
+    if (!n) { return null; }
+    var list = [];
+    try { list = window.speechSynthesis.getVoices() || []; } catch (e) { list = []; }
+    for (var i = 0; i < list.length; i++) { if (String(list[i].name) === n) { return list[i]; } }
+    return null;
+  }
+  var MEMO_VOICES = {
+    'StoryMemo01.html': 'bureau1928',
+    'StoryMemo02.html': 'navy1929',
+    'StoryMemo03.html': 'cia1959',
+    'StoryMemo04.html': 'cia1959',
+    'StoryMemo05.html': 'cia1959',
+    'StoryMemo06.html': 'cia1975',
+    'StoryMemo07.html': 'cia1975',
+    'StoryMemo08.html': 'darpa',
+    'StoryMemo09.html': 'darpa',
+    'StoryMemo10.html': 'darpastaff',
+    'StoryMemo11.html': 'darpa',
+    'StoryMemo12.html': 'sierraliaison',
+    'StoryMemo13.html': 'darpa',
+    'StoryMemo14.html': 'fbicalloway',
+    'StoryMemo15.html': 'fbijordan',
+    'StoryMemo16.html': 'almanac',
+    'StoryMemo17.html': 'lab',
+    'StoryMemo18.html': 'cia1994'
+  };
+  var VOICE_GROUPS = {
+    bureau1928: { name: 'Roger', pitch: 1, rate: 1 },
+    navy1929: { name: 'Eric', pitch: 1, rate: 1 },
+    cia1959: { name: 'Christopher', pitch: 1, rate: 1 },
+    cia1975: { name: 'Brian', pitch: 1, rate: 1 },
+    cia1994: { name: 'Christopher', pitch: 0.85, rate: 0.9 },
+    darpa: { name: 'Andrew', pitch: 1, rate: 1 },
+    darpastaff: { name: 'Emma', pitch: 1, rate: 1 },
+    sierraliaison: { name: 'Michelle', pitch: 1, rate: 1 },
+    fbicalloway: { name: 'Steffan', pitch: 1, rate: 1 },
+    fbijordan: { name: 'Eric', pitch: 1.06, rate: 1 },
+    almanac: { name: 'Aria', pitch: 1, rate: 1 },
+    lab: { name: 'Jenny', pitch: 1, rate: 1 }
+  };
+  function memoVoice() {
+    if (overrideVoice()) { return null; }
+    var file = String(window.location.pathname || '').split('/').pop();
+    var key = MEMO_VOICES[file];
+    if (!key || !VOICE_GROUPS[key] || !memoVoicesOn()) { return null; }
+    var g = VOICE_GROUPS[key];
+    var list = [];
+    try { list = window.speechSynthesis.getVoices() || []; } catch (e) { list = []; }
+    var re = new RegExp('\\b' + g.name + '\\b', 'i');
+    var fallback = null;
+    for (var i = 0; i < list.length; i++) {
+      var v = list[i];
+      if (String(v.lang || '').toLowerCase().indexOf('en') !== 0) { continue; }
+      var nm = String(v.name);
+      if (!re.test(nm)) { continue; }
+      if (/multilingual/i.test(nm)) { if (!fallback) { fallback = v; } continue; }
+      return { voice: v, pitch: g.pitch, rate: g.rate };
+    }
+    return fallback ? { voice: fallback, pitch: g.pitch, rate: g.rate } : null;
+  }
+
   function store(k, v) { try { localStorage.setItem(k, String(v)); } catch (e) {} }
   function load(k, d) {
     try { var v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; }
@@ -188,11 +286,15 @@
     panel.className = 'ra-panel';
     panel.hidden = true;
     var prevB = mk(ICON_PREV, 'Skip back one passage (press again to go back further)');
-    var playB = mk(ICON_PLAY, 'Play from your selection, or from the top. Click a word while these controls are open to start there.');
+    var playB = mk(ICON_PLAY, 'Play from your selection, or from the top (memo pages start at the Memo text section). Click a word while these controls are open to start there.');
     var stopB = mk(ICON_STOP, 'Stop reading');
     var nextB = mk(ICON_NEXT, 'Skip forward one passage');
     var speedB = mk(RATES[S.rateIx] + '\u00D7', 'Reading speed (click to change)');
+    var isMemo = !!MEMO_VOICES[String(window.location.pathname || '').split('/').pop()];
+    var voiceB = null;
     var allB = [prevB, playB, stopB, nextB, speedB];
+    if (isMemo) { voiceB = mk('\u266B\uFE0E', 'Memo voices'); allB.push(voiceB); }
+    var pickB = mk('\u266C', 'Voice'); allB.push(pickB);
     for (var z = 0; z < allB.length; z++) {
       allB[z].setAttribute('aria-label', allB[z].title);
       panel.appendChild(allB[z]);
@@ -202,13 +304,23 @@
     function setUi() {
       var idle = (S.state === 'idle');
       playB.textContent = S.state === 'playing' ? ICON_PAUSE : ICON_PLAY;
-      playB.title = S.state === 'playing' ? 'Pause' : (S.state === 'paused' ? 'Resume' : 'Play from your selection, or from the top. Click a word while these controls are open to start there.');
+      playB.title = S.state === 'playing' ? 'Pause' : (S.state === 'paused' ? 'Resume' : 'Play from your selection, or from the top (memo pages start at the Memo text section). Click a word while these controls are open to start there.');
       playB.classList.toggle('on', S.state === 'playing');
       prevB.disabled = idle || !supported;
       nextB.disabled = idle || !supported;
       stopB.disabled = idle || !supported;
       playB.disabled = !supported;
+      if (voiceB) {
+        var mvOn = memoVoicesOn();
+        voiceB.classList.toggle('on', mvOn);
+        voiceB.title = 'Memo voices (key M): ' + (mvOn ? 'a different voice for each agency (click to use one voice)' : 'one voice (click to use a different voice for each agency)');
+        voiceB.setAttribute('aria-label', voiceB.title);
+      }
       speedB.textContent = rate() + '\u00D7';
+      var ovName = load(KEY_VOICE_OVERRIDE, '');
+      pickB.classList.toggle('on', !!ovName);
+      pickB.title = 'Voice (key V): ' + (ovName ? shortVoiceName(ovName) + ' (click or press V for the next voice)' : 'Auto: Christopher (click or press V to choose a voice)');
+      pickB.setAttribute('aria-label', pickB.title);
     }
     function placePanel() {
       var w = btn.offsetWidth || 60;
@@ -222,6 +334,8 @@
       panel.style.left = left + 'px';
     }
     function pickVoice() {
+      var ovv = overrideVoice(); if (ovv) { return ovv; }
+      var dnv = defaultNamedVoice(); if (dnv) { return dnv; }
       var list = [];
       try { list = window.speechSynthesis.getVoices() || []; } catch (e) { list = []; }
       var lang = (document.documentElement.lang || 'en').toLowerCase().slice(0, 2);
@@ -262,7 +376,9 @@
       S.ci = c.start;
       var u = new window.SpeechSynthesisUtterance(c.text);
       u.rate = rate();
-      var v = pickVoice();
+      var mv = memoVoice();
+      var v = (mv && mv.voice) ? mv.voice : pickVoice();
+      if (mv && mv.voice) { u.pitch = mv.pitch; u.rate = rate() * mv.rate; }
       if (v) { u.voice = v; u.lang = v.lang; }
       u.onboundary = function (ev) {
         if (ep !== S.epoch) { return; }
@@ -322,6 +438,13 @@
       return loc;
     }
 
+    function defaultStart(blocks) {
+      var h = document.getElementById('memo-text');
+      if (!h) { return 0; }
+      for (var i = 0; i < blocks.length; i++) { if (blocks[i].el === h) { return i; } }
+      return 0;
+    }
+
     btn.addEventListener('click', function () {
       S.panelOpen = !S.panelOpen;
       panel.hidden = !S.panelOpen;
@@ -345,7 +468,20 @@
       }
       var blocks = currentBlocks();
       var loc = selectionStart(blocks);
-      if (loc) { startAt(loc.bi, loc.ci, true); } else { startAt(0, 0, false); }
+      if (loc) { startAt(loc.bi, loc.ci, true); } else { startAt(defaultStart(blocks), 0, false); }
+    });
+    if (voiceB) { voiceB.addEventListener('click', function () { store(KEY_MEMO_VOICES, memoVoicesOn() ? '0' : '1'); setUi(); }); }
+    pickB.addEventListener('click', function () {
+      var names = englishVoiceNames();
+      var cur = load(KEY_VOICE_OVERRIDE, '');
+      var ix = names.indexOf(cur);
+      var nextName = '';
+      if (!cur) { nextName = names.length ? names[0] : ''; }
+      else if (ix < 0 || ix + 1 >= names.length) { nextName = ''; }
+      else { nextName = names[ix + 1]; }
+      store(KEY_VOICE_OVERRIDE, nextName);
+      setUi();
+      if (S.state === 'playing') { startAt(S.bi, S.ci, true); }
     });
     stopB.addEventListener('click', function () { stopAll(); });
     nextB.addEventListener('click', function () {
@@ -386,6 +522,16 @@
     });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && S.state !== 'idle') { stopAll(); }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (!S.panelOpen || !supported) { return; }
+      if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) { return; }
+      var t = e.target;
+      var tag = (t && t.tagName) ? String(t.tagName).toLowerCase() : '';
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || (t && t.isContentEditable)) { return; }
+      var k = String(e.key || '').toLowerCase();
+      if (k === 'v') { e.preventDefault(); pickB.click(); }
+      else if (k === 'm' && voiceB) { e.preventDefault(); voiceB.click(); }
     });
     window.addEventListener('pagehide', function () {
       try { window.speechSynthesis.cancel(); } catch (e) {}

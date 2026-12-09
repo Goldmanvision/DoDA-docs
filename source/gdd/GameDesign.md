@@ -10,6 +10,7 @@ The two jobs feed each other. Progress depends on collecting a large amount of E
 
 ## Pages in this section
 
+- [Story and Setting](StoryAndSetting.html) covers the 1928 to 1994 memos, the cult, the tone and the setting.
 - [Player Character](PlayerCharacter.html) covers Avery Jordan, weapon handling and the aim box.
 - [Core Gameplay Loop](CoreGameplayLoop.html) covers field missions, delegation, Evidence and progression.
 - [Personnel](Personnel.html) covers recruits, traits, autonomy, condition and incapacity.
