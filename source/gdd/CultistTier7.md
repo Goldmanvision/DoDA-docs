@@ -26,6 +26,11 @@ The vials this tier carries. The list is drawn from `records\tier-vials.csv` (GD
 ![ref:Dagger](../assets/images/dagger.png)
 ![ref:Sword](../assets/images/sword.png)
 
+## Spells
+
+![ref:Fire](../assets/images/fire.png)
+![ref:Lightning](../assets/images/lightning.png)
+
 :::
 :::
 
@@ -42,6 +47,7 @@ The vials this tier carries. The list is drawn from `records\tier-vials.csv` (GD
 | Toughness | Takes a lot of damage. How that is achieved, including hit count, headshot count and other protection, is undecided. | GDD-534 |
 | Headshots | Same damage as a body shot. No bonus and no instant kill. | GDD-545 |
 | Drops | The sword, shield and dagger only. | GDD-535, GDD-542 |
+| Spells | Fire and lightning attacks bound to its pact weapons, the sword and dagger. Which weapon carries which element is not recorded. | GDD-716 |
 
 ## Design notes
 
@@ -52,6 +58,8 @@ The vials this tier carries. The list is drawn from `records\tier-vials.csv` (GD
 - alchemypouch.png: Alchemy pouch, reference image only. Basis: GDD-698. Placeholder, to be replaced with in-game photographs (GDD-704).
 - dagger.png: Dagger, reference image only. Basis: GDD-539, GDD-541. Placeholder, to be replaced with in-game photographs (GDD-704).
 - sword.png: Sword, reference image only. Basis: GDD-539, GDD-541. Placeholder, to be replaced with in-game photographs (GDD-704).
+- fire.png: Fire spell icon placeholder, supplied by the owner (GDD-716).
+- lightning.png: Lightning spell icon placeholder, supplied by the owner (GDD-716).
 
 The robe image in the Uniform section at the top of the page is the Tiers 6 and 7 cultist image (bluecultist.png, added December 9, 2026), supplied by the owner. Tiers 6 and 7 share one image. The file name indicates a blue robe. Costume details are not recorded (GDD-482).
 

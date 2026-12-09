@@ -25,6 +25,16 @@ The vials this tier carries. The list is drawn from `records\tier-vials.csv` (GD
 
 ![ref:Dagger](../assets/images/dagger.png)
 
+## Spells
+
+![ref:Raise dead](../assets/images/raisedead.png)
+![ref:Leech life](../assets/images/leechlife.png)
+![ref:Necrotic gas (area of effect)](../assets/images/necroticgas.png)
+![ref:Psychic damage](../assets/images/psychicdamage.png)
+![ref:Telekinesis](../assets/images/telekinesis.png)
+
+Also a forcefield spell. Its icon is not yet supplied.
+
 :::
 :::
 
@@ -46,6 +56,7 @@ The vials this tier carries. The list is drawn from `records\tier-vials.csv` (GD
 | Toughness | Difficult to kill and takes many shots. A headshot deals noticeably higher damage than a body shot but does not kill instantly, for both the levitating and walking versions. | GDD-494, GDD-543 |
 | Grouping | Alone or in groups. They do not coordinate attacks, and all relentlessly hunt the player when alerted. | GDD-497 |
 | Drops | None. A defeated cultist explodes into clouds of dark magical energy and splashes of black ichor. | GDD-496 |
+| Spells | Raise dead, leech life, necrotic gas (area of effect), psychic damage, forcefield and telekinesis (launches throwable objects on the level or map). Damage, range, cooldown and limits are not recorded. | GDD-716 |
 
 The rows from Weapons to Drops were recorded for Tier 3 before the split. Which of them apply to this sub-class, to the other, or to both is not decided.
 
@@ -58,6 +69,11 @@ The rows from Weapons to Drops were recorded for Tier 3 before the split. Which 
 - dagger.png: Dagger, reference image only. Basis: GDD-493. Placeholder, to be replaced with in-game photographs (GDD-704).
 - blackcultist.png: the black robe worn under the cloak. Supplied by the owner. The file name indicates the colour.
 - yellowcultist.png: the yellow cloak worn over the robe. Supplied by the owner. The file name indicates the colour.
+- raisedead.png: Raise dead spell icon placeholder, supplied by the owner (GDD-716).
+- leechlife.png: Leech life spell icon placeholder, supplied by the owner (GDD-716).
+- necroticgas.png: Necrotic gas (area of effect) spell icon placeholder, supplied by the owner (GDD-716).
+- psychicdamage.png: Psychic damage spell icon placeholder, supplied by the owner (GDD-716).
+- telekinesis.png: Telekinesis spell icon placeholder, supplied by the owner (GDD-716).
 
 Both uniform images are in the Uniform section at the top of the page, with the robe on the left and the cloak on the right. Costume details are not recorded (GDD-482). Added December 9, 2026.
 
