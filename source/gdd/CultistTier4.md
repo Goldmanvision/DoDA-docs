@@ -1,4 +1,4 @@
-# Cultist Tier 4: Assassin
+# Cultist Tier 4b: Assassin (ranged)
 
 Status: WIP. Evidence: owner decisions in the GDD register, cited per row. Nothing here is implemented or verified in Unity, and no Workbench change is approved. Values are broad and relative (GDD-483).
 
@@ -44,6 +44,7 @@ The vials this tier carries. The list is drawn from `records\tier-vials.csv` (GD
 ## Design notes
 
 - Design references for the feel only: the Black Ops in Half-Life and the Elite Guard in Return to Castle Wolfenstein (GDD-503).
+- Tier 4 is split into Tier 4a, a melee variant with a dagger and a sword and no pistol, and Tier 4b, this page, which is the original Tier 4 with the dagger and Beretta M92 (GDD-727).
 
 ## Image notes
 
@@ -55,10 +56,13 @@ The robe image in the Uniform section at the top of the page is the Tier 4 culti
 
 ## Open items
 
-- Numeric values (GDD-483). No other tier-specific open questions are recorded.
+- Numeric values (GDD-483).
+- Which Tier 4 variant a Tier 5 cultist reverts to after its shield breaks. The Tier 5 page describes the dagger and Beretta M92, which is Tier 4b (GDD-727).
+- How the melee / ranged preference flag (GDD-718) relates to the Tier 4a and Tier 4b split.
 
 ## Navigation
 
 - Previous tier: [Cultist Tier 3a: Magician](CultistTier3a.html) and [Cultist Tier 3b: Necromancer](CultistTier3b.html)
 - Next tier: [Cultist Tier 5](CultistTier5.html)
+- Variant: [Cultist Tier 4a: Assassin (melee)](CultistTier4a.html)
 - [Cultist Enemy Classes](CultistEnemyClasses.html)

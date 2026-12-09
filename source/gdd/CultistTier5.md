@@ -70,6 +70,6 @@ The robe image in the Uniform section at the top of the page is the Tier 5 culti
 
 ## Navigation
 
-- Previous tier: [Cultist Tier 4](CultistTier4.html)
+- Previous tier: [Cultist Tier 4a: Assassin (melee)](CultistTier4a.html) and [Cultist Tier 4b: Assassin (ranged)](CultistTier4.html)
 - Next tier: [Cultist Tier 6](CultistTier6.html)
 - [Cultist Enemy Classes](CultistEnemyClasses.html)

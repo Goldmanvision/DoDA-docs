@@ -197,8 +197,16 @@
         "parent":  "cultist-enemy-classes"
     },
     {
+        "id":  "cultist-tier-4a",
+        "title":  "Cultist Tier 4a: Assassin (melee)",
+        "source":  "source/gdd/CultistTier4a.md",
+        "output":  "pages/CultistTier4a.html",
+        "type":  "markdown",
+        "parent":  "cultist-enemy-classes"
+    },
+    {
         "id":  "cultist-tier-4",
-        "title":  "Cultist Tier 4: Assassin",
+        "title":  "Cultist Tier 4b: Assassin (ranged)",
         "source":  "source/gdd/CultistTier4.md",
         "output":  "pages/CultistTier4.html",
         "type":  "markdown",

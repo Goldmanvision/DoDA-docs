@@ -87,5 +87,5 @@ Both uniform images are in the Uniform section at the top of the page, with the 
 
 - Previous tier: [Cultist Tier 2a: Ranger (sharpshooter)](CultistTier2.html) and [Cultist Tier 2b: Ranger (akimbo)](CultistTier2b.html)
 - Sibling: [Cultist Tier 3b: Necromancer](CultistTier3b.html)
-- Next tier: [Cultist Tier 4: Assassin](CultistTier4.html)
+- Next tier: [Cultist Tier 4a: Assassin (melee)](CultistTier4a.html) and [Cultist Tier 4b: Assassin (ranged)](CultistTier4.html)
 - [Cultist Enemy Classes](CultistEnemyClasses.html)
