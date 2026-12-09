@@ -1,11 +1,5 @@
 # Cultist Tier 6: Man-at-Arms
 
-Status: WIP. Evidence: owner decisions in the GDD register, cited per row. Nothing here is implemented or verified in Unity, and no Workbench change is approved. Values are broad and relative (GDD-483).
-
-Part of [Cultist Enemy Classes](CultistEnemyClasses.html). Shared drops, ammunition and headshot rules are on that page.
-
-Working description: Armored special enemies.
-
 ::: tierbox
 ::: tier-uniform
 ## Uniform
@@ -31,6 +25,12 @@ Each drop holds 0 to 2 vials in total across all types (GDD-706).
 
 :::
 :::
+
+Status: WIP. Evidence: owner decisions in the GDD register, cited per row. Nothing here is implemented or verified in Unity, and no Workbench change is approved. Values are broad and relative (GDD-483).
+
+Part of [Cultist Enemy Classes](CultistEnemyClasses.html). Shared drops, ammunition and headshot rules are on that page.
+
+Working description: Armored special enemies.
 
 ## Attributes
 

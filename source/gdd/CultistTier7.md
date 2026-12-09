@@ -1,11 +1,5 @@
 # Cultist Tier 7: Warlock
 
-Status: WIP. Evidence: owner decisions in the GDD register, cited per row. Nothing here is implemented or verified in Unity, and no Workbench change is approved. Values are broad and relative (GDD-483).
-
-Part of [Cultist Enemy Classes](CultistEnemyClasses.html). Shared drops, ammunition and headshot rules are on that page.
-
-Working description: Undead boss-level warlocks.
-
 ::: tierbox
 ::: tier-uniform
 ## Uniform
@@ -32,6 +26,12 @@ Working description: Undead boss-level warlocks.
 
 :::
 :::
+
+Status: WIP. Evidence: owner decisions in the GDD register, cited per row. Nothing here is implemented or verified in Unity, and no Workbench change is approved. Values are broad and relative (GDD-483).
+
+Part of [Cultist Enemy Classes](CultistEnemyClasses.html). Shared drops, ammunition and headshot rules are on that page.
+
+Working description: Undead boss-level warlocks.
 
 ## Attributes
 

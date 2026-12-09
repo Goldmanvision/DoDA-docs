@@ -186,8 +186,10 @@ function New-PageHtml($Page, [string]$Body, [string]$Toc, [string]$Note, [string
     $h.Add($bodyTag)
     $h.Add('<header class="top"><a class="brand" href="' + $P + 'index.html">' + (Escape-Html $SiteTitle) +
         '</a><button type="button" id="theme-toggle" class="theme-btn">Theme: Dark</button></header>')
-    $h.Add((New-MenuHtml $P))
-    if ($Toc -ne '{{TOC}}') { $h.Add('<div id="gdd-search" class="gdd-search"></div>') }
+    # search-in-nav 1: the title search box sits inside the menu bar
+    $menuHtml = New-MenuHtml $P
+    if ($Toc -ne '{{TOC}}') { $menuHtml = $menuHtml.Replace('</nav>', '<div class="dd dd-search"><button type="button" class="dd-btn" id="gdd-search-btn" aria-expanded="false">Search</button><div class="dd-menu"><div id="gdd-search" class="gdd-search"></div></div></div></nav>') }
+    $h.Add($menuHtml)
     $h.Add('<div class="' + $layout + '">')
     $h.Add($tocBlock)
     $h.Add('<main>')

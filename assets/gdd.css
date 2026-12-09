@@ -45,3 +45,18 @@ a.doc-ref-link { border: 0; text-decoration: none; }
   .doc-tierbox, .doc-tierbox:has(.doc-tier-uniform .doc-ref-item + .doc-ref-item), .doc-tierbox:not(:has(.doc-tier-gear)) { grid-template-columns: minmax(0, 1fr); }
   .doc-tier-gear .doc-ref-item { width: 28vw; }
 }
+
+/* DoDA patch: search-dropdown 1 - Search button in the menu bar; the title search box drops down below it on click */
+.menu .dd-search .dd-menu{display:none;left:auto;right:0;width:min(26rem,92vw);min-width:0;padding:8px}
+.menu .dd.dd-search:hover .dd-menu,.menu .dd.dd-search:focus-within .dd-menu{display:none}
+.menu .dd.dd-search.open .dd-menu{display:block}
+.menu .dd-search .gdd-search{margin:0;max-width:none;width:100%}
+.menu .dd-search .gdd-search input{padding:6px 10px;font:inherit;color:var(--ink);background:var(--code-bg);border:1px solid var(--line);border-radius:4px}
+.menu .dd-search .gdd-search input:focus{outline:2px solid var(--accent)}
+.menu .dd.dd-search.open .dd-btn{background:var(--panel2);color:var(--h1)}
+html.theme-ascii .menu .dd-search .dd-menu{left:auto;right:0;min-width:0;width:min(26rem,92vw)}
+html.theme-ascii .menu .dd-search .gdd-search input{color:var(--fg);background:var(--bg);border:1px dashed var(--fg)}
+html.theme-ascii .menu .dd.dd-search.open .dd-btn{background:var(--fg);color:var(--bg)}
+
+/* DoDA patch: vials-box-full-width 1 - the no-gameplay-vials box spans the whole Alchemy vials row */
+.doc-tier-gear .doc-ref-item.doc-ref-missing { display: block; flex: 1 1 100%; width: 100%; max-width: none; box-sizing: border-box; }

@@ -1,11 +1,5 @@
 # Cultist Tier 1b: Servitor (ranged)
 
-Status: WIP. Evidence: owner decisions in the GDD register, cited per row. Nothing here is implemented or verified in Unity, and no Workbench change is approved. Values are broad and relative (GDD-483).
-
-Part of [Cultist Enemy Classes](CultistEnemyClasses.html). Shared drops, ammunition and headshot rules are on that page.
-
-Working description: Servitors of the cult (working title, GDD-461).
-
 ::: tierbox
 ::: tier-uniform
 ## Uniform
@@ -28,6 +22,12 @@ Working description: Servitors of the cult (working title, GDD-461).
 
 :::
 :::
+
+Status: WIP. Evidence: owner decisions in the GDD register, cited per row. Nothing here is implemented or verified in Unity, and no Workbench change is approved. Values are broad and relative (GDD-483).
+
+Part of [Cultist Enemy Classes](CultistEnemyClasses.html). Shared drops, ammunition and headshot rules are on that page.
+
+Working description: Servitors of the cult (working title, GDD-461).
 
 ## Attributes
 

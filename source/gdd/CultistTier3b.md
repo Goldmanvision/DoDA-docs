@@ -1,11 +1,5 @@
 # Cultist Tier 3b: Necromancer
 
-Status: WIP. Evidence: owner decisions in the GDD register, cited per row. Nothing here is implemented or verified in Unity, and no Workbench change is approved. Values are broad and relative (GDD-483).
-
-Part of [Cultist Enemy Classes](CultistEnemyClasses.html), together with [Cultist Tier 3a: Magician](CultistTier3a.html). Shared drops, ammunition and headshot rules are on the Cultist Enemy Classes page.
-
-Working description: cultist necromancer. Raises the dead and leeches health (GDD-711).
-
 ::: tierbox
 ::: tier-uniform
 ## Uniform
@@ -31,6 +25,12 @@ Working description: cultist necromancer. Raises the dead and leeches health (GD
 
 :::
 :::
+
+Status: WIP. Evidence: owner decisions in the GDD register, cited per row. Nothing here is implemented or verified in Unity, and no Workbench change is approved. Values are broad and relative (GDD-483).
+
+Part of [Cultist Enemy Classes](CultistEnemyClasses.html), together with [Cultist Tier 3a: Magician](CultistTier3a.html). Shared drops, ammunition and headshot rules are on the Cultist Enemy Classes page.
+
+Working description: cultist necromancer. Raises the dead and leeches health (GDD-711).
 
 ## Attributes
 

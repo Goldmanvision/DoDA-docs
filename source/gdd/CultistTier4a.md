@@ -1,11 +1,5 @@
 # Cultist Tier 4a: Assassin (melee)
 
-Status: WIP. Evidence: owner decisions in the GDD register, cited per row. Nothing here is implemented or verified in Unity, and no Workbench change is approved. Values are broad and relative (GDD-483).
-
-Part of [Cultist Enemy Classes](CultistEnemyClasses.html). Shared drops, ammunition and headshot rules are on that page.
-
-Working description: Fast stealth enemies. The melee variant of Tier 4: everything Tier 4b has, with a sword in place of the pistol (GDD-728). It relies on stealth and sneak attacks with poisoned blades (GDD-730).
-
 ::: tierbox
 ::: tier-uniform
 ## Uniform
@@ -28,6 +22,12 @@ Each drop holds 0 to 2 vials in total across all types (GDD-706).
 
 :::
 :::
+
+Status: WIP. Evidence: owner decisions in the GDD register, cited per row. Nothing here is implemented or verified in Unity, and no Workbench change is approved. Values are broad and relative (GDD-483).
+
+Part of [Cultist Enemy Classes](CultistEnemyClasses.html). Shared drops, ammunition and headshot rules are on that page.
+
+Working description: Fast stealth enemies. The melee variant of Tier 4: everything Tier 4b has, with a sword in place of the pistol (GDD-728). It relies on stealth and sneak attacks with poisoned blades (GDD-730).
 
 ## Attributes
 

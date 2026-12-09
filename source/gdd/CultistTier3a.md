@@ -1,11 +1,5 @@
 # Cultist Tier 3a: Magician
 
-Status: WIP. Evidence: owner decisions in the GDD register, cited per row. Nothing here is implemented or verified in Unity, and no Workbench change is approved. Values are broad and relative (GDD-483).
-
-Part of [Cultist Enemy Classes](CultistEnemyClasses.html), together with [Cultist Tier 3b: Necromancer](CultistTier3b.html). Shared drops, ammunition and headshot rules are on the Cultist Enemy Classes page.
-
-Working description: cultist magician. Elemental magic (GDD-711).
-
 ::: tierbox
 ::: tier-uniform
 ## Uniform
@@ -31,6 +25,12 @@ Working description: cultist magician. Elemental magic (GDD-711).
 
 :::
 :::
+
+Status: WIP. Evidence: owner decisions in the GDD register, cited per row. Nothing here is implemented or verified in Unity, and no Workbench change is approved. Values are broad and relative (GDD-483).
+
+Part of [Cultist Enemy Classes](CultistEnemyClasses.html), together with [Cultist Tier 3b: Necromancer](CultistTier3b.html). Shared drops, ammunition and headshot rules are on the Cultist Enemy Classes page.
+
+Working description: cultist magician. Elemental magic (GDD-711).
 
 ## Attributes
 

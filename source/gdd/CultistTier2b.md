@@ -1,11 +1,5 @@
 # Cultist Tier 2b: Ranger (akimbo)
 
-Status: WIP. Evidence: owner decisions in the GDD register, cited per row. Nothing here is implemented or verified in Unity, and no Workbench change is approved. Values are broad and relative (GDD-483).
-
-Part of [Cultist Enemy Classes](CultistEnemyClasses.html). Shared drops, ammunition and headshot rules are on that page. This is a variant of [Cultist Tier 2a: Ranger (sharpshooter)](CultistTier2.html).
-
-Working description: A Tier 2 variant that dual-wields two Beretta M92 pistols (GDD-721).
-
 ::: tierbox
 ::: tier-uniform
 ## Uniform
@@ -28,6 +22,12 @@ Tier 2b carries the same vials as Tier 2a (GDD-722).
 
 :::
 :::
+
+Status: WIP. Evidence: owner decisions in the GDD register, cited per row. Nothing here is implemented or verified in Unity, and no Workbench change is approved. Values are broad and relative (GDD-483).
+
+Part of [Cultist Enemy Classes](CultistEnemyClasses.html). Shared drops, ammunition and headshot rules are on that page. This is a variant of [Cultist Tier 2a: Ranger (sharpshooter)](CultistTier2.html).
+
+Working description: A Tier 2 variant that dual-wields two Beretta M92 pistols (GDD-721).
 
 ## Attributes
 

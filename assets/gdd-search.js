@@ -70,4 +70,17 @@
     else if (e.key === 'Escape') { input.value = ''; render(); input.blur(); }
   });
   document.addEventListener('click', function (e) { if (!host.contains(e.target)) { box.hidden = true; } });
+  var btn = document.getElementById('gdd-search-btn');
+  var wrap = btn ? btn.closest('.dd') : null;
+  function setOpen(on) {
+    if (!wrap) { return; }
+    wrap.classList.toggle('open', on);
+    btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+    if (on) { input.focus(); input.select(); } else { box.hidden = true; }
+  }
+  if (btn && wrap) {
+    btn.addEventListener('click', function (e) { e.stopPropagation(); setOpen(!wrap.classList.contains('open')); });
+    document.addEventListener('click', function (e) { if (wrap.classList.contains('open') && !wrap.contains(e.target)) { setOpen(false); } });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && wrap.classList.contains('open')) { setOpen(false); btn.focus(); } });
+  }
 })();
