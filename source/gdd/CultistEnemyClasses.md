@@ -17,7 +17,8 @@ Each tier has its own page with its attribute table, design notes, reference ima
 | Tier | Identity | Toughness | Headshots | Records |
 | --- | --- | --- | --- | --- |
 | [Cultist Tier 1: Servitor](CultistTier1.html) | Untrained grunts, the Servitors | One or two hits | Instant kill | GDD-472 to GDD-480 |
-| [Cultist Tier 2: Ranger](CultistTier2.html) | Trained special forces | One or two shots | Instant kill | GDD-484 to GDD-492 |
+| [Cultist Tier 2a: Ranger](CultistTier2.html) | Trained special forces | One or two shots | Instant kill | GDD-484 to GDD-492 |
+| [Cultist Tier 2b](CultistTier2b.html) | Variant of Tier 2 that dual-wields two Beretta M92 pistols | Not recorded | Not recorded | GDD-721 |
 | Cultist Tier 3: [3a Magician](CultistTier3a.html), [3b Necromancer](CultistTier3b.html) | Magicians and necromancers | Many shots | Higher damage, no instant kill | GDD-493 to GDD-498, GDD-543 |
 | [Cultist Tier 4: Assassin](CultistTier4.html) | Fast stealth enemies | Two or three shots | Instant kill | GDD-499 to GDD-501 |
 | [Cultist Tier 5: Guard](CultistTier5.html) | Shield bearers | One to three hits unshielded | Instant kill, except into the raised shield | GDD-504 to GDD-510, GDD-544 to GDD-556, GDD-571 to GDD-576 |

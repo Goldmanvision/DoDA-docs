@@ -73,5 +73,5 @@ The robe image in the Uniform section at the top of the page is the Tier 1 culti
 ## Navigation
 
 - Previous tier: none
-- Next tier: [Cultist Tier 2](CultistTier2.html)
+- Next tier: [Cultist Tier 2a: Ranger](CultistTier2.html) and [Cultist Tier 2b](CultistTier2b.html)
 - [Cultist Enemy Classes](CultistEnemyClasses.html)

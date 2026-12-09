@@ -1,4 +1,4 @@
-# Cultist Tier 2: Ranger
+# Cultist Tier 2a: Ranger
 
 Status: WIP. Evidence: owner decisions in the GDD register, cited per row. Nothing here is implemented or verified in Unity, and no Workbench change is approved. Values are broad and relative (GDD-483).
 
@@ -51,7 +51,7 @@ The vials this tier carries. The list is drawn from `records\tier-vials.csv` (GD
 
 ## Design notes
 
-- No additional owner notes are recorded yet.
+- Tier 2 is split into Tier 2a, this page, and Tier 2b, a variant that dual-wields two Beretta M92 pistols (GDD-721). The Tier 2 attributes below describe Tier 2a.
 
 ## Image notes
 
@@ -70,4 +70,5 @@ The robe image in the Uniform section at the top of the page is the Tier 2 culti
 
 - Previous tier: [Cultist Tier 1](CultistTier1.html)
 - Next tier: [Cultist Tier 3a: Magician](CultistTier3a.html) and [Cultist Tier 3b: Necromancer](CultistTier3b.html)
+- Variant: [Cultist Tier 2b](CultistTier2b.html)
 - [Cultist Enemy Classes](CultistEnemyClasses.html)

@@ -158,9 +158,17 @@
     },
     {
         "id":  "cultist-tier-2",
-        "title":  "Cultist Tier 2: Ranger",
+        "title":  "Cultist Tier 2a: Ranger",
         "source":  "source/gdd/CultistTier2.md",
         "output":  "pages/CultistTier2.html",
+        "type":  "markdown",
+        "parent":  "cultist-enemy-classes"
+    },
+    {
+        "id":  "cultist-tier-2b",
+        "title":  "Cultist Tier 2b",
+        "source":  "source/gdd/CultistTier2b.md",
+        "output":  "pages/CultistTier2b.html",
         "type":  "markdown",
         "parent":  "cultist-enemy-classes"
     },
