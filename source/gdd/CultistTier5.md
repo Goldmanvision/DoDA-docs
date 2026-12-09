@@ -1,4 +1,4 @@
-# Cultist Tier 5
+# Cultist Tier 5: Guard
 
 ![thumb:Tier 5 cultist robe, red](../assets/images/redcultist.png)
 

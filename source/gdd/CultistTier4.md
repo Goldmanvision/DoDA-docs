@@ -1,4 +1,4 @@
-# Cultist Tier 4
+# Cultist Tier 4: Assassin
 
 ![thumb:Tier 4 cultist robe, black](../assets/images/blackcultist.png)
 

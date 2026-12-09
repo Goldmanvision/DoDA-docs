@@ -150,7 +150,7 @@
     { "id": "cultist-enemy-classes", "title": "Cultist Enemy Classes", "source": "source/gdd/CultistEnemyClasses.md", "output": "pages/CultistEnemyClasses.html", "type": "markdown", "parent": "hostiles-missions" },
     {
         "id":  "cultist-tier-1",
-        "title":  "Cultist Tier 1",
+        "title":  "Cultist Tier 1: Servitor",
         "source":  "source/gdd/CultistTier1.md",
         "output":  "pages/CultistTier1.html",
         "type":  "markdown",
@@ -158,7 +158,7 @@
     },
     {
         "id":  "cultist-tier-2",
-        "title":  "Cultist Tier 2",
+        "title":  "Cultist Tier 2: Ranger",
         "source":  "source/gdd/CultistTier2.md",
         "output":  "pages/CultistTier2.html",
         "type":  "markdown",
@@ -173,8 +173,24 @@
         "parent":  "cultist-enemy-classes"
     },
     {
+        "id":  "cultist-tier-3a",
+        "title":  "Cultist Tier 3a: Magician",
+        "source":  "source/gdd/CultistTier3a.md",
+        "output":  "pages/CultistTier3a.html",
+        "type":  "markdown",
+        "parent":  "cultist-tier-3"
+    },
+    {
+        "id":  "cultist-tier-3b",
+        "title":  "Cultist Tier 3b: Necromancer",
+        "source":  "source/gdd/CultistTier3b.md",
+        "output":  "pages/CultistTier3b.html",
+        "type":  "markdown",
+        "parent":  "cultist-tier-3"
+    },
+    {
         "id":  "cultist-tier-4",
-        "title":  "Cultist Tier 4",
+        "title":  "Cultist Tier 4: Assassin",
         "source":  "source/gdd/CultistTier4.md",
         "output":  "pages/CultistTier4.html",
         "type":  "markdown",
@@ -182,7 +198,7 @@
     },
     {
         "id":  "cultist-tier-5",
-        "title":  "Cultist Tier 5",
+        "title":  "Cultist Tier 5: Guard",
         "source":  "source/gdd/CultistTier5.md",
         "output":  "pages/CultistTier5.html",
         "type":  "markdown",
@@ -190,7 +206,7 @@
     },
     {
         "id":  "cultist-tier-6",
-        "title":  "Cultist Tier 6",
+        "title":  "Cultist Tier 6: Soldier",
         "source":  "source/gdd/CultistTier6.md",
         "output":  "pages/CultistTier6.html",
         "type":  "markdown",
@@ -198,7 +214,7 @@
     },
     {
         "id":  "cultist-tier-7",
-        "title":  "Cultist Tier 7",
+        "title":  "Cultist Tier 7: Warlock",
         "source":  "source/gdd/CultistTier7.md",
         "output":  "pages/CultistTier7.html",
         "type":  "markdown",

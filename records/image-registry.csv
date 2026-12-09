@@ -11,3 +11,4 @@ vial-red,redvial.png,Vial with red fluid,vial,Reference image only. Meaning set 
 "cultist-tier-4","blackcultist.png","Tier 4 cultist robe, black","cultist","Owner-supplied tier image (GDD-708). Robe colour taken from the file name."
 "cultist-tier-5","redcultist.png","Tier 5 cultist robe, red","cultist","Owner-supplied tier image (GDD-708). Robe colour taken from the file name."
 "cultist-tier-6-7","bluecultist.png","Tiers 6 and 7 cultist robe, blue","cultist","Owner-supplied tier image (GDD-708). Robe colour taken from the file name."
+"cultist-tier-3a-robe","lightbrowncultist.png","Tier 3a cultist magician robe, light brown","cultist","Owner-supplied image (GDD-711, GDD-713). Robe colour taken from the file name."

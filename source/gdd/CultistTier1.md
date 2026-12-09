@@ -1,4 +1,4 @@
-# Cultist Tier 1
+# Cultist Tier 1: Servitor
 
 ![thumb:Tier 1 cultist robe, dark brown](../assets/images/darkbrowncultist.png)
 

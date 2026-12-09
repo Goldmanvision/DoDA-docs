@@ -1,4 +1,4 @@
-# Cultist Tier 2
+# Cultist Tier 2: Ranger
 
 ![thumb:Tier 2 cultist robe, grey](../assets/images/greycultist.png)
 

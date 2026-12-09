@@ -1,4 +1,4 @@
-# Cultist Tier 6
+# Cultist Tier 6: Soldier
 
 ![thumb:Tier 6 cultist robe, blue (shared with Tiers 6 and 7)](../assets/images/bluecultist.png)
 

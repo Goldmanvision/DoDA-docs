@@ -1,4 +1,4 @@
-# Cultist Tier 7
+# Cultist Tier 7: Warlock
 
 ![thumb:Tier 7 cultist robe, blue (shared with Tiers 6 and 7)](../assets/images/bluecultist.png)
 
