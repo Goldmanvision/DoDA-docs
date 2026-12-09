@@ -1,8 +1,8 @@
-# Cultist Tier 2b
+# Cultist Tier 2b: Ranger (akimbo)
 
 Status: WIP. Evidence: owner decisions in the GDD register, cited per row. Nothing here is implemented or verified in Unity, and no Workbench change is approved. Values are broad and relative (GDD-483).
 
-Part of [Cultist Enemy Classes](CultistEnemyClasses.html). Shared drops, ammunition and headshot rules are on that page. This is a variant of [Cultist Tier 2a: Ranger](CultistTier2.html).
+Part of [Cultist Enemy Classes](CultistEnemyClasses.html). Shared drops, ammunition and headshot rules are on that page. This is a variant of [Cultist Tier 2a: Ranger (sharpshooter)](CultistTier2.html).
 
 Working description: A Tier 2 variant that dual-wields two Beretta M92 pistols (GDD-721).
 
@@ -52,7 +52,6 @@ The vials this tier carries. The list is drawn from `records\tier-vials.csv` (GD
 
 ## Open items
 
-- The Tier 2b class name, and whether it is still the ranger (GDD-711).
 - Which Tier 2a attributes Tier 2b shares: toughness, speed, perception, tactics, alerting, healing, grouping and melee.
 - What Tier 2b does when a pistol is disarmed or empty, how it reloads two pistols, and when it uses melee.
 - Drops, starting ammunition in magazines (GDD-629) and headshot behavior.
@@ -61,7 +60,7 @@ The vials this tier carries. The list is drawn from `records\tier-vials.csv` (GD
 
 ## Navigation
 
-- Previous tier: [Cultist Tier 1a](CultistTier1a.html) and [Cultist Tier 1b: Servitor](CultistTier1.html)
+- Previous tier: [Cultist Tier 1a: Servitor (melee)](CultistTier1a.html) and [Cultist Tier 1b: Servitor (ranged)](CultistTier1.html)
 - Next tier: [Cultist Tier 3a: Magician](CultistTier3a.html) and [Cultist Tier 3b: Necromancer](CultistTier3b.html)
-- Variant of: [Cultist Tier 2a: Ranger](CultistTier2.html)
+- Variant of: [Cultist Tier 2a: Ranger (sharpshooter)](CultistTier2.html)
 - [Cultist Enemy Classes](CultistEnemyClasses.html)

@@ -4,7 +4,7 @@ Status: WIP. Evidence: owner decisions in the GDD register (GDD-461 to GDD-635, 
 
 ## Overview
 
-The cult enemies are ranked in seven classes. In the design documentation they are called Cultist Tier 1 to Cultist Tier 7. The owner set a class name for each on December 9, 2026 (GDD-711): servitor, ranger, magician and necromancer (Tier 3a and 3b), assassin, guard, soldier and warlock. The seven tier names in [Story and Setting](StoryAndSetting.html) are working titles that may change (GDD-442). Whether the Servitors of the Other Gods name belongs to Tier 1 only or to the whole conglomerate is still open (GDD-462).
+The cult enemies are ranked in seven classes. In the design documentation they are called Cultist Tier 1 to Cultist Tier 7. The owner set a class name for each on December 9, 2026 (GDD-711): servitor, ranger, magician and necromancer (Tier 3a and 3b), assassin, guard, man-at-arms and warlock. The seven tier names in [Story and Setting](StoryAndSetting.html) are working titles that may change (GDD-442). Whether the Servitors of the Other Gods name belongs to Tier 1 only or to the whole conglomerate is still open (GDD-462).
 
 Cultist tiers rank enemy strength only. They do not coincide with mission tiers, mission numbers, maps or levels, and high and low tier cultists can appear in any map, level or mission tier (GDD-471).
 
@@ -16,14 +16,14 @@ Each tier has its own page with its attribute table, design notes, reference ima
 
 | Tier | Identity | Toughness | Headshots | Records |
 | --- | --- | --- | --- | --- |
-| [Cultist Tier 1a](CultistTier1a.html) | Tier 1 variant with a dagger and no pistol | Not recorded | Not recorded | GDD-722 |
-| [Cultist Tier 1b: Servitor](CultistTier1.html) | Untrained grunts, the Servitors | One or two hits | Instant kill | GDD-472 to GDD-480 |
-| [Cultist Tier 2a: Ranger](CultistTier2.html) | Trained special forces | One or two shots | Instant kill | GDD-484 to GDD-492 |
-| [Cultist Tier 2b](CultistTier2b.html) | Variant of Tier 2 that dual-wields two Beretta M92 pistols | Not recorded | Not recorded | GDD-721 |
+| [Cultist Tier 1a: Servitor (melee)](CultistTier1a.html) | Tier 1 variant with a dagger and no pistol | Not recorded | Not recorded | GDD-722 |
+| [Cultist Tier 1b: Servitor (ranged)](CultistTier1.html) | Untrained grunts, the Servitors | One or two hits | Instant kill | GDD-472 to GDD-480 |
+| [Cultist Tier 2a: Ranger (sharpshooter)](CultistTier2.html) | Trained special forces | One or two shots | Instant kill | GDD-484 to GDD-492 |
+| [Cultist Tier 2b: Ranger (akimbo)](CultistTier2b.html) | Variant of Tier 2 that dual-wields two Beretta M92 pistols | Not recorded | Not recorded | GDD-721 |
 | Cultist Tier 3: [3a Magician](CultistTier3a.html), [3b Necromancer](CultistTier3b.html) | Magicians and necromancers | Many shots | Higher damage, no instant kill | GDD-493 to GDD-498, GDD-543 |
 | [Cultist Tier 4: Assassin](CultistTier4.html) | Fast stealth enemies | Two or three shots | Instant kill | GDD-499 to GDD-501 |
 | [Cultist Tier 5: Guard](CultistTier5.html) | Shield bearers | One to three hits unshielded | Instant kill, except into the raised shield | GDD-504 to GDD-510, GDD-544 to GDD-556, GDD-571 to GDD-576 |
-| [Cultist Tier 6: Soldier](CultistTier6.html) | Armored special enemies | Many hits | Two or three headshots kill | GDD-514 to GDD-528, GDD-540 |
+| [Cultist Tier 6: Man-at-Arms](CultistTier6.html) | Armored special enemies | Many hits | Two or three headshots kill | GDD-514 to GDD-528, GDD-540 |
 | [Cultist Tier 7: Warlock](CultistTier7.html) | Undead boss-level warlocks | Undecided, a lot of damage | No bonus, no instant kill | GDD-530 to GDD-535, GDD-539 to GDD-542, GDD-545 |
 ## Shared rules
 

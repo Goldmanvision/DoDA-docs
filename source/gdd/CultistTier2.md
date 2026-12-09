@@ -1,4 +1,4 @@
-# Cultist Tier 2a: Ranger
+# Cultist Tier 2a: Ranger (sharpshooter)
 
 Status: WIP. Evidence: owner decisions in the GDD register, cited per row. Nothing here is implemented or verified in Unity, and no Workbench change is approved. Values are broad and relative (GDD-483).
 
@@ -68,7 +68,7 @@ The robe image in the Uniform section at the top of the page is the Tiers 2a and
 
 ## Navigation
 
-- Previous tier: [Cultist Tier 1a](CultistTier1a.html) and [Cultist Tier 1b: Servitor](CultistTier1.html)
+- Previous tier: [Cultist Tier 1a: Servitor (melee)](CultistTier1a.html) and [Cultist Tier 1b: Servitor (ranged)](CultistTier1.html)
 - Next tier: [Cultist Tier 3a: Magician](CultistTier3a.html) and [Cultist Tier 3b: Necromancer](CultistTier3b.html)
-- Variant: [Cultist Tier 2b](CultistTier2b.html)
+- Variant: [Cultist Tier 2b: Ranger (akimbo)](CultistTier2b.html)
 - [Cultist Enemy Classes](CultistEnemyClasses.html)

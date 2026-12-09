@@ -1,4 +1,4 @@
-# Cultist Tier 6: Soldier
+# Cultist Tier 6: Man-at-Arms
 
 Status: WIP. Evidence: owner decisions in the GDD register, cited per row. Nothing here is implemented or verified in Unity, and no Workbench change is approved. Values are broad and relative (GDD-483).
 

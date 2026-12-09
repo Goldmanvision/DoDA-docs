@@ -150,7 +150,7 @@
     { "id": "cultist-enemy-classes", "title": "Cultist Enemy Classes", "source": "source/gdd/CultistEnemyClasses.md", "output": "pages/CultistEnemyClasses.html", "type": "markdown", "parent": "hostiles-missions" },
     {
         "id":  "cultist-tier-1a",
-        "title":  "Cultist Tier 1a",
+        "title":  "Cultist Tier 1a: Servitor (melee)",
         "source":  "source/gdd/CultistTier1a.md",
         "output":  "pages/CultistTier1a.html",
         "type":  "markdown",
@@ -158,7 +158,7 @@
     },
     {
         "id":  "cultist-tier-1",
-        "title":  "Cultist Tier 1b: Servitor",
+        "title":  "Cultist Tier 1b: Servitor (ranged)",
         "source":  "source/gdd/CultistTier1.md",
         "output":  "pages/CultistTier1.html",
         "type":  "markdown",
@@ -166,7 +166,7 @@
     },
     {
         "id":  "cultist-tier-2",
-        "title":  "Cultist Tier 2a: Ranger",
+        "title":  "Cultist Tier 2a: Ranger (sharpshooter)",
         "source":  "source/gdd/CultistTier2.md",
         "output":  "pages/CultistTier2.html",
         "type":  "markdown",
@@ -174,7 +174,7 @@
     },
     {
         "id":  "cultist-tier-2b",
-        "title":  "Cultist Tier 2b",
+        "title":  "Cultist Tier 2b: Ranger (akimbo)",
         "source":  "source/gdd/CultistTier2b.md",
         "output":  "pages/CultistTier2b.html",
         "type":  "markdown",
@@ -214,7 +214,7 @@
     },
     {
         "id":  "cultist-tier-6",
-        "title":  "Cultist Tier 6: Soldier",
+        "title":  "Cultist Tier 6: Man-at-Arms",
         "source":  "source/gdd/CultistTier6.md",
         "output":  "pages/CultistTier6.html",
         "type":  "markdown",

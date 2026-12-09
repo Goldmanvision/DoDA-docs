@@ -1,8 +1,8 @@
-# Cultist Tier 1a
+# Cultist Tier 1a: Servitor (melee)
 
 Status: WIP. Evidence: owner decisions in the GDD register, cited per row. Nothing here is implemented or verified in Unity, and no Workbench change is approved. Values are broad and relative (GDD-483).
 
-Part of [Cultist Enemy Classes](CultistEnemyClasses.html). Shared drops, ammunition and headshot rules are on that page. This is a variant of [Cultist Tier 1b: Servitor](CultistTier1.html).
+Part of [Cultist Enemy Classes](CultistEnemyClasses.html). Shared drops, ammunition and headshot rules are on that page. This is a variant of [Cultist Tier 1b: Servitor (ranged)](CultistTier1.html).
 
 Working description: A Tier 1 variant with a dagger and no pistol (GDD-722).
 
@@ -48,7 +48,6 @@ The vials this tier carries. The list is drawn from `records\tier-vials.csv` (GD
 
 ## Open items
 
-- The Tier 1a class name, and whether it is still the servitor (GDD-711).
 - Which Tier 1b attributes Tier 1a shares: toughness, speed, perception, grouping, alerting and morale.
 - How Tier 1a fights with the dagger, whether it also uses the pistol whip and kick, and how the melee / ranged preference flag (GDD-718) applies to a cultist with no pistol.
 - Drops. Tier 1b drops .38 rounds (GDD-473), and Tier 1a has no pistol.
@@ -59,6 +58,6 @@ The vials this tier carries. The list is drawn from `records\tier-vials.csv` (GD
 ## Navigation
 
 - Previous tier: none
-- Next tier: [Cultist Tier 2a: Ranger](CultistTier2.html) and [Cultist Tier 2b](CultistTier2b.html)
-- Variant of: [Cultist Tier 1b: Servitor](CultistTier1.html)
+- Next tier: [Cultist Tier 2a: Ranger (sharpshooter)](CultistTier2.html) and [Cultist Tier 2b: Ranger (akimbo)](CultistTier2b.html)
+- Variant of: [Cultist Tier 1b: Servitor (ranged)](CultistTier1.html)
 - [Cultist Enemy Classes](CultistEnemyClasses.html)

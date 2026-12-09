@@ -1,4 +1,4 @@
-# Cultist Tier 1b: Servitor
+# Cultist Tier 1b: Servitor (ranged)
 
 Status: WIP. Evidence: owner decisions in the GDD register, cited per row. Nothing here is implemented or verified in Unity, and no Workbench change is approved. Values are broad and relative (GDD-483).
 
@@ -75,6 +75,6 @@ The robe image in the Uniform section at the top of the page is the Tier 1 culti
 ## Navigation
 
 - Previous tier: none
-- Next tier: [Cultist Tier 2a: Ranger](CultistTier2.html) and [Cultist Tier 2b](CultistTier2b.html)
-- Variant: [Cultist Tier 1a](CultistTier1a.html)
+- Next tier: [Cultist Tier 2a: Ranger (sharpshooter)](CultistTier2.html) and [Cultist Tier 2b: Ranger (akimbo)](CultistTier2b.html)
+- Variant: [Cultist Tier 1a: Servitor (melee)](CultistTier1a.html)
 - [Cultist Enemy Classes](CultistEnemyClasses.html)
