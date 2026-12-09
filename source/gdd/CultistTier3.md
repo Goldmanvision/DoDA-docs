@@ -14,7 +14,6 @@ Working description: Warlocks and magicians.
 | --- | --- | --- |
 | Identity | Warlocks and magicians. | GDD-493 |
 | Weapons | A dagger of eldritch metal, the metal the Mi-go mine from Earth, used as a magical melee weapon and conduit. No firearms. | GDD-493, GDD-498 |
-| Alchemy belt | Superficial. It carries no vials. Tier 3 drops nothing. | GDD-698, GDD-702 |
 | Ranged attack | Single-target and area-of-effect spells, fired in volleys. | GDD-493, GDD-498 |
 | Melee | A dagger slash, only when the player is within melee range. | GDD-498 |
 | Positioning | Keeps its distance and stands in place while firing. | GDD-498 |
@@ -26,20 +25,12 @@ Working description: Warlocks and magicians.
 
 ## Design notes
 
-- No additional owner notes are recorded yet.
-
-## Vials carried
-
-The vials this tier carries. The list is drawn from `records\tier-vials.csv` (GDD-702) and the colors from `records\vial-roles.csv` (GDD-700), so a change there updates this page. Reference images only.
-
-![ref:](@tiervials:3)
+- Tier 3 does not use or interact with alchemy vials, so it has no alchemy belt (GDD-711, GDD-712).
 
 ## Reference Images
 
-![ref:Alchemy pouch](../assets/images/alchemypouch.png)
 ![ref:Dagger](../assets/images/dagger.png)
 
-- alchemypouch.png: Alchemy pouch, reference image only. Basis: GDD-698. Placeholder, to be replaced with in-game photographs (GDD-704).
 - dagger.png: Dagger, reference image only. Basis: GDD-493. Placeholder, to be replaced with in-game photographs (GDD-704).
 
 The robe image at the top right of the page is the Tier 3 cultist image (yellowcultist.png, added December 9, 2026), supplied by the owner. The file name indicates a yellow robe. Costume details are not recorded (GDD-482).

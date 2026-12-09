@@ -179,6 +179,7 @@ function New-PageHtml($Page, [string]$Body, [string]$Toc, [string]$Note, [string
     $h.Add('<link rel="stylesheet" href="' + $P + 'assets/theme-dos.css">')
     $h.Add('<link rel="stylesheet" href="' + $P + 'assets/gdd.css">')
     $h.Add('<script src="' + $P + 'assets/site.js"></script>')
+    $h.Add('<script src="' + $P + 'assets/imagezoom.js"></script>')
     $h.Add('<script src="' + $P + 'assets/hotkeys.js"></script>')
     $h.Add('</head>')
     $bodyTag = '<body class="doc-page">'
