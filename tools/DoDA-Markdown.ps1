@@ -19,6 +19,63 @@ function Protect-Matches([string]$Text, [string]$Pattern, $Store, [scriptblock]$
     return $t
 }
 
+$global:DodaImgRoot = Split-Path -Parent $PSScriptRoot
+
+function Get-ImageRegistry {
+    $g = Get-Variable -Name DodaImgReg -Scope Global -ErrorAction SilentlyContinue
+    if ($g) { return $g.Value }
+    $reg = @{ img = @{}; role = @{} }
+    $p1 = Join-Path $global:DodaImgRoot 'records\image-registry.csv'
+    if (Test-Path -LiteralPath $p1) { foreach ($r in @(Import-Csv -LiteralPath $p1 -Encoding UTF8)) { $reg.img[([string]$r.Key).Trim()] = $r } }
+    $p2 = Join-Path $global:DodaImgRoot 'records\vial-roles.csv'
+    if (Test-Path -LiteralPath $p2) { foreach ($r in @(Import-Csv -LiteralPath $p2 -Encoding UTF8)) { $reg.role[([string]$r.Role).Trim()] = $r } }
+    $global:DodaImgReg = $reg
+    return $reg
+}
+
+function Resolve-ImageTag([string]$Type, [string]$Key) {
+    $reg = Get-ImageRegistry
+    $Key = $Key.Trim()
+    if ($Type -eq 'vial') {
+        if (-not $reg.role.ContainsKey($Key)) { return @{ Ok = $false; Caption = ('Unknown vial role: ' + $Key) } }
+        $role = $reg.role[$Key]
+        $label = ([string]$role.Label).Trim()
+        $color = ([string]$role.Color).Trim().ToLowerInvariant()
+        if ($color -eq '') { return @{ Ok = $false; Caption = ($label + ' vial: color not assigned') } }
+        $ik = 'vial-' + $color
+        if (-not $reg.img.ContainsKey($ik)) { return @{ Ok = $false; Caption = ($label + ' vial: no image for color ' + $color) } }
+        return @{ Ok = $true; File = ([string]$reg.img[$ik].File).Trim(); Caption = ($label + ' vial (' + $color + ')') }
+    }
+    if (-not $reg.img.ContainsKey($Key)) { return @{ Ok = $false; Caption = ('Unknown image key: ' + $Key) } }
+    return @{ Ok = $true; File = ([string]$reg.img[$Key].File).Trim(); Caption = ([string]$reg.img[$Key].Caption).Trim() }
+}
+
+function New-TierVialsHtml([int]$Tier) {
+    $g = Get-Variable -Name DodaTierVials -Scope Global -ErrorAction SilentlyContinue
+    if ($g) { $rows = $g.Value } else {
+        $rows = @()
+        $p = Join-Path $global:DodaImgRoot 'records\tier-vials.csv'
+        if (Test-Path -LiteralPath $p) { $rows = @(Import-Csv -LiteralPath $p -Encoding UTF8) }
+        $global:DodaTierVials = $rows
+    }
+    $mine = @($rows | Where-Object { [int]$_.Tier -eq $Tier })
+    $box = '<span class="doc-ref-item doc-ref-missing"><span class="doc-ref-cap">'
+    if ($mine.Count -eq 0) { return $box + 'Tier ' + $Tier + ': vials not recorded</span></span>' }
+    $parts = New-Object 'System.Collections.Generic.List[string]'
+    foreach ($r in $mine) {
+        $role = ([string]$r.Role).Trim()
+        if ($role -eq 'none') { $parts.Add($box + 'Tier ' + $Tier + ' carries no vials</span></span>'); continue }
+        $res = Resolve-ImageTag 'vial' $role
+        if (-not $res.Ok) { $parts.Add($box + (Escape-Html $res.Caption) + '</span></span>'); continue }
+        $cap = $res.Caption
+        $amt = ([string]$r.Amount).Trim()
+        if ($amt -ne '') { $cap = $cap + ' - ' + $amt }
+        $src = '../assets/images/' + $res.File
+        $parts.Add('<span class="doc-ref-item"><a class="doc-ref-link" href="' + (Escape-Html $src) + '"><img class="doc-img doc-ref" src="' + (Escape-Html $src) + '" alt="' + (Escape-Html $res.Caption) + '"></a><span class="doc-ref-cap">' + (Escape-Html $cap) + '</span></span>')
+    }
+    return ($parts -join '')
+}
+
 function Convert-InlineCore([string]$Text, $Store) {
     $t = Protect-Matches $Text '`([^`]+)`' $Store {
         param($m, $s)
@@ -29,14 +86,26 @@ function Convert-InlineCore([string]$Text, $Store) {
         $raw = $m.Groups[1].Value
         $kind = ''
         if ($raw -match '^(thumb|ref):') { $kind = $Matches[1]; $raw = $raw.Substring($kind.Length + 1).Trim() }
-        $alt = Escape-Html $raw
         $src = $m.Groups[2].Value
-        if ($src -match '^\s*(javascript|data|vbscript):') { $alt }
+        if ($src -match '^@tiervials:(\d+)$') { New-TierVialsHtml ([int]$Matches[1]) }
         else {
-            $cls = 'doc-img'
-            if ($kind -ne '') { $cls = 'doc-img doc-' + $kind }
-            $tag = '<img class="' + $cls + '" src="' + (Escape-Html $src) + '" alt="' + $alt + '">'
-            if ($kind -ne '') { '<a class="doc-' + $kind + '-link" href="' + (Escape-Html $src) + '">' + $tag + '</a>' } else { $tag }
+            $missing = ''
+            if ($src -match '^@(vial|img):(.+)$') {
+                $res = Resolve-ImageTag $Matches[1] $Matches[2]
+                if ($res.Ok) { $src = '../assets/images/' + $res.File; if ($raw -eq '') { $raw = $res.Caption } }
+                else { $missing = $res.Caption }
+            }
+            $alt = Escape-Html $raw
+            if ($missing -ne '') { '<span class="doc-ref-item doc-ref-missing"><span class="doc-ref-cap">' + (Escape-Html $missing) + '</span></span>' }
+            elseif ($src -match '^\s*(javascript|data|vbscript):') { $alt }
+            else {
+                $cls = 'doc-img'
+                if ($kind -ne '') { $cls = 'doc-img doc-' + $kind }
+                $tag = '<img class="' + $cls + '" src="' + (Escape-Html $src) + '" alt="' + $alt + '">'
+                if ($kind -eq 'ref') { '<span class="doc-ref-item"><a class="doc-ref-link" href="' + (Escape-Html $src) + '">' + $tag + '</a><span class="doc-ref-cap">' + $alt + '</span></span>' }
+                elseif ($kind -ne '') { '<a class="doc-' + $kind + '-link" href="' + (Escape-Html $src) + '">' + $tag + '</a>' }
+                else { $tag }
+            }
         }
     }
     $t = Protect-Matches $t '\[([^\]]+)\]\(([^)\s]+)\)' $Store {

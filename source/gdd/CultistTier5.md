@@ -13,7 +13,7 @@ Working description: Shield bearers.
 | Attribute | Decision | Record |
 | --- | --- | --- |
 | Weapons | A Kevlar shield cut as a small medieval kite shield, an eldritch metal dagger and a Beretta M92. | GDD-504 |
-| Alchemy belt | Holds potions and/or grenades. | GDD-698 |
+| Alchemy belt | Carries every vial type in randomized amounts. | GDD-698, GDD-702 |
 | Movement | As Tier 3. It moves to an attack position, then stands still and fires from behind the shield in a crouched position. | GDD-504 |
 | Weapon use | In combat it switches to the dagger before reloading. If it loses the player's position, it reloads the Beretta and resumes until the magazine is empty again. | GDD-505 |
 | Shield coverage | The front half only, with no side or rear cover. The cultist stops firing while the shield is blocking. | GDD-507, GDD-509, GDD-571 |
@@ -30,16 +30,22 @@ Working description: Shield bearers.
 
 - Every tier is photographed with and without body armor in case the owner changes the Tier 6 and Tier 7 mapping (GDD-560).
 
+## Vials carried
+
+The vials this tier carries. The list is drawn from `records\tier-vials.csv` (GDD-702) and the colors from `records\vial-roles.csv` (GDD-700), so a change there updates this page. Reference images only.
+
+![ref:](@tiervials:5)
+
 ## Reference Images
 
-![ref:Alchemy belt pouch (reference)](../assets/images/alchemypouch.png)
-![ref:Beretta M92 (reference)](../assets/images/berettam92.png)
-![ref:Shield (reference)](../assets/images/shield.png)
-![ref:Dagger (reference)](../assets/images/dagger.png)
+![ref:Alchemy pouch](../assets/images/alchemypouch.png)
+![ref:Beretta M92](../assets/images/berettam92.png)
+![ref:Kevlar shield](../assets/images/shield.png)
+![ref:Dagger](../assets/images/dagger.png)
 
-- alchemypouch.png: Alchemy belt pouch, reference image only. Basis: GDD-698. Source credit: not yet supplied (GDD-699).
+- alchemypouch.png: Alchemy pouch, reference image only. Basis: GDD-698. Source credit: not yet supplied (GDD-699).
 - berettam92.png: Beretta M92, reference image only. Basis: GDD-504. Source credit: not yet supplied (GDD-699).
-- shield.png: Shield, reference image only. Basis: GDD-504. Source credit: not yet supplied (GDD-699).
+- shield.png: Kevlar shield, reference image only. Basis: GDD-504. Source credit: not yet supplied (GDD-699).
 - dagger.png: Dagger, reference image only. Basis: GDD-504. Source credit: not yet supplied (GDD-699).
 
 The robe image at the top right of the page is a shared placeholder reference (cultistrobe_reference.png, added December 8, 2026), not tier-specific. Costume details are not recorded (GDD-482). When tier images are added, list each file with what it shows and the date.

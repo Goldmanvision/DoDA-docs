@@ -1,0 +1,22 @@
+Tier,Role,Amount,Record
+1,health-potion,,GDD-702
+2,health-potion,,GDD-702
+2,flashbang,,GDD-702
+2,smoke-gas,,GDD-702
+3,none,,GDD-702
+7,none,,GDD-702
+4,health-potion,randomized amount,GDD-702
+4,concussion-bang,randomized amount,GDD-702
+4,flashbang,randomized amount,GDD-702
+4,smoke-gas,randomized amount,GDD-702
+4,poison-gas,randomized amount,GDD-702
+5,health-potion,randomized amount,GDD-702
+5,concussion-bang,randomized amount,GDD-702
+5,flashbang,randomized amount,GDD-702
+5,smoke-gas,randomized amount,GDD-702
+5,poison-gas,randomized amount,GDD-702
+6,health-potion,randomized amount,GDD-702
+6,concussion-bang,randomized amount,GDD-702
+6,flashbang,randomized amount,GDD-702
+6,smoke-gas,randomized amount,GDD-702
+6,poison-gas,randomized amount,GDD-702

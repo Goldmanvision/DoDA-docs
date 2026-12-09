@@ -1,0 +1,6 @@
+Role,Label,Color,Note
+health-potion,Health potion,red,Owner decision (GDD-700).
+concussion-bang,Concussion bang,blue,Owner decision (GDD-700).
+flashbang,Flashbang,yellow,Owner decision (GDD-700).
+smoke-gas,Smoke gas,purple,Owner decision (GDD-700).
+poison-gas,Poison gas,green,Owner decision (GDD-700).

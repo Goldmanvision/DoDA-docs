@@ -14,7 +14,7 @@ Working description: Fast stealth enemies.
 | --- | --- | --- |
 | Identity | Fast stealth enemies. The owner's design references for the feel are the Black Ops in Half-Life and the Elite Guard in Return to Castle Wolfenstein. | GDD-499, GDD-503 |
 | Weapons | Dual wields a dagger and a Beretta M92. Fires the Beretta until it can close the distance, then makes rapid dagger attacks. | GDD-499 |
-| Alchemy belt | Smoke and flash grenades in the form of potion vials, which it throws at the player. | GDD-499 |
+| Alchemy belt | Smoke and flash grenades in the form of potion vials, which it throws at the player. It carries every vial type in randomized amounts (GDD-702). | GDD-499, GDD-702 |
 | Mobility | Faster than the player. Jumps onto elevations and over obstacles. Stays hidden until it can attack. | GDD-500 |
 | Tactics | Always attacks in groups and is highly coordinated. Tries to lure, trap, corner and flank the player. | GDD-500 |
 | Toughness | Two or three shots. | GDD-501 |
@@ -24,13 +24,19 @@ Working description: Fast stealth enemies.
 
 - Design references for the feel only: the Black Ops in Half-Life and the Elite Guard in Return to Castle Wolfenstein (GDD-503).
 
+## Vials carried
+
+The vials this tier carries. The list is drawn from `records\tier-vials.csv` (GDD-702) and the colors from `records\vial-roles.csv` (GDD-700), so a change there updates this page. Reference images only.
+
+![ref:](@tiervials:4)
+
 ## Reference Images
 
-![ref:Alchemy belt pouch (reference)](../assets/images/alchemypouch.png)
-![ref:Beretta M92 (reference)](../assets/images/berettam92.png)
-![ref:Dagger (reference)](../assets/images/dagger.png)
+![ref:Alchemy pouch](../assets/images/alchemypouch.png)
+![ref:Beretta M92](../assets/images/berettam92.png)
+![ref:Dagger](../assets/images/dagger.png)
 
-- alchemypouch.png: Alchemy belt pouch, reference image only. Basis: GDD-499, GDD-698. Source credit: not yet supplied (GDD-699).
+- alchemypouch.png: Alchemy pouch, reference image only. Basis: GDD-499, GDD-698. Source credit: not yet supplied (GDD-699).
 - berettam92.png: Beretta M92, reference image only. Basis: GDD-499. Source credit: not yet supplied (GDD-699).
 - dagger.png: Dagger, reference image only. Basis: GDD-499. Source credit: not yet supplied (GDD-699).
 

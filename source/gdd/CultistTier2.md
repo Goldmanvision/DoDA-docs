@@ -24,7 +24,7 @@ Working description: Trained special forces.
 | Tactics | Several Tier 2 cultists in combat use flanking techniques. | GDD-489 |
 | Alerting | Prioritizes killing the player before alerting others. Gunfire alerts cultists within earshot that are not ordered to stand in position. | GDD-490 |
 | Healing | Retreats at low health to drink the healing potions on its belt. | GDD-490 |
-| Alchemy belt | Holds healing potions. Only one or two are unbroken when it falls. It does not drink the narcotic potions of Tier 1. | GDD-486, GDD-487, GDD-491 |
+| Alchemy belt | Holds healing potions, and also flashbang and smoke gas vials (GDD-702). Only one or two potions are unbroken when it falls. It does not drink the narcotic potions of Tier 1. | GDD-486, GDD-487, GDD-491, GDD-702 |
 | Drops | 9mm ammunition (0 to 15 rounds), 0 to 2 healing potions and .38 ammunition (0 to 3 rounds). | GDD-488 |
 | Grouping | Alone or in groups. The first encounters are with one at a time, and later with fire teams and squads. | GDD-492 |
 
@@ -32,14 +32,20 @@ Working description: Trained special forces.
 
 - No additional owner notes are recorded yet.
 
+## Vials carried
+
+The vials this tier carries. The list is drawn from `records\tier-vials.csv` (GDD-702) and the colors from `records\vial-roles.csv` (GDD-700), so a change there updates this page. Reference images only.
+
+![ref:](@tiervials:2)
+
 ## Reference Images
 
-![ref:Alchemy belt pouch (reference)](../assets/images/alchemypouch.png)
-![ref:.38 revolver (reference)](../assets/images/38hammerless.png)
-![ref:Beretta M92 (reference)](../assets/images/berettam92.png)
+![ref:Alchemy pouch](../assets/images/alchemypouch.png)
+![ref:.38 hammerless](../assets/images/38hammerless.png)
+![ref:Beretta M92](../assets/images/berettam92.png)
 
-- alchemypouch.png: Alchemy belt pouch, reference image only. Basis: GDD-486, GDD-698. Source credit: not yet supplied (GDD-699).
-- 38hammerless.png: .38 revolver, reference image only. Basis: GDD-484. Source credit: not yet supplied (GDD-699).
+- alchemypouch.png: Alchemy pouch, reference image only. Basis: GDD-486, GDD-698. Source credit: not yet supplied (GDD-699).
+- 38hammerless.png: .38 hammerless, reference image only. Basis: GDD-484. Source credit: not yet supplied (GDD-699).
 - berettam92.png: Beretta M92, reference image only. Basis: GDD-484. Source credit: not yet supplied (GDD-699).
 
 The robe image at the top right of the page is a shared placeholder reference (cultistrobe_reference.png, added December 8, 2026), not tier-specific. Costume details are not recorded (GDD-482). When tier images are added, list each file with what it shows and the date.

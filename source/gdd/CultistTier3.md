@@ -14,7 +14,7 @@ Working description: Warlocks and magicians.
 | --- | --- | --- |
 | Identity | Warlocks and magicians. | GDD-493 |
 | Weapons | A dagger of eldritch metal, the metal the Mi-go mine from Earth, used as a magical melee weapon and conduit. No firearms. | GDD-493, GDD-498 |
-| Alchemy belt | Superficial. Tier 3 drops nothing. | GDD-698 |
+| Alchemy belt | Superficial. It carries no vials. Tier 3 drops nothing. | GDD-698, GDD-702 |
 | Ranged attack | Single-target and area-of-effect spells, fired in volleys. | GDD-493, GDD-498 |
 | Melee | A dagger slash, only when the player is within melee range. | GDD-498 |
 | Positioning | Keeps its distance and stands in place while firing. | GDD-498 |
@@ -28,12 +28,18 @@ Working description: Warlocks and magicians.
 
 - No additional owner notes are recorded yet.
 
+## Vials carried
+
+The vials this tier carries. The list is drawn from `records\tier-vials.csv` (GDD-702) and the colors from `records\vial-roles.csv` (GDD-700), so a change there updates this page. Reference images only.
+
+![ref:](@tiervials:3)
+
 ## Reference Images
 
-![ref:Alchemy belt pouch (reference)](../assets/images/alchemypouch.png)
-![ref:Dagger (reference)](../assets/images/dagger.png)
+![ref:Alchemy pouch](../assets/images/alchemypouch.png)
+![ref:Dagger](../assets/images/dagger.png)
 
-- alchemypouch.png: Alchemy belt pouch, reference image only. Basis: GDD-698. Source credit: not yet supplied (GDD-699).
+- alchemypouch.png: Alchemy pouch, reference image only. Basis: GDD-698. Source credit: not yet supplied (GDD-699).
 - dagger.png: Dagger, reference image only. Basis: GDD-493. Source credit: not yet supplied (GDD-699).
 
 The robe image at the top right of the page is a shared placeholder reference (cultistrobe_reference.png, added December 8, 2026), not tier-specific. Costume details are not recorded (GDD-482). When tier images are added, list each file with what it shows and the date.

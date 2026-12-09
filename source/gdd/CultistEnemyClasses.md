@@ -29,6 +29,16 @@ Each tier has its own page with its attribute table, design notes, reference ima
 - Tier 3 takes noticeably higher damage from a headshot, with no instant kill (GDD-543). Tier 6 takes two or three headshots to kill (GDD-523). Tier 7 has no headshot bonus (GDD-545).
 - Weapon disarming and locational damage are a primary reason for moving from GZDoom to Unity. The game needs to register where a shot projectile lands (GDD-487).
 
+## Vial colors
+
+The vials that cultists drop and carry on their alchemy belts are color coded. The color meanings are set in `records\vial-roles.csv`, and the build draws each image and caption from that register, so changing a color there updates every page. Colors are owner decisions (GDD-700). Reference images only.
+
+![ref:](@vial:health-potion)
+![ref:](@vial:concussion-bang)
+![ref:](@vial:flashbang)
+![ref:](@vial:smoke-gas)
+![ref:](@vial:poison-gas)
+
 ## Drops and pickups
 
 | Attribute | Decision | Record |

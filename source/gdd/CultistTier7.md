@@ -15,7 +15,7 @@ Working description: Undead boss-level warlocks.
 | Identity | A rarer, late-game variant of Tier 6 that uses magical attacks. A boss-level enemy and the most dangerous and difficult to kill of the cultist tiers. | GDD-530, GDD-531, GDD-534 |
 | Status | All Tier 7 cultists are undead. | GDD-532 |
 | Loadout | Discards the Beretta M92, the shield and the body armor. It dual-wields the sword and dagger and uses magical attacks. No firearms. | GDD-539, GDD-541 |
-| Alchemy belt | Worn but not used. The vials are empty or destroyed in combat. | GDD-698 |
+| Alchemy belt | Worn but not used. It carries no vials. | GDD-698, GDD-702 |
 | Discarded gear | The discarded Beretta M92 and body armor are props, not pickups. | GDD-542 |
 | Magic | Limited mana for casting, unlike Tier 3. It swaps between melee and projectile magic attacks. | GDD-530 |
 | Toughness | Takes a lot of damage. How that is achieved, including hit count, headshot count and other protection, is undecided. | GDD-534 |
@@ -26,13 +26,19 @@ Working description: Undead boss-level warlocks.
 
 - No additional owner notes are recorded yet.
 
+## Vials carried
+
+The vials this tier carries. The list is drawn from `records\tier-vials.csv` (GDD-702) and the colors from `records\vial-roles.csv` (GDD-700), so a change there updates this page. Reference images only.
+
+![ref:](@tiervials:7)
+
 ## Reference Images
 
-![ref:Alchemy belt pouch (reference)](../assets/images/alchemypouch.png)
-![ref:Dagger (reference)](../assets/images/dagger.png)
-![ref:Sword (reference)](../assets/images/sword.png)
+![ref:Alchemy pouch](../assets/images/alchemypouch.png)
+![ref:Dagger](../assets/images/dagger.png)
+![ref:Sword](../assets/images/sword.png)
 
-- alchemypouch.png: Alchemy belt pouch, reference image only. Basis: GDD-698. Source credit: not yet supplied (GDD-699).
+- alchemypouch.png: Alchemy pouch, reference image only. Basis: GDD-698. Source credit: not yet supplied (GDD-699).
 - dagger.png: Dagger, reference image only. Basis: GDD-539, GDD-541. Source credit: not yet supplied (GDD-699).
 - sword.png: Sword, reference image only. Basis: GDD-539, GDD-541. Source credit: not yet supplied (GDD-699).
 
@@ -43,7 +49,7 @@ The robe image at the top right of the page is a shared placeholder reference (c
 - Whether the sacrifice sentence means Tier 6 cultists sacrifice themselves to become Tier 7, and which Tier 6 attributes carry over (GDD-532, GDD-533).
 - How Tier 7 toughness is achieved (GDD-534).
 - Mana values and how Tier 7 swaps between melee and projectile magic (GDD-530).
-- Whether the Tier 7 alchemy belt vials start empty or are destroyed in combat, and whether the player can hit them (GDD-698).
+- Whether the Tier 7 belt shows empty or broken vials, and whether the player can hit them (GDD-698, GDD-702).
 
 ## Navigation
 
