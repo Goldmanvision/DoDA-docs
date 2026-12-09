@@ -36,9 +36,9 @@ The vials this tier carries. The list is drawn from `records\tier-vials.csv` (GD
 ![ref:Beretta M92](../assets/images/berettam92.png)
 ![ref:Dagger](../assets/images/dagger.png)
 
-- alchemypouch.png: Alchemy pouch, reference image only. Basis: GDD-499, GDD-698. Source credit: not yet supplied (GDD-699).
-- berettam92.png: Beretta M92, reference image only. Basis: GDD-499. Source credit: not yet supplied (GDD-699).
-- dagger.png: Dagger, reference image only. Basis: GDD-499. Source credit: not yet supplied (GDD-699).
+- alchemypouch.png: Alchemy pouch, reference image only. Basis: GDD-499, GDD-698. Placeholder, to be replaced with in-game photographs (GDD-704).
+- berettam92.png: Beretta M92, reference image only. Basis: GDD-499. Placeholder, to be replaced with in-game photographs (GDD-704).
+- dagger.png: Dagger, reference image only. Basis: GDD-499. Placeholder, to be replaced with in-game photographs (GDD-704).
 
 The robe image at the top right of the page is a shared placeholder reference (cultistrobe_reference.png, added December 8, 2026), not tier-specific. Costume details are not recorded (GDD-482). When tier images are added, list each file with what it shows and the date.
 

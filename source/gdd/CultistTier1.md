@@ -41,8 +41,8 @@ The vials this tier carries. The list is drawn from `records\tier-vials.csv` (GD
 ![ref:Alchemy pouch](../assets/images/alchemypouch.png)
 ![ref:.38 hammerless](../assets/images/38hammerless.png)
 
-- alchemypouch.png: Alchemy pouch, reference image only. Basis: GDD-472, GDD-698. Source credit: not yet supplied (GDD-699).
-- 38hammerless.png: .38 hammerless, reference image only. Basis: GDD-472. Source credit: not yet supplied (GDD-699).
+- alchemypouch.png: Alchemy pouch, reference image only. Basis: GDD-472, GDD-698. Placeholder, to be replaced with in-game photographs (GDD-704).
+- 38hammerless.png: .38 hammerless, reference image only. Basis: GDD-472. Placeholder, to be replaced with in-game photographs (GDD-704).
 
 The robe image at the top right of the page is a shared placeholder reference (cultistrobe_reference.png, added December 8, 2026), not tier-specific. Costume details are not recorded (GDD-482). When tier images are added, list each file with what it shows and the date.
 

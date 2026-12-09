@@ -38,9 +38,9 @@ The vials this tier carries. The list is drawn from `records\tier-vials.csv` (GD
 ![ref:Dagger](../assets/images/dagger.png)
 ![ref:Sword](../assets/images/sword.png)
 
-- alchemypouch.png: Alchemy pouch, reference image only. Basis: GDD-698. Source credit: not yet supplied (GDD-699).
-- dagger.png: Dagger, reference image only. Basis: GDD-539, GDD-541. Source credit: not yet supplied (GDD-699).
-- sword.png: Sword, reference image only. Basis: GDD-539, GDD-541. Source credit: not yet supplied (GDD-699).
+- alchemypouch.png: Alchemy pouch, reference image only. Basis: GDD-698. Placeholder, to be replaced with in-game photographs (GDD-704).
+- dagger.png: Dagger, reference image only. Basis: GDD-539, GDD-541. Placeholder, to be replaced with in-game photographs (GDD-704).
+- sword.png: Sword, reference image only. Basis: GDD-539, GDD-541. Placeholder, to be replaced with in-game photographs (GDD-704).
 
 The robe image at the top right of the page is a shared placeholder reference (cultistrobe_reference.png, added December 8, 2026), not tier-specific. Costume details are not recorded (GDD-482). When tier images are added, list each file with what it shows and the date.
 
