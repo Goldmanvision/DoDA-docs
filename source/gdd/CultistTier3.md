@@ -1,6 +1,6 @@
 # Cultist Tier 3
 
-![thumb:Cultist robe reference (placeholder, not tier-specific)](../assets/images/cultistrobe_reference.png)
+![thumb:Tier 3 cultist robe, grey](../assets/images/greycultist.png)
 
 Status: WIP. Evidence: owner decisions in the GDD register, cited per row. Nothing here is implemented or verified in Unity, and no Workbench change is approved. Values are broad and relative (GDD-483).
 
@@ -42,7 +42,7 @@ The vials this tier carries. The list is drawn from `records\tier-vials.csv` (GD
 - alchemypouch.png: Alchemy pouch, reference image only. Basis: GDD-698. Placeholder, to be replaced with in-game photographs (GDD-704).
 - dagger.png: Dagger, reference image only. Basis: GDD-493. Placeholder, to be replaced with in-game photographs (GDD-704).
 
-The robe image at the top right of the page is a shared placeholder reference (cultistrobe_reference.png, added December 8, 2026), not tier-specific. Costume details are not recorded (GDD-482). When tier images are added, list each file with what it shows and the date.
+The robe image at the top right of the page is the Tier 3 cultist image (greycultist.png, added December 9, 2026), supplied by the owner. The file name indicates a grey robe. Costume details are not recorded (GDD-482).
 
 ## Open items
 

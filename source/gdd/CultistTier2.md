@@ -1,6 +1,6 @@
 # Cultist Tier 2
 
-![thumb:Cultist robe reference (placeholder, not tier-specific)](../assets/images/cultistrobe_reference.png)
+![thumb:Tier 2 cultist robe, light brown](../assets/images/lightbrowncultist.png)
 
 Status: WIP. Evidence: owner decisions in the GDD register, cited per row. Nothing here is implemented or verified in Unity, and no Workbench change is approved. Values are broad and relative (GDD-483).
 
@@ -24,7 +24,7 @@ Working description: Trained special forces.
 | Tactics | Several Tier 2 cultists in combat use flanking techniques. | GDD-489 |
 | Alerting | Prioritizes killing the player before alerting others. Gunfire alerts cultists within earshot that are not ordered to stand in position. | GDD-490 |
 | Healing | Retreats at low health to drink the healing potions on its belt. | GDD-490 |
-| Alchemy belt | Holds healing potions, and also flashbang and smoke gas vials, in randomized amounts, 0 to 2 vials dropped in total across all types (GDD-702, GDD-703, GDD-706). Only one or two potions are unbroken when it falls. It does not drink the narcotic potions of Tier 1. | GDD-486, GDD-487, GDD-491, GDD-702, GDD-703, GDD-706 |
+| Alchemy belt | Holds healing potions, and also flashbang and smoke gas vials, in randomized amounts, 0 to 2 vials dropped in total across all types (GDD-702, GDD-703, GDD-706). It does not drink the narcotic potions of Tier 1. | GDD-486, GDD-487, GDD-491, GDD-702, GDD-703, GDD-706, GDD-707 |
 | Drops | 9mm ammunition (0 to 15 rounds), 0 to 2 healing potions and .38 ammunition (0 to 3 rounds). | GDD-488 |
 | Grouping | Alone or in groups. The first encounters are with one at a time, and later with fire teams and squads. | GDD-492 |
 
@@ -48,7 +48,7 @@ The vials this tier carries. The list is drawn from `records\tier-vials.csv` (GD
 - 38hammerless.png: .38 hammerless, reference image only. Basis: GDD-484. Placeholder, to be replaced with in-game photographs (GDD-704).
 - berettam92.png: Beretta M92, reference image only. Basis: GDD-484. Placeholder, to be replaced with in-game photographs (GDD-704).
 
-The robe image at the top right of the page is a shared placeholder reference (cultistrobe_reference.png, added December 8, 2026), not tier-specific. Costume details are not recorded (GDD-482). When tier images are added, list each file with what it shows and the date.
+The robe image at the top right of the page is the Tier 2 cultist image (lightbrowncultist.png, added December 9, 2026), supplied by the owner. The file name indicates a light brown robe. Costume details are not recorded (GDD-482).
 
 ## Open items
 

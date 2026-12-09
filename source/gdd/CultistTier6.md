@@ -1,6 +1,6 @@
 # Cultist Tier 6
 
-![thumb:Cultist robe reference (placeholder, not tier-specific)](../assets/images/cultistrobe_reference.png)
+![thumb:Tier 6 cultist robe, blue (shared with Tiers 6 and 7)](../assets/images/bluecultist.png)
 
 Status: WIP. Evidence: owner decisions in the GDD register, cited per row. Nothing here is implemented or verified in Unity, and no Workbench change is approved. Values are broad and relative (GDD-483).
 
@@ -50,7 +50,7 @@ The vials this tier carries. The list is drawn from `records\tier-vials.csv` (GD
 - dagger.png: Dagger, reference image only. Basis: GDD-514, GDD-520. Placeholder, to be replaced with in-game photographs (GDD-704).
 - sword.png: Sword, reference image only. Basis: GDD-514, GDD-520. Placeholder, to be replaced with in-game photographs (GDD-704).
 
-The robe image at the top right of the page is a shared placeholder reference (cultistrobe_reference.png, added December 8, 2026), not tier-specific. Costume details are not recorded (GDD-482). When tier images are added, list each file with what it shows and the date.
+The robe image at the top right of the page is the Tiers 6 and 7 cultist image (bluecultist.png, added December 9, 2026), supplied by the owner. Tiers 6 and 7 share one image. The file name indicates a blue robe. Costume details are not recorded (GDD-482).
 
 ## Open items
 
