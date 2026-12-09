@@ -24,6 +24,7 @@ The vials this tier carries. The list is drawn from `records\tier-vials.csv` (GD
 
 ![ref:Alchemy pouch](../assets/images/alchemypouch.png)
 ![ref:.38 hammerless](../assets/images/38hammerless.png)
+![ref:Dagger](../assets/images/dagger.png)
 
 :::
 :::
@@ -35,6 +36,8 @@ The vials this tier carries. The list is drawn from `records\tier-vials.csv` (GD
 | Weapon | A .38 revolver, used as a ranged attack. | GDD-472 |
 | Melee | A pistol whip and a kick. | GDD-472 |
 | Combat use | Fires at range and closes in to use melee when the target is near. | GDD-475 |
+| Dagger | Carries a dagger, a replica of the daggers carried by the higher-tier cultists. | GDD-718 |
+| Combat preference | A randomized melee / ranged preference flag, a bool. One value stands and fires the .38 at range. The other charges and slashes or stabs with the dagger in melee. When the flag is rolled, the odds, and whether the pistol whip and kick still apply are not recorded. | GDD-718 |
 | Toughness | Weak. Dies in one or two hits. | GDD-474 |
 | Speed | Moves slower than the player. | GDD-476 |
 | Perception | Average. Notices targets at a normal distance, like the player view. | GDD-477 |
@@ -54,6 +57,7 @@ The vials this tier carries. The list is drawn from `records\tier-vials.csv` (GD
 
 - alchemypouch.png: Alchemy pouch, reference image only. Basis: GDD-472, GDD-698. Placeholder, to be replaced with in-game photographs (GDD-704).
 - 38hammerless.png: .38 hammerless, reference image only. Basis: GDD-472. Placeholder, to be replaced with in-game photographs (GDD-704).
+- dagger.png: Dagger, reference image only. Basis: GDD-718. Placeholder, to be replaced with in-game photographs (GDD-704).
 
 The robe image in the Uniform section at the top of the page is the Tier 1 cultist image (darkbrowncultist.png, added December 9, 2026), supplied by the owner. The file name indicates a dark brown robe. Costume details are not recorded (GDD-482).
 
@@ -63,6 +67,8 @@ The robe image in the Uniform section at the top of the page is the Tier 1 culti
 - Whether the pouch bullets have any gameplay effect, and how the zero to three count is chosen.
 - Whether Servitors of the Other Gods names Tier 1 only or the whole conglomerate (GDD-462).
 - Numeric values (GDD-483).
+- How the melee / ranged preference flag (GDD-718) fits with the existing rule that a Tier 1 cultist fires at range and closes in for melee when the target is near (GDD-475), when the flag is rolled, and the odds of each value.
+- Whether the Tier 1 replica dagger can be dropped or picked up. The Drops row lists only .38 rounds (GDD-473).
 
 ## Navigation
 

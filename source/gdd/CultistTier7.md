@@ -46,7 +46,7 @@ The vials this tier carries. The list is drawn from `records\tier-vials.csv` (GD
 | Toughness | Takes a lot of damage. How that is achieved, including hit count, headshot count and other protection, is undecided. | GDD-534 |
 | Headshots | Same damage as a body shot. No bonus and no instant kill. | GDD-545 |
 | Drops | The sword, shield and dagger only. | GDD-535, GDD-542 |
-| Spells | Fire and lightning attacks bound to its pact weapons, the sword and dagger. Which weapon carries which element is not recorded. | GDD-716 |
+| Spells | Fire and lightning attacks bound to its pact weapons, the sword and dagger. Which weapon carries which element is not recorded. It also casts necrotic gas, forcefield and leech life. Leech life works only on a living human or creature and ignores allies. | GDD-716, GDD-718, GDD-719 |
 
 ## Spell properties
 
@@ -56,7 +56,8 @@ Placeholder values in relative terms, shown for every spell this tier can cast. 
 
 ## Design notes
 
-- No additional owner notes are recorded yet.
+- Tier 7 is a hybrid of Tiers 3a, 3b and 6. It casts the spells of both Tier 3 subclasses and keeps the Tier 6 melee kit (GDD-718).
+- The owner may recolor the Tier 7 uniform to purple or yellow. This is under consideration and not decided. The page shows the shared blue Tiers 6 and 7 robe until a new image is supplied (GDD-718).
 
 ## Image notes
 
@@ -65,6 +66,9 @@ Placeholder values in relative terms, shown for every spell this tier can cast. 
 - sword.png: Sword, reference image only. Basis: GDD-539, GDD-541. Placeholder, to be replaced with in-game photographs (GDD-704).
 - fire.png: Fire spell icon placeholder, supplied by the owner (GDD-716).
 - lightning.png: Lightning spell icon placeholder, supplied by the owner (GDD-716).
+- necroticgas.png: Necrotic gas spell icon placeholder, supplied by the owner (GDD-716, GDD-718).
+- forcefield.png: Forcefield spell icon placeholder, supplied by the owner (GDD-717, GDD-718).
+- leechlife.png: Leech life spell icon placeholder, supplied by the owner (GDD-716, GDD-718).
 
 The robe image in the Uniform section at the top of the page is the Tiers 6 and 7 cultist image (bluecultist.png, added December 9, 2026), supplied by the owner. Tiers 6 and 7 share one image. The file name indicates a blue robe. Costume details are not recorded (GDD-482).
 
@@ -74,6 +78,8 @@ The robe image in the Uniform section at the top of the page is the Tiers 6 and 
 - How Tier 7 toughness is achieved (GDD-534).
 - Mana values and how Tier 7 swaps between melee and projectile magic (GDD-530).
 - Whether the Tier 7 belt shows empty or broken vials, and whether the player can hit them (GDD-698, GDD-702).
+- How much health Tier 7 leech life takes, its limits, and how a cultist chooses a target. It works only on a living human or creature, and allies are not excluded (GDD-719).
+- Whether the Tier 7 uniform is recolored purple or yellow. It would need a new image of its own (GDD-718).
 
 ## Navigation
 

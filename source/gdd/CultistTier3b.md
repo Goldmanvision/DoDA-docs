@@ -38,7 +38,7 @@ The vials this tier carries. The list is drawn from `records\tier-vials.csv` (GD
 | --- | --- | --- |
 | Class | Cultist necromancer, Tier 3b. | GDD-711 |
 | Raising the dead | Raises the dead. What it raises, how many and under what limits are not recorded. | GDD-711 |
-| Health leech | Leeches health. From whom, how much and how it works are not recorded. | GDD-711 |
+| Health leech | Leeches health from another living human or creature within range, taking it from any NPC or player with no regard for allies. When near death it leeches from anything alive within range. How much is leeched and the other limits are not recorded. | GDD-711, GDD-719, GDD-720 |
 | Robes | A black robe (blackcultist.png) under a yellow cloak (yellowcultist.png). | GDD-711 |
 | Alchemy belt | Cosmetic and lore only, like Tier 1. The vials hold narcotic elixirs, and it carries no gameplay vials. | GDD-715 |
 | Weapons | A dagger of eldritch metal, the metal the Mi-go mine from Earth, used as a magical melee weapon and conduit. No firearms. | GDD-493, GDD-498 |
@@ -46,11 +46,12 @@ The vials this tier carries. The list is drawn from `records\tier-vials.csv` (GD
 | Melee | A dagger slash, only when the player is within melee range. | GDD-498 |
 | Positioning | Keeps its distance and stands in place while firing. | GDD-498 |
 | Movement | Can levitate. While levitating it oscillates, moves in vertical circles and slides left and right between volleys. | GDD-494, GDD-498 |
-| Behavior | Does not hide, retreat or heal. When aware of the player it actively hunts the player. | GDD-494 |
+| Behavior | Does not hide or retreat, and does not heal with health vials. It can heal through leech life. When aware of the player it actively hunts the player. | GDD-494, GDD-719 |
 | Toughness | Difficult to kill and takes many shots. A headshot deals noticeably higher damage than a body shot but does not kill instantly, for both the levitating and walking versions. | GDD-494, GDD-543 |
 | Grouping | Alone or in groups. They do not coordinate attacks, and all relentlessly hunt the player when alerted. | GDD-497 |
 | Drops | None. A defeated cultist explodes into clouds of dark magical energy and splashes of black ichor. | GDD-496 |
-| Spells | Raise dead, leech life, necrotic gas (area of effect), psychic damage, forcefield and telekinesis (launches throwable objects on the level or map). The spell properties are provisional placeholders (GDD-717). | GDD-716 |
+| Spells | Raise dead, leech life, necrotic gas (area of effect), psychic damage and telekinesis (launches throwable objects on the level or map). It has no forcefield. The spell properties are provisional placeholders (GDD-717). | GDD-716, GDD-720 |
+| Near death | Tanks damage and leeches life from anything alive within range when near death. | GDD-719, GDD-720 |
 
 The rows from Weapons to Drops were recorded for Tier 3 before the split. Which of them apply to this sub-class, to the other, or to both is not decided.
 
@@ -63,6 +64,7 @@ Placeholder values in relative terms, shown for every spell this tier can cast. 
 ## Design notes
 
 - Tier 3 has an alchemy belt like Tier 1: cosmetic and lore only, with narcotic elixirs and no gameplay vials (GDD-715). This replaces the earlier decision that Tier 3 has no belt (GDD-711, GDD-712).
+- When near death, the necromancer tanks damage and leeches life from anything alive within range, including allies (GDD-719, GDD-720). It no longer casts forcefield.
 
 ## Image notes
 
@@ -74,14 +76,13 @@ Placeholder values in relative terms, shown for every spell this tier can cast. 
 - necroticgas.png: Necrotic gas (area of effect) spell icon placeholder, supplied by the owner (GDD-716).
 - psychicdamage.png: Psychic damage spell icon placeholder, supplied by the owner (GDD-716).
 - telekinesis.png: Telekinesis spell icon placeholder, supplied by the owner (GDD-716).
-- forcefield.png: Forcefield spell icon placeholder, supplied by the owner (GDD-717).
 
 Both uniform images are in the Uniform section at the top of the page, with the robe on the left and the cloak on the right. Costume details are not recorded (GDD-482). Added December 9, 2026.
 
 ## Open items
 
 - What the necromancer raises, how many, and whether raised dead drop anything.
-- How health leeching works. The shared Behavior row says Tier 3 does not heal (GDD-494), which needs reconciling with the leech.
+- How much health the necromancer leech takes, its limits, the near-death threshold and range, how much damage it tanks, whether it uses the leech life spell, and how it picks targets. Leech works only on a living human or creature (GDD-719, GDD-720).
 - Whether the Tier 3 belt has a pouch, and what it holds.
 - Which of the shared rows above apply to 3a, to 3b or to both, and whether the levitating and walking versions map to the two sub-classes (GDD-495).
 - Numeric values (GDD-483).
