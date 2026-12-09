@@ -165,20 +165,12 @@
         "parent":  "cultist-enemy-classes"
     },
     {
-        "id":  "cultist-tier-3",
-        "title":  "Cultist Tier 3",
-        "source":  "source/gdd/CultistTier3.md",
-        "output":  "pages/CultistTier3.html",
-        "type":  "markdown",
-        "parent":  "cultist-enemy-classes"
-    },
-    {
         "id":  "cultist-tier-3a",
         "title":  "Cultist Tier 3a: Magician",
         "source":  "source/gdd/CultistTier3a.md",
         "output":  "pages/CultistTier3a.html",
         "type":  "markdown",
-        "parent":  "cultist-tier-3"
+        "parent":  "cultist-enemy-classes"
     },
     {
         "id":  "cultist-tier-3b",
@@ -186,7 +178,7 @@
         "source":  "source/gdd/CultistTier3b.md",
         "output":  "pages/CultistTier3b.html",
         "type":  "markdown",
-        "parent":  "cultist-tier-3"
+        "parent":  "cultist-enemy-classes"
     },
     {
         "id":  "cultist-tier-4",

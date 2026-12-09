@@ -87,7 +87,7 @@ Both fields are blank together or set together. A blank pair means no vial rule.
 | --- | --- | --- |
 | [Tier 1](CultistTier1.html) | 0 to 0 | None |
 | [Tier 2](CultistTier2.html) | 0 to 2 | health-potion, flashbang, smoke-gas |
-| [Tier 3](CultistTier3.html) | Blank | Not covered (GDD-707) |
+| [Tier 3a](CultistTier3a.html) and [Tier 3b](CultistTier3b.html) | Blank | Not covered (GDD-707) |
 | [Tier 4](CultistTier4.html), [Tier 5](CultistTier5.html), [Tier 6](CultistTier6.html) | 0 to 2 | All five types |
 | [Tier 7](CultistTier7.html) | Blank | Not covered (GDD-707) |
 

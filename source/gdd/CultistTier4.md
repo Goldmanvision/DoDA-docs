@@ -59,6 +59,6 @@ The robe image in the Uniform section at the top of the page is the Tier 4 culti
 
 ## Navigation
 
-- Previous tier: [Cultist Tier 3](CultistTier3.html)
+- Previous tier: [Cultist Tier 3a: Magician](CultistTier3a.html) and [Cultist Tier 3b: Necromancer](CultistTier3b.html)
 - Next tier: [Cultist Tier 5](CultistTier5.html)
 - [Cultist Enemy Classes](CultistEnemyClasses.html)

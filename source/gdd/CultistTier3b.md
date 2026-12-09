@@ -2,7 +2,7 @@
 
 Status: WIP. Evidence: owner decisions in the GDD register, cited per row. Nothing here is implemented or verified in Unity, and no Workbench change is approved. Values are broad and relative (GDD-483).
 
-Part of [Cultist Tier 3](CultistTier3.html) and [Cultist Enemy Classes](CultistEnemyClasses.html). The shared Tier 3 attributes, drops and headshot rule are on those pages.
+Part of [Cultist Enemy Classes](CultistEnemyClasses.html), together with [Cultist Tier 3a: Magician](CultistTier3a.html). Shared drops, ammunition and headshot rules are on the Cultist Enemy Classes page.
 
 Working description: cultist necromancer. Raises the dead and leeches health (GDD-711).
 
@@ -10,8 +10,20 @@ Working description: cultist necromancer. Raises the dead and leeches health (GD
 ::: tier-uniform
 ## Uniform
 
-![ref:Tier 3b cultist necromancer, yellow cloak](../assets/images/yellowcultist.png)
 ![ref:Tier 3b cultist necromancer, black robe](../assets/images/blackcultist.png)
+![ref:Tier 3b cultist necromancer, yellow cloak](../assets/images/yellowcultist.png)
+
+:::
+::: tier-gear
+## Alchemy vials
+
+The vials this tier carries. The list is drawn from `records\tier-vials.csv` (GDD-702) and the colors from `records\vial-roles.csv` (GDD-700), so a change there updates this page. Reference images only.
+
+![ref:](@tiervials:3)
+
+## Weapons and equipment
+
+![ref:Dagger](../assets/images/dagger.png)
 
 :::
 :::
@@ -24,27 +36,42 @@ Working description: cultist necromancer. Raises the dead and leeches health (GD
 | Raising the dead | Raises the dead. What it raises, how many and under what limits are not recorded. | GDD-711 |
 | Health leech | Leeches health. From whom, how much and how it works are not recorded. | GDD-711 |
 | Robes | A black robe (blackcultist.png) under a yellow cloak (yellowcultist.png). | GDD-711 |
-| Alchemy | Does not use or interact with alchemy vials. It has no alchemy belt and carries no vials. | GDD-711 |
-| Other attributes | Weapons, movement, toughness, grouping and drops are recorded on [Cultist Tier 3](CultistTier3.html). Which of them apply to this sub-class is not decided. | GDD-493 to GDD-498 |
+| Alchemy belt | Cosmetic and lore only, like Tier 1. The vials hold narcotic elixirs, and it carries no gameplay vials. | GDD-715 |
+| Weapons | A dagger of eldritch metal, the metal the Mi-go mine from Earth, used as a magical melee weapon and conduit. No firearms. | GDD-493, GDD-498 |
+| Ranged attack | Single-target and area-of-effect spells, fired in volleys. | GDD-493, GDD-498 |
+| Melee | A dagger slash, only when the player is within melee range. | GDD-498 |
+| Positioning | Keeps its distance and stands in place while firing. | GDD-498 |
+| Movement | Can levitate. While levitating it oscillates, moves in vertical circles and slides left and right between volleys. | GDD-494, GDD-498 |
+| Behavior | Does not hide, retreat or heal. When aware of the player it actively hunts the player. | GDD-494 |
+| Toughness | Difficult to kill and takes many shots. A headshot deals noticeably higher damage than a body shot but does not kill instantly, for both the levitating and walking versions. | GDD-494, GDD-543 |
+| Grouping | Alone or in groups. They do not coordinate attacks, and all relentlessly hunt the player when alerted. | GDD-497 |
+| Drops | None. A defeated cultist explodes into clouds of dark magical energy and splashes of black ichor. | GDD-496 |
+
+The rows from Weapons to Drops were recorded for Tier 3 before the split. Which of them apply to this sub-class, to the other, or to both is not decided.
+
+## Design notes
+
+- Tier 3 has an alchemy belt like Tier 1: cosmetic and lore only, with narcotic elixirs and no gameplay vials (GDD-715). This replaces the earlier decision that Tier 3 has no belt (GDD-711, GDD-712).
 
 ## Image notes
 
+- dagger.png: Dagger, reference image only. Basis: GDD-493. Placeholder, to be replaced with in-game photographs (GDD-704).
 - blackcultist.png: the black robe worn under the cloak. Supplied by the owner. The file name indicates the colour.
 - yellowcultist.png: the yellow cloak worn over the robe. Supplied by the owner. The file name indicates the colour.
 
-Both images are in the Uniform section at the top of the page, with the robe on the left and the cloak on the right. Costume details are not recorded (GDD-482). Added December 9, 2026.
+Both uniform images are in the Uniform section at the top of the page, with the robe on the left and the cloak on the right. Costume details are not recorded (GDD-482). Added December 9, 2026.
 
 ## Open items
 
 - What the necromancer raises, how many, and whether raised dead drop anything.
-- How health leeching works. The shared Tier 3 page says Tier 3 does not heal (GDD-494), which needs reconciling with the leech.
-- Whether necromancers levitate, walk or both (GDD-495).
+- How health leeching works. The shared Behavior row says Tier 3 does not heal (GDD-494), which needs reconciling with the leech.
+- Whether the Tier 3 belt has a pouch, and what it holds.
+- Which of the shared rows above apply to 3a, to 3b or to both, and whether the levitating and walking versions map to the two sub-classes (GDD-495).
 - Numeric values (GDD-483).
 
 ## Navigation
 
-- Parent: [Cultist Tier 3](CultistTier3.html)
-- Sibling: [Cultist Tier 3a: Magician](CultistTier3a.html)
 - Previous tier: [Cultist Tier 2: Ranger](CultistTier2.html)
+- Sibling: [Cultist Tier 3a: Magician](CultistTier3a.html)
 - Next tier: [Cultist Tier 4: Assassin](CultistTier4.html)
 - [Cultist Enemy Classes](CultistEnemyClasses.html)
