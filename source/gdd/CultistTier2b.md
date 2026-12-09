@@ -16,7 +16,7 @@ Working description: A Tier 2 variant that dual-wields two Beretta M92 pistols (
 ::: tier-gear
 ## Alchemy vials
 
-The vials this tier carries. The list is drawn from `records\tier-vials.csv` (GDD-702) and the colors from `records\vial-roles.csv` (GDD-700), so a change there updates this page. Reference images only. Tier 2b carries the same vials as Tier 2a (GDD-722).
+Tier 2b carries the same vials as Tier 2a (GDD-722).
 
 ![ref:](@tiervials:2)
 

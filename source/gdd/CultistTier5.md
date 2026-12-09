@@ -16,7 +16,7 @@ Working description: Shield bearers.
 ::: tier-gear
 ## Alchemy vials
 
-The vials this tier carries. The list is drawn from `records\tier-vials.csv` (GDD-702) and the colors from `records\vial-roles.csv` (GDD-700), so a change there updates this page. Reference images only. Each drop holds 0 to 2 vials in total across all types (GDD-706).
+Each drop holds 0 to 2 vials in total across all types (GDD-706).
 
 ![ref:](@tiervials:5)
 

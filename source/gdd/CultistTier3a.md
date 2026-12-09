@@ -17,7 +17,7 @@ Working description: cultist magician. Elemental magic (GDD-711).
 ::: tier-gear
 ## Alchemy vials
 
-The vials this tier carries. The list is drawn from `records\tier-vials.csv` (GDD-702) and the colors from `records\vial-roles.csv` (GDD-700), so a change there updates this page. Reference images only.
+
 
 ![ref:](@tiervials:3)
 

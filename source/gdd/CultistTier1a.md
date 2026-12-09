@@ -16,7 +16,7 @@ Working description: A Tier 1 variant with a dagger and no pistol (GDD-722).
 ::: tier-gear
 ## Alchemy vials
 
-The vials this tier carries. The list is drawn from `records\tier-vials.csv` (GDD-702) and the colors from `records\vial-roles.csv` (GDD-700), so a change there updates this page. Reference images only.
+
 
 ![ref:](@tiervials:1)
 
