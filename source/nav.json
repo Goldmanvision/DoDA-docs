@@ -149,8 +149,16 @@
     { "id": "hostiles-missions", "title": "Hostiles and Missions", "source": "source/gdd/HostilesAndMissions.md", "output": "pages/HostilesAndMissions.html", "type": "markdown", "parent": "systems-and-rules" },
     { "id": "cultist-enemy-classes", "title": "Cultist Enemy Classes", "source": "source/gdd/CultistEnemyClasses.md", "output": "pages/CultistEnemyClasses.html", "type": "markdown", "parent": "hostiles-missions" },
     {
+        "id":  "cultist-tier-1a",
+        "title":  "Cultist Tier 1a",
+        "source":  "source/gdd/CultistTier1a.md",
+        "output":  "pages/CultistTier1a.html",
+        "type":  "markdown",
+        "parent":  "cultist-enemy-classes"
+    },
+    {
         "id":  "cultist-tier-1",
-        "title":  "Cultist Tier 1: Servitor",
+        "title":  "Cultist Tier 1b: Servitor",
         "source":  "source/gdd/CultistTier1.md",
         "output":  "pages/CultistTier1.html",
         "type":  "markdown",

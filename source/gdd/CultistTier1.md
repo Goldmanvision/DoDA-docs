@@ -1,4 +1,4 @@
-# Cultist Tier 1: Servitor
+# Cultist Tier 1b: Servitor
 
 Status: WIP. Evidence: owner decisions in the GDD register, cited per row. Nothing here is implemented or verified in Unity, and no Workbench change is approved. Values are broad and relative (GDD-483).
 
@@ -52,6 +52,7 @@ The vials this tier carries. The list is drawn from `records\tier-vials.csv` (GD
 ## Design notes
 
 - Costuming is already handled. The accessory purchases are due in January 2027 (GDD-482).
+- Tier 1 is split into Tier 1a, a variant with a dagger and no pistol, and Tier 1b, this page, with the .38 revolver, dagger and alchemy belt (GDD-722). The attributes below describe Tier 1b.
 
 ## Image notes
 
@@ -69,9 +70,11 @@ The robe image in the Uniform section at the top of the page is the Tier 1 culti
 - Numeric values (GDD-483).
 - How the melee / ranged preference flag (GDD-718) fits with the existing rule that a Tier 1 cultist fires at range and closes in for melee when the target is near (GDD-475), when the flag is rolled, and the odds of each value.
 - Whether the Tier 1 replica dagger can be dropped or picked up. The Drops row lists only .38 rounds (GDD-473).
+- How the melee / ranged preference flag (GDD-718) relates to the Tier 1a and Tier 1b split, since Tier 1a has no pistol (GDD-722).
 
 ## Navigation
 
 - Previous tier: none
 - Next tier: [Cultist Tier 2a: Ranger](CultistTier2.html) and [Cultist Tier 2b](CultistTier2b.html)
+- Variant: [Cultist Tier 1a](CultistTier1a.html)
 - [Cultist Enemy Classes](CultistEnemyClasses.html)
