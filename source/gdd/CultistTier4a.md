@@ -24,6 +24,7 @@ The vials this tier carries. The list is drawn from `records\tier-vials.csv` (GD
 
 ![ref:Alchemy pouch](../assets/images/alchemypouch.png)
 ![ref:Dagger](../assets/images/dagger.png)
+![ref:Sword](../assets/images/sword.png)
 
 :::
 :::
@@ -50,11 +51,12 @@ The vials this tier carries. The list is drawn from `records\tier-vials.csv` (GD
 - blackcultist.png: the Tier 4 robe image (GDD-710). Tier 4a shares it with Tier 4b (GDD-727).
 - alchemypouch.png: Alchemy pouch, reference image only. Basis: GDD-499, GDD-698. Placeholder, to be replaced with in-game photographs (GDD-704).
 - dagger.png: Dagger, reference image only. Basis: GDD-499. Placeholder, to be replaced with in-game photographs (GDD-704).
+- sword.png: Sword, reference image only. Basis: GDD-727, GDD-728, GDD-729.
 
 ## Open items
 
 - Numeric values (GDD-483).
-- The sword: its type and its attacks. No sword image exists yet.
+- The sword: its type and its attacks.
 - How Tier 4a closes the distance and fights without a pistol, and how the melee / ranged preference flag (GDD-718) applies to it.
 - Drops and ammunition. Tier 4b drops 20 rounds of 9mm ammunition (GDD-501) and has 4 magazines of starting ammunition (GDD-629). Tier 4a has no pistol.
 
