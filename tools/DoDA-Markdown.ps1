@@ -24,6 +24,21 @@ function Convert-InlineCore([string]$Text, $Store) {
         param($m, $s)
         '<code>' + (Escape-Html $m.Groups[1].Value) + '</code>'
     }
+    $t = Protect-Matches $t '!\[([^\]]*)\]\(([^)\s]+)\)' $Store {
+        param($m, $s)
+        $raw = $m.Groups[1].Value
+        $kind = ''
+        if ($raw -match '^(thumb|ref):') { $kind = $Matches[1]; $raw = $raw.Substring($kind.Length + 1).Trim() }
+        $alt = Escape-Html $raw
+        $src = $m.Groups[2].Value
+        if ($src -match '^\s*(javascript|data|vbscript):') { $alt }
+        else {
+            $cls = 'doc-img'
+            if ($kind -ne '') { $cls = 'doc-img doc-' + $kind }
+            $tag = '<img class="' + $cls + '" src="' + (Escape-Html $src) + '" alt="' + $alt + '">'
+            if ($kind -ne '') { '<a class="doc-' + $kind + '-link" href="' + (Escape-Html $src) + '">' + $tag + '</a>' } else { $tag }
+        }
+    }
     $t = Protect-Matches $t '\[([^\]]+)\]\(([^)\s]+)\)' $Store {
         param($m, $s)
         $label = Convert-InlineCore $m.Groups[1].Value $s
@@ -109,7 +124,7 @@ function Convert-Markdown([string]$Markdown) {
             & $flush
             $level = $Matches[1].Length
             $raw = $Matches[2]
-            $plain = ($raw -replace '\[([^\]]+)\]\([^)]*\)', '$1') -replace '[`*]', ''
+            $plain = ($raw -replace '!?\[([^\]]*)\]\([^)]*\)', '$1') -replace '[`*]', ''
             $id = Get-Slug $plain $used
             $out.Add('<h' + $level + ' id="' + $id + '">' + (Convert-Inline $raw) + '</h' + $level + '>')
             if ($level -eq 1 -and -not $title) { $title = $plain }

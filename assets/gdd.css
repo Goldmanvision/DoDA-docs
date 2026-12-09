@@ -5,3 +5,17 @@
 #gdd-search-results a { display: block; padding: 3px 8px; color: inherit; text-decoration: none; }
 #gdd-search-results a.on, #gdd-search-results a:hover { outline: 1px solid currentColor; }
 #gdd-search-results .gdd-sec { opacity: .7; font-size: .85em; margin-left: .5em; }
+
+/* Inline images from Markdown ![alt](src) */
+img.doc-img { display: block; max-width: 100%; max-height: 480px; width: auto; height: auto; margin: 0.75em 0; }
+
+/* Floated thumbnail: ![thumb:alt](src) */
+img.doc-img.doc-thumb { float: right; display: block; max-width: 200px; max-height: 300px; width: auto; height: auto; margin: 0 0 0.75em 1.25em; outline: 1px solid rgba(120, 255, 170, 0.35); }
+a.doc-thumb-link { border: 0; text-decoration: none; }
+p:has(> a.doc-thumb-link) { margin: 0; }
+h2, h3 { clear: right; }
+@media (max-width: 600px) { img.doc-img.doc-thumb { float: none; margin: 0.5em 0; } }
+
+/* Inline reference images: ![ref:alt](src) */
+img.doc-img.doc-ref { display: inline-block; max-height: 160px; max-width: 220px; width: auto; height: auto; margin: 0.25em 0.75em 0.25em 0; vertical-align: top; outline: 1px solid rgba(120, 255, 170, 0.35); }
+a.doc-ref-link { border: 0; text-decoration: none; }

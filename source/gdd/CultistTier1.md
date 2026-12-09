@@ -1,5 +1,7 @@
 # Cultist Tier 1
 
+![thumb:Cultist robe reference (placeholder, not tier-specific)](../assets/images/cultistrobe_reference.png)
+
 Status: WIP. Evidence: owner decisions in the GDD register, cited per row. Nothing here is implemented or verified in Unity, and no Workbench change is approved. Values are broad and relative (GDD-483).
 
 Part of [Cultist Enemy Classes](CultistEnemyClasses.html). Shared drops, ammunition and headshot rules are on that page.
@@ -28,9 +30,15 @@ Working description: Servitors of the cult (working title, GDD-461).
 
 - Costuming is already handled. The accessory purchases are due in January 2027 (GDD-482).
 
-## Reference images
+## Reference Images
 
-No reference images are recorded for this tier yet. When images are added, list each file with what it shows and the date.
+![ref:Alchemy belt pouch (reference)](../assets/images/alchemypouch.png)
+![ref:.38 revolver (reference)](../assets/images/38hammerless.png)
+
+- alchemypouch.png: Alchemy belt pouch, reference image only. Basis: GDD-472, GDD-698. Source credit: not yet supplied (GDD-699).
+- 38hammerless.png: .38 revolver, reference image only. Basis: GDD-472. Source credit: not yet supplied (GDD-699).
+
+The robe image at the top right of the page is a shared placeholder reference (cultistrobe_reference.png, added December 8, 2026), not tier-specific. Costume details are not recorded (GDD-482). When tier images are added, list each file with what it shows and the date.
 
 ## Open items
 

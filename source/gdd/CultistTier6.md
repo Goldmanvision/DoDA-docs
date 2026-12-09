@@ -1,5 +1,7 @@
 # Cultist Tier 6
 
+![thumb:Cultist robe reference (placeholder, not tier-specific)](../assets/images/cultistrobe_reference.png)
+
 Status: WIP. Evidence: owner decisions in the GDD register, cited per row. Nothing here is implemented or verified in Unity, and no Workbench change is approved. Values are broad and relative (GDD-483).
 
 Part of [Cultist Enemy Classes](CultistEnemyClasses.html). Shared drops, ammunition and headshot rules are on that page.
@@ -12,6 +14,7 @@ Working description: Armored special enemies.
 | --- | --- | --- |
 | Identity | A special enemy and the second-to-last cultist tier. It behaves like Tier 3 but wields no magic. | GDD-519 |
 | Equipment | A Kevlar vest, and a shield strapped to the left arm. A dagger and a sword on its back. A Beretta M92 in a hip holster. | GDD-514, GDD-520 |
+| Alchemy belt | Holds the potion and grenade it drops (inferred from its drops). | GDD-698 |
 | Draw | In combat it draws the sword with the right hand and the pistol with the left hand. | GDD-520 |
 | Dagger | Used only if it is disarmed of the sword and the Beretta M92. | GDD-540 |
 | Combat style | Randomized and unpredictable. Some close in for melee, some concentrate volleys of 9mm fire, some mix melee and ranged, and some charge with sword and shield. | GDD-522 |
@@ -25,9 +28,21 @@ Working description: Armored special enemies.
 
 - Every tier is photographed with and without body armor in case the owner changes the mapping (GDD-560).
 
-## Reference images
+## Reference Images
 
-No reference images are recorded for this tier yet. When images are added, list each file with what it shows and the date.
+![ref:Alchemy belt pouch (reference)](../assets/images/alchemypouch.png)
+![ref:Beretta M92 (reference)](../assets/images/berettam92.png)
+![ref:Shield (reference)](../assets/images/shield.png)
+![ref:Dagger (reference)](../assets/images/dagger.png)
+![ref:Sword (reference)](../assets/images/sword.png)
+
+- alchemypouch.png: Alchemy belt pouch, reference image only. Basis: GDD-698. Source credit: not yet supplied (GDD-699).
+- berettam92.png: Beretta M92, reference image only. Basis: GDD-514, GDD-520. Source credit: not yet supplied (GDD-699).
+- shield.png: Shield, reference image only. Basis: GDD-514, GDD-520. Source credit: not yet supplied (GDD-699).
+- dagger.png: Dagger, reference image only. Basis: GDD-514, GDD-520. Source credit: not yet supplied (GDD-699).
+- sword.png: Sword, reference image only. Basis: GDD-514, GDD-520. Source credit: not yet supplied (GDD-699).
+
+The robe image at the top right of the page is a shared placeholder reference (cultistrobe_reference.png, added December 8, 2026), not tier-specific. Costume details are not recorded (GDD-482). When tier images are added, list each file with what it shows and the date.
 
 ## Open items
 

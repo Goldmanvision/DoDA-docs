@@ -1,5 +1,7 @@
 # Cultist Tier 2
 
+![thumb:Cultist robe reference (placeholder, not tier-specific)](../assets/images/cultistrobe_reference.png)
+
 Status: WIP. Evidence: owner decisions in the GDD register, cited per row. Nothing here is implemented or verified in Unity, and no Workbench change is approved. Values are broad and relative (GDD-483).
 
 Part of [Cultist Enemy Classes](CultistEnemyClasses.html). Shared drops, ammunition and headshot rules are on that page.
@@ -30,9 +32,17 @@ Working description: Trained special forces.
 
 - No additional owner notes are recorded yet.
 
-## Reference images
+## Reference Images
 
-No reference images are recorded for this tier yet. When images are added, list each file with what it shows and the date.
+![ref:Alchemy belt pouch (reference)](../assets/images/alchemypouch.png)
+![ref:.38 revolver (reference)](../assets/images/38hammerless.png)
+![ref:Beretta M92 (reference)](../assets/images/berettam92.png)
+
+- alchemypouch.png: Alchemy belt pouch, reference image only. Basis: GDD-486, GDD-698. Source credit: not yet supplied (GDD-699).
+- 38hammerless.png: .38 revolver, reference image only. Basis: GDD-484. Source credit: not yet supplied (GDD-699).
+- berettam92.png: Beretta M92, reference image only. Basis: GDD-484. Source credit: not yet supplied (GDD-699).
+
+The robe image at the top right of the page is a shared placeholder reference (cultistrobe_reference.png, added December 8, 2026), not tier-specific. Costume details are not recorded (GDD-482). When tier images are added, list each file with what it shows and the date.
 
 ## Open items
 
