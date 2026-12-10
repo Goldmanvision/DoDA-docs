@@ -46,11 +46,11 @@ Working description: Undead boss-level warlocks.
 | Toughness | Takes a lot of damage. How that is achieved, including hit count, headshot count and other protection, is undecided. | GDD-534 |
 | Headshots | Same damage as a body shot. No bonus and no instant kill. | GDD-545 |
 | Drops | The sword, shield and dagger only. | GDD-535, GDD-542 |
-| Spells | Fire and lightning attacks bound to its pact weapons, the sword and dagger. Which weapon carries which element is not recorded. It also casts necrotic gas, forcefield and leech life. Leech life works only on a living human or creature and ignores allies. | GDD-716, GDD-718, GDD-719 |
+| Spells | Fire and lightning attacks cast through its bladed weapons, the sword and dagger, which act as conduits. The melee attacks launch short-range magic projectiles, and which attacks launch which element is set after photography. It also casts necrotic gas, forcefield and leech life. Leech life works only on a living human or creature and ignores allies. | GDD-716, GDD-718, GDD-719, GDD-740 |
 
 ## Spell properties
 
-Placeholder values in relative terms, shown for every spell this tier can cast. They are provisional, and the final values are tweakable values set in Unity (GDD-483, GDD-703, GDD-717). Drop-off is how much a spell weakens with range. Mana cost is what the player pays to cast the spell.
+Placeholder values in relative terms, shown for every spell this tier can cast. They are provisional, and the final values are tweakable values set in Unity (GDD-483, GDD-703, GDD-717). Drop-off means projectile drop: how far the path of a spell falls as it travels, set by its weight and velocity (GDD-740). Mana cost is what the player pays to cast the spell. Spells have no cooldowns, so the Cooldown column is superseded (GDD-740).
 
 @spelltable:7
 
