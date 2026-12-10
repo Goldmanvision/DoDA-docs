@@ -40,7 +40,7 @@ Working description: Undead boss-level warlocks.
 | Identity | A rarer, late-game variant of Tier 6 that uses magical attacks. A boss-level enemy and the most dangerous and difficult to kill of the cultist tiers. | GDD-530, GDD-531, GDD-534 |
 | Status | All Tier 7 cultists are undead. | GDD-532 |
 | Loadout | Discards the Beretta M92, the shield and the body armor. It dual-wields the sword and dagger and uses magical attacks. No firearms. | GDD-539, GDD-541 |
-| Alchemy belt | Worn but not used. The vials are cosmetic narcotic elixirs, and it carries no gameplay vials. | GDD-698, GDD-702, GDD-737 |
+| Alchemy belt | Cosmetic and lore only, like Tiers 1 and 3. The vials hold narcotic elixirs, and it carries no gameplay vials. | GDD-698, GDD-702, GDD-737, GDD-739 |
 | Discarded gear | The discarded Beretta M92 and body armor are props, not pickups. | GDD-542 |
 | Magic | Limited mana for casting, unlike Tier 3. It swaps between melee and projectile magic attacks. | GDD-530 |
 | Toughness | Takes a lot of damage. How that is achieved, including hit count, headshot count and other protection, is undecided. | GDD-534 |
