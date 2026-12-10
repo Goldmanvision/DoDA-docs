@@ -111,20 +111,53 @@ function New-TierSpellsHtml([string]$Tier) {
 }
 
 function New-TierSpellTableHtml([string]$Tier) {
+    # DoDA patch: spelltable 2 (GDD-741)
     $reg = Get-SpellRegisters
     $mine = @($reg.tier | Where-Object { ([string]$_.Tier).Trim() -eq $Tier })
     if ($mine.Count -eq 0) { return '<p>Tier ' + (Escape-Html $Tier) + ': spell properties not recorded.</p>' }
-    $heads = @('Spell', 'Damage', 'Range', 'Cooldown', 'Drop-off', 'Mana cost (player)', 'Record')
-    $ths = ($heads | ForEach-Object { '<th>' + (Escape-Html $_) + '</th>' }) -join ''
+    $defs = @(
+        @{ H = 'Spell'; F = ''; O = $false },
+        @{ H = 'Delivery'; F = 'Delivery'; O = $false },
+        @{ H = 'Effect'; F = 'Effect'; O = $false },
+        @{ H = 'Damage type'; F = 'DamageType'; O = $false },
+        @{ H = 'Damage'; F = 'Damage'; O = $false },
+        @{ H = 'Range'; F = 'Range'; O = $false },
+        @{ H = 'Projectile drop'; F = 'DropOff'; O = $false },
+        @{ H = 'Projectile speed'; F = 'ProjectileSpeed'; O = $true },
+        @{ H = 'Area radius'; F = 'AreaRadius'; O = $true },
+        @{ H = 'Effect duration'; F = 'EffectDuration'; O = $true },
+        @{ H = 'Explosive impulse'; F = 'ExplosiveImpulse'; O = $true },
+        @{ H = 'Animation time'; F = 'AnimationTime'; O = $true },
+        @{ H = 'Mana per cast'; F = 'ManaPerCast'; O = $true },
+        @{ H = 'Mana per second'; F = 'ManaPerSecond'; O = $true },
+        @{ H = 'Mana cost (player)'; F = 'ManaCost'; O = $false },
+        @{ H = 'Record'; F = 'Record'; O = $false }
+    )
+    $sps = New-Object 'System.Collections.Generic.List[object]'
+    foreach ($r in $mine) {
+        $k = ([string]$r.Spell).Trim()
+        if ($reg.spell.ContainsKey($k)) { $sps.Add($reg.spell[$k]) }
+    }
+    $use = New-Object 'System.Collections.Generic.List[object]'
+    foreach ($d in $defs) {
+        if (-not $d.O) { $use.Add($d); continue }
+        $has = $false
+        foreach ($s in $sps) { if (([string]$s.($d.F)).Trim() -ne '') { $has = $true } }
+        if ($has) { $use.Add($d) }
+    }
+    $ths = ($use | ForEach-Object { '<th>' + (Escape-Html $_.H) + '</th>' }) -join ''
     $rows = New-Object 'System.Collections.Generic.List[string]'
     foreach ($r in $mine) {
         $key = ([string]$r.Spell).Trim()
-        if (-not $reg.spell.ContainsKey($key)) { $rows.Add('<tr><td colspan="7">' + (Escape-Html ('Unknown spell: ' + $key)) + '</td></tr>'); continue }
+        if (-not $reg.spell.ContainsKey($key)) { $rows.Add('<tr><td colspan="' + $use.Count + '">' + (Escape-Html ('Unknown spell: ' + $key)) + '</td></tr>'); continue }
         $sp = $reg.spell[$key]
         $name = ([string]$sp.Label).Trim()
         $extra = ([string]$r.Caption).Trim()
         if ($extra -ne '') { $name = $name + ' ' + $extra }
-        $cells = @($name, ([string]$sp.Damage).Trim(), ([string]$sp.Range).Trim(), ([string]$sp.Cooldown).Trim(), ([string]$sp.DropOff).Trim(), ([string]$sp.ManaCost).Trim(), ([string]$sp.Record).Trim())
+        $cells = New-Object 'System.Collections.Generic.List[string]'
+        foreach ($d in $use) {
+            if ($d.F -eq '') { $cells.Add($name) } else { $cells.Add(([string]$sp.($d.F)).Trim()) }
+        }
         $rows.Add('<tr>' + (($cells | ForEach-Object { '<td>' + (Escape-Html $_) + '</td>' }) -join '') + '</tr>')
     }
     return '<table><thead><tr>' + $ths + '</tr></thead><tbody>' + ($rows -join '') + '</tbody></table>'

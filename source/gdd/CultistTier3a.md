@@ -55,7 +55,7 @@ The rows from Weapons to Drops were recorded for Tier 3 before the split. Which 
 
 ## Spell properties
 
-Placeholder values in relative terms, shown for every spell this tier can cast. They are provisional, and the final values are tweakable values set in Unity (GDD-483, GDD-703, GDD-717). Drop-off means projectile drop: how far the path of a spell falls as it travels, set by its weight and velocity (GDD-740). Mana cost is what the player pays to cast the spell. Spells have no cooldowns, so the Cooldown column is superseded (GDD-740).
+Placeholder values in relative terms, shown for every spell this tier can cast. They are provisional, and the final values are tweakable values set in Unity (GDD-483, GDD-703, GDD-717). Projectile drop is how far the path of a spell falls as it travels, set by its weight and velocity (GDD-740). Mana cost is what the player pays to cast the spell. Spells have no cooldowns (GDD-740). Columns for projectile speed, area radius, effect duration, explosive impulse, animation time, and mana per cast or per second appear once values are set (GDD-741).
 
 @spelltable:3a
 
