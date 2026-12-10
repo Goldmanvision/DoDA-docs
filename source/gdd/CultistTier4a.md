@@ -62,7 +62,6 @@ Working description: Fast stealth enemies. The melee variant of Tier 4: everythi
 - The sword: its type and its attacks.
 - The poison: the chance of poisoning on a strike, its effect and duration, and whether a dagger dropped by the cultist stays poisoned (GDD-730).
 - Which vials Tier 4a uses as distractions, and how it decides that no safe path exists (GDD-730).
-- How the melee / ranged preference flag (GDD-718) applies to Tier 4a.
 - Drops and ammunition. Tier 4b drops 20 rounds of 9mm ammunition (GDD-501) and has 4 magazines of starting ammunition (GDD-629). Tier 4a has no pistol.
 
 ## Navigation

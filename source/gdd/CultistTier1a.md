@@ -49,7 +49,7 @@ Working description: A Tier 1 variant with a dagger and no pistol (GDD-722).
 ## Open items
 
 - Which Tier 1b attributes Tier 1a shares: toughness, speed, perception, grouping, alerting and morale.
-- How Tier 1a fights with the dagger, whether it also uses the pistol whip and kick, and how the melee / ranged preference flag (GDD-718) applies to a cultist with no pistol.
+- How Tier 1a fights with the dagger, and whether it also uses the pistol whip and kick.
 - Drops. Tier 1b drops .38 rounds (GDD-473), and Tier 1a has no pistol.
 - Whether the Tier 1a belt pouch holds anything, as the Tier 1b pouch holds .38 bullets (GDD-472).
 - Whether the dagger can be dropped or picked up.

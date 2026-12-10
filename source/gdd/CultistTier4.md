@@ -58,7 +58,6 @@ The robe image in the Uniform section at the top of the page is the Tier 4 culti
 
 - Numeric values (GDD-483).
 - Which Tier 4 variant a Tier 5 cultist reverts to after its shield breaks. The Tier 5 page describes the dagger and Beretta M92, which is Tier 4b (GDD-727).
-- How the melee / ranged preference flag (GDD-718) relates to the Tier 4a and Tier 4b split.
 
 ## Navigation
 

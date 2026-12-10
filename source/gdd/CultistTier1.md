@@ -37,7 +37,6 @@ Working description: Servitors of the cult (working title, GDD-461).
 | Melee | A pistol whip and a kick. | GDD-472 |
 | Combat use | Fires at range and closes in to use melee when the target is near. | GDD-475 |
 | Dagger | Carries a dagger, a replica of the daggers carried by the higher-tier cultists. | GDD-718 |
-| Combat preference | A randomized melee / ranged preference flag, a bool. One value stands and fires the .38 at range. The other charges and slashes or stabs with the dagger in melee. When the flag is rolled, the odds, and whether the pistol whip and kick still apply are not recorded. | GDD-718 |
 | Toughness | Weak. Dies in one or two hits. | GDD-474 |
 | Speed | Moves slower than the player. | GDD-476 |
 | Perception | Average. Notices targets at a normal distance, like the player view. | GDD-477 |
@@ -53,6 +52,7 @@ Working description: Servitors of the cult (working title, GDD-461).
 
 - Costuming is already handled. The accessory purchases are due in January 2027 (GDD-482).
 - Tier 1 is split into Tier 1a, a variant with a dagger and no pistol, and Tier 1b, this page, with the .38 revolver, dagger and alchemy belt (GDD-722). The attributes below describe Tier 1b.
+- The melee / ranged preference flag (GDD-718) is dropped. Tier 1a is the melee version and Tier 1b is the ranged version, each used individually (GDD-738).
 
 ## Image notes
 
@@ -68,9 +68,7 @@ The robe image in the Uniform section at the top of the page is the Tier 1 culti
 - Whether the pouch bullets have any gameplay effect, and how the zero to three count is chosen.
 - Whether Servitors of the Other Gods names Tier 1 only or the whole conglomerate (GDD-462).
 - Numeric values (GDD-483).
-- How the melee / ranged preference flag (GDD-718) fits with the existing rule that a Tier 1 cultist fires at range and closes in for melee when the target is near (GDD-475), when the flag is rolled, and the odds of each value.
 - Whether the Tier 1 replica dagger can be dropped or picked up. The Drops row lists only .38 rounds (GDD-473).
-- How the melee / ranged preference flag (GDD-718) relates to the Tier 1a and Tier 1b split, since Tier 1a has no pistol (GDD-722).
 
 ## Navigation
 
