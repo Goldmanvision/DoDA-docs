@@ -61,52 +61,50 @@ The text below was copied on 2026-11-30 from the Workbench Data Review section [
 
 ## Approved vial drop schema
 
-Status: approved design decision (GDD-709, owner approval December 9, 2026). Not implemented in doda-core or the Workbench. The columns table above shows the file as captured on 2026-11-30 and does not yet include these fields.
+Status: approved design decisions (GDD-709, owner approval December 9, 2026) and the vial table design that followed (GDD-768, owner decision December 10, 2026). The two Workbench vial tables are installed (GDD-769). The two range fields on `hostiles.csv` are approved but not implemented. The columns table above shows `hostiles.csv` as captured on 2026-12-11 and does not include them.
 
-Each hostile that carries vials has a total range across all vial types, plus a list of the vial types it may carry.
+Each hostile that carries vials has a total range across all vial types. Which vials a Cultist may carry is held in a separate table by Cultist class and variant.
 
-### Fields on hostiles.csv
+### Fields on hostiles.csv (approved, not implemented)
 
 | Field | Rule |
 | --- | --- |
 | `vial_drop_min` | Whole number, 0 or more. The fewest vials dropped in total across all types. |
 | `vial_drop_max` | Whole number, at least `vial_drop_min`. The most vials dropped in total across all types. |
 
-Both fields are blank together or set together. A blank pair means no vial rule.
+Both fields are blank together or set together. A blank pair means no vial rule. GDD-768 keeps the numeric range here and leaves the amount text on the vial assignment rows.
 
-### New table hostile_vial_types.csv
+### Vial tables in the Workbench
 
-| Field | Rule |
-| --- | --- |
-| `hostile_id` | Must exist in `hostiles.csv`. |
-| `vial_role` | One of health-potion, concussion-bang, flashbang, smoke-gas, poison-gas. |
-| `sort_order` | Same convention as the other catalogs. |
-| `active` | Same convention as the other catalogs. |
+- [Vial Roles Catalog](VialRolesCatalog.html): `vial_roles.csv` holds the five vials (health potion red, concussion bang blue, flashbang yellow, smoke gas purple, poison gas green). It has 5 rows.
+- [Alchemy Vials Catalog](AlchemyVialsCatalog.html): `alchemy_vials.csv` assigns vials to Cultist variants using `cultist_class` and `cultist_variant`, and never the mission `tier_id`. A row with a blank `vial_id` and `no_gameplay_vials` true marks a variant that carries no gameplay vials. It has 31 rows.
+- The seeded rows are inactive. The Workbench holds the working copy of both tables (GDD-772).
+- `hostiles.csv` carries the same `cultist_class` and `cultist_variant` columns. This page does not record a validated join between the tables.
+- The `hostile_vial_types.csv` table proposed in GDD-709 was not created. `alchemy_vials` replaces it for the vial assignment (owner decision recorded in the register after this change).
 
 ### Planned values by cultist tier
 
 | Cultist tier | Total range | Allowed vial types |
 | --- | --- | --- |
-| [Tier 1](CultistTier1.html) | 0 to 0 | None |
-| [Tier 2](CultistTier2.html) | 0 to 2 | health-potion, flashbang, smoke-gas |
-| [Tier 3a](CultistTier3a.html) and [Tier 3b](CultistTier3b.html) | Blank | Not covered (GDD-707) |
+| [Tier 1](CultistTier1.html) | 0 to 0 | None (no gameplay vials) |
+| [Tier 2](CultistTier2.html) | 0 to 2 | Health potion, flashbang, smoke gas |
+| [Tier 3a](CultistTier3a.html) and [Tier 3b](CultistTier3b.html) | Blank | None (no gameplay vials, GDD-715) |
 | [Tier 4a](CultistTier4a.html), [Tier 4b](CultistTier4.html), [Tier 5](CultistTier5.html), [Tier 6](CultistTier6.html) | 0 to 2 | All five types |
-| [Tier 7](CultistTier7.html) | Blank | Not covered (GDD-707) |
+| [Tier 7](CultistTier7.html) | Blank | None (a no-vials row exists in `alchemy_vials`, GDD-768) |
 
 ### Validation
 
-- Reject a minimum above the maximum.
-- Reject an unknown `hostile_id` or `vial_role`.
-- Reject vial types on a hostile with no range.
-- Warn when an active hostile has a range but no allowed types.
+- Approved for the range fields, not implemented: reject a minimum above the maximum.
+- Designed in GDD-768 and installed in GDD-769 for `alchemy_vials`: ids match the Workbench id pattern, `cultist_class` is in CULTIST_CLASS, `vial_id` exists in `vial_roles`, no duplicate class, variant and vial combination, a variant with a no-vials row has no other rows, real rows have an amount, each color is in VIAL_COLOR and unique per role, and every row has a source reference.
+- The GDD-709 rules that referred to `hostile_vial_types.csv` (unknown `hostile_id` or `vial_role`, vial types on a hostile with no range, a warning for a range with no types) have no table to apply to and are not carried forward.
 
 ### Limitations and open questions
 
-- The hostile catalog rule against authoring balance values is amended to allow these fields. HOST-OPEN-02 still covers hit points, damage and other balance values. See [Cultist Enemy Classes](CultistEnemyClasses.html).
-- `tier_id` in `hostiles.csv` refers to mission tiers. How hostiles map to cultist tiers 1 to 7 is undecided.
+- The hostile catalog rule against authoring balance values is amended to allow the two range fields. HOST-OPEN-02 still covers hit points, damage and other balance values. See [Cultist Enemy Classes](CultistEnemyClasses.html).
+- `tier_id` in `hostiles.csv` refers to mission tiers. The Cultist class and variant are carried by `cultist_class` and `cultist_variant` (GDD-757).
 - How vial types are chosen within the total (weights) is undecided.
 - Drop values other than vials are undefined.
-- Nothing is implemented. Workbench changes need separate owner approval.
+- Implementing `vial_drop_min` and `vial_drop_max` in the Workbench needs separate owner approval.
 
 ## Design status
 
