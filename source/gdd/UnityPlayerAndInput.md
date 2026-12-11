@@ -158,3 +158,10 @@ Recorded as GDD-865 and GDD-866.
 - The TAPLINE inventory UI shows the name and color of the object. The crosshair text and the colorblind modes are extra accommodation for disabled players.
 - Colorblind modes are to be considered as an alternative way to tell colors apart.
 - Open: whether the crosshair text is on by default or opt-in; whether the hand sprite hint stays the main hint (GDD-863); which colorblind approaches to use; and whether the briefing and TAPLINE give the color as text.
+
+## Update, December 11, 2026: contextual action slots and defaults
+
+Recorded as GDD-867 and GDD-869.
+
+- GDD-806 (contextual action slot pattern) stays open and the owner wants it implemented in case input binding conflicts appear, since game controllers such as the Xbox One and Series controllers, the DualSense and the DualSense Edge have fewer buttons than a keyboard. GDD-807 stays open as its companion. Implementation waits for a reviewed design; no scripts exist.
+- The crosshair identifier text is off by default, and the hand sprite stays the main interaction hint.

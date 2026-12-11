@@ -122,3 +122,13 @@ Recorded as GDD-862.
 - Unprocessed Evidence (UE) is renamed Secured Unprocessed Evidence (SUE). The name is a play on words: the player takes a ROSE from a vase for SUE. Earlier pages and register rows that say Unprocessed Evidence mean SUE.
 - Photos from an instant film camera are physical items that give extra Collected Evidence at the exit, unless they are scanned and sent through TOST to be stored as SUE (GDD-861).
 - Evidence secured after Mission Complete still counts toward the total SUE (GDD-862).
+
+## Update, December 11, 2026: placeholder units and rates
+
+Recorded as GDD-868.
+
+- Transfer rates follow dial-up, as in 1993 to 1999. A V.90 56K modem received at most 53 kbps in practice and sent at about 31.2 to 33.6 kbps, and TOST sends, so the placeholder upload rate is 33.6 kbps (about 4.2 KB per second).
+- Paper counts as visual evidence and must be scanned before it can be sent through TOST.
+- Placeholder units and values, proposed by the assistant and accepted by the owner for now, none of them sourced: weight in kilograms; HQ evidence storage capacity 10,000 kg; paper sheet 0.005 kg; photo print 0.005 kg; 3.5-inch floppy disk 0.02 kg; CD-R 0.015 kg; 3.5-inch hard drive 0.7 kg; paper file box 2 kg; van 1,800 kg. Data size of a scanned page 50 KB and of a scanned photo 1 MB.
+- At those placeholders one scanned page takes about 12 seconds, a photo about 4 minutes, and 200 pages with 20 photos (about 30 MB) about two hours.
+- Placeholder reward rule: the Support and Funding bonus for kept evidence grows with the stored weight as a share of the HQ capacity. The formula is a Workbench tunable and is not set.

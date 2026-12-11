@@ -145,3 +145,13 @@ Recorded as GDD-861 to GDD-864. These answer the open items in GDD-860.
 - Discoverability: the mission selection briefing and the TAPLINE device in the mission area tell the player what the ROSE is and what it looks like. The design avoids object markers and pickup icons. ROSEs and Hidden Evidence must not resemble basic props, prefabs or level geometry, and the player is trained to know what to look for.
 - A vase type keeps its size and dimensions and roughly its place in the scene across missions, but its color, pattern or symbol can change. A floppy disk holder always holds floppy disks, but the colors differ, and the player might have to take only the blue disks. The interaction prompt and the player inventory both label the name and color of the item for accessibility.
 - Open: see GDD-864.
+
+## Update, December 11, 2026: TOST confirmed
+
+Recorded as GDD-869 to GDD-872.
+
+- TOST stays. The owner remembered why it is needed: it is vital to certain mission types, such as those with ROSEs. The dev note above that TOST may be removed no longer applies, and the TOST decisions are no longer provisional.
+- Boundary between Workbench and Unity Editor: Workbench holds types, relationships and rules only, for example what a ROSE is, which vase types exist, which vase types may hold which evidence, and the return and penalty rules. Scene placement belongs to the Unity Editor: which desk, cabinet or pocket holds a ROSE, where it sits in a scene, and the link from a ROSE to its vase. Workbench does not record scene positions, prefab IDs or individual ROSE-to-vase links.
+- Approved Workbench change requests (to be written, not yet made): the transfer rules (a failed digital transfer is restarted and loses nothing), a ROSE flag on the evidence types (without a vase reference), and any-of mission objectives.
+- Editor requirement: a ROSE object has a property field in the Inspector with a vase target select button. Clicking it turns on vase selection mode, and the next prefab clicked in the scene becomes the target vase of that ROSE. The link is a plain serialized scene reference, with no separate stable ID layer.
+- Open (GDD-872): a stable ID is only needed if mid-mission saves must remember which ROSEs were picked up, or if links cross scenes; a Unity Editor check that every ROSE has a vase of an allowed type is not designed.
