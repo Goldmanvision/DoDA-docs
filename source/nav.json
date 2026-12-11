@@ -249,6 +249,7 @@
     { "id": "unity-foundation", "title": "Unity Foundation", "source": "source/gdd/UnityFoundation.md", "output": "pages/UnityFoundation.html", "type": "markdown", "parent": "unity-architecture-overview" },
     { "id": "unity-implementation-guide", "title": "Unity Implementation Guide", "source": "source/gdd/UnityImplementationGuide.md", "output": "pages/UnityImplementationGuide.html", "type": "markdown", "parent": "unity-architecture-overview" },
     { "id": "unity-time-and-saves", "title": "Unity Time and Saves", "source": "source/gdd/UnityTimeAndSaves.md", "output": "pages/UnityTimeAndSaves.html", "type": "markdown", "parent": "unity-implementation-guide" },
+    { "id": "unity-player-and-input", "title": "Unity Player and Input", "source": "source/gdd/UnityPlayerAndInput.md", "output": "pages/UnityPlayerAndInput.html", "type": "markdown", "parent": "unity-implementation-guide" },
     { "id": "spell-data-model", "title": "Spell Data Model", "source": "source/gdd/SpellDataModel.md", "output": "pages/SpellDataModel.html", "type": "markdown", "parent": "mysticism" },
     { "id": "spellcasting-architecture", "title": "Spellcasting Architecture", "source": "source/gdd/SpellcastingArchitecture.md", "output": "pages/SpellcastingArchitecture.html", "type": "markdown", "parent": "mysticism" }
   ],
