@@ -64,7 +64,7 @@ Status: WIP. The groups come from page titles and sizes in the GDD page inventor
 | 6 | Mysticism and spells | Mysticism, Spell Data Model, Spellcasting Architecture, Spells and Tier Spells catalogs | Drafted on [Unity Spells](UnitySpells.html) |
 | 7 | Personnel and care | Personnel, Personnel Conditions, Sobriety, Care and Recovery, Recreation and Places, Effect Levels and their catalogs | Drafted on [Unity Personnel and Care](UnityPersonnelAndCare.html) |
 | 8 | Tasks, evidence and network | Tasks, Task Staffing and Prerequisites, Evidence Types and Resources, Evidence Processing and Loss, Network and Transfers | Drafted on [Unity Tasks, Evidence and Network](UnityTasksEvidenceAndNetwork.html) |
-| 9 | Department and progression | Department Management, Facilities and Capabilities, Equipment and Devices, Metrics, Progression Tiers, Tier 6 Gate and Capstone, Congressional Support | Not started |
+| 9 | Department and progression | Department Management, Facilities and Capabilities, Equipment and Devices, Metrics, Progression Tiers, Tier 6 Gate and Capstone, Congressional Support | Drafted on [Unity Department and Progression](UnityDepartmentAndProgression.html) |
 | 10 | Territory and missions | Territories and Maps, Prototype Mission System, authored mission and plot catalogs | Not started |
 
 Groups 3 to 6 are the field track. They come first because the Workbench already exports catalogs for them: weapons, hostiles, input bindings, spells and vials. Groups 7 to 10 are the management track.

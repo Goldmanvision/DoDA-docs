@@ -70,3 +70,7 @@ Unity documentation describes Unity and is not evidence of a DoDA design decisio
 ## For readers from Unreal or GZDoom
 
 In Unreal, the definitions map to Data Tables or Data Assets, and the runtime state to plain objects stored in a save game. The ledger plays the role of a currency or inventory component, and a transfer is a state machine like a Gameplay Ability task. In GZDoom the prototype had no such layer, so there is nothing to port. In Unity this is plain C# on the strategic clock, with the UI reading snapshots.
+
+## Correction, December 11, 2026
+
+The data design section above says several exports are missing and calls this an open Workbench request. A later check of the generated data folder corrected that. `department_content.json` holds the task templates, facilities, capabilities, facility capabilities, capability staffing rules and overrides, and the qualification catalog. `resource_catalog.json`, `collection_models.json`, `collection_receptacles.json`, `equipment_catalog.json` and `vehicle_catalog.json` also exist. The statement that these exports are missing is superseded (GDD-834). Facility tiers in the export are Unbuilt, Operational, Modernized and Cutting-Edge. The first simulation uses Unbuilt and Operational plus a new Under construction state (GDD-833). See [Unity Department and Progression](UnityDepartmentAndProgression.html).
