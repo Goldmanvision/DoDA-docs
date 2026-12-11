@@ -110,3 +110,12 @@ Recorded as GDD-854 to GDD-856. This amends GDD-842, where TOST had one option, 
 - If every method of TOST is destroyed or inoperable before the player has sent the mission-locked evidence, the mission is failed and the player cannot replay it. The owner compared this to defending the hostage in Rainbow Six: Siege.
 - TOST may still be removed (see the dev note above).
 - Open: the final term for mission-locked evidence; whether mission authoring must make it a digital category, since chemical and physical evidence cannot be sent through TOST; whether its data size must be feasible at the transfer rate; what happens if the player exits before the transfer completes and whether that fails the mission; what counts as inoperable; whether the objective completes when the transfer ends or after the 2-minute sign-off; how a mission that cannot be replayed is stored in saves; and the transfer rate question in GDD-853.
+
+## Update, December 11, 2026: evidence vocabulary and lifecycle
+
+Recorded as GDD-857 and GDD-858. The full lifecycle is on [Unity Tasks, Evidence and Network](UnityTasksEvidenceAndNetwork.html).
+
+- The term for evidence that cannot leave the mission area is Remain On-Site Evidence, abbreviated ROSE (plural ROSEs). It replaces the placeholder mission-locked evidence above.
+- A ROSE is not Collected Evidence when it is picked up. It stays a ROSE until it is sent through TOST, and then it becomes Unprocessed Evidence. This is the exception to the automatic submission at the end of a mission.
+- Evidence that is sent through TOST becomes Unprocessed Evidence directly. This corrects the wording above that transferred evidence converts into collected evidence at HQ.
+- Collected Evidence that is not sent becomes Unprocessed Evidence automatically when the player returns to HQ or exits the level, and is kept in Evidence Storage.

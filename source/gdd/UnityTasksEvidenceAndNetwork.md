@@ -94,3 +94,19 @@ Recorded as GDD-847, GDD-848 and GDD-850.
 - One weight value on each object drives both storage and physics (carrying, throwing, telekinesis, being launched by an explosion). Digital evidence lives on physical media of period-appropriate sizes (1993 to 1999), such as hard drives, CDs and floppy disks, and the weight comes from the medium.
 - Processed evidence that has been submitted for leads can be destroyed to free room. The more evidence the player keeps at one time, the more Congressional Support and Department Funding the player earns.
 - Open: the weight unit and each HQ capacity; the formula for the Support and Funding reward; the data size of a digital file against the capacity of its medium; and weight tuning for very heavy items such as a van.
+
+## Update, December 11, 2026: evidence vocabulary and lifecycle
+
+Recorded as GDD-857 and GDD-858.
+
+| Term | Short | Meaning |
+|---|---|---|
+| Hidden Evidence | HE | Evidence that has not been collected yet. |
+| Collected Evidence | CE | Evidence in the player inventory. |
+| Remain On-Site Evidence | ROSE | Evidence that must be sent through TOST and cannot leave the mission area. It stays a ROSE until it is sent. |
+| Unprocessed Evidence | UE | Evidence kept in Evidence Storage at an HQ, or sent through TOST, waiting for analysts. |
+| Processed Evidence | PE | Evidence an analyst processed successfully. |
+
+- Lifecycle: HE, then CE or ROSE once collected. A CE is sent through TOST or stored at HQ on level exit, and a ROSE can only be sent through TOST. Both become UE. The player assigns an analyst to a facility, then assigns that analyst to the UE. Processing success makes it PE, and processing failure destroys the evidence.
+- PE is used to purchase Mission Leads. Mission Leads purchase new Territories made of new mission areas, with higher tier enemies and higher value evidence and loot.
+- Open: whether a ROSE takes inventory room and weight, and whether it can be dropped or stolen; whether a ROSE destroyed in the field fails the mission; what happens if the player exits with an untransferred ROSE; and a ROSE flag on the Workbench evidence definitions, which is a Workbench change request.
