@@ -1,0 +1,72 @@
+# Unity Tasks, Evidence and Network
+
+Status: WIP. Added December 11, 2026. Documentation only. Nothing here is implemented or tested in Unity. Child of [Unity Implementation Guide](UnityImplementationGuide.html). It builds on [Unity Foundation](UnityFoundation.html), [Unity Time and Saves](UnityTimeAndSaves.html) and [Unity Personnel and Care](UnityPersonnelAndCare.html). The owner approved the design below as proposals on December 11, 2026 (GDD-829, GDD-830). Parts marked open are not decided.
+
+## Source GDD pages
+
+- [Tasks](Tasks.html), [Task Staffing and Prerequisites](TaskStaffingAndPrerequisites.html), [Evidence Types and Resources](EvidenceTypesAndResources.html), [Evidence Processing and Loss](EvidenceProcessingAndLoss.html), [Network and Transfers](NetworkAndTransfers.html) and [Facilities and Capabilities](FacilitiesAndCapabilities.html).
+- The catalog pages: [Task Templates](TaskTemplatesCatalog.html), [Task Template Flows](TaskTemplateFlowsCatalog.html), [Task Staffing Rules](TaskStaffingRulesCatalog.html), [Task Prerequisites](TaskPrerequisitesCatalog.html), [Resources](ResourcesCatalog.html), [Evidence Type Instances](EvidenceTypeInstancesCatalog.html), [Collection Models](CollectionModelsCatalog.html), [Network Tiers](NetworkTiersCatalog.html), [Network Hardware Models](NetworkHardwareModelsCatalog.html), [Facilities](FacilitiesCatalog.html), [Capabilities](CapabilitiesCatalog.html), [Facility Capabilities](FacilityCapabilitiesCatalog.html), [Capability Staffing Rules](CapabilityStaffingRulesCatalog.html), [Facility Capability Staffing Overrides](FacilityCapabilityStaffingOverridesCatalog.html) and [Upgrades](UpgradesCatalog.html).
+- Generated exports found in `doda-core\generated\data`: `evidence_type_instances.json`, `network_transfer_rules.json`, `task_prerequisites.json`, `task_resource_flows.json` and `task_staffing_rules.json`.
+
+## What the data holds today
+
+- 13 task templates, all inactive: six evidence-processing tasks (one per category, at a matching forensics station), investigation, mission deployment, three undercover tasks (7, 14 and 31 days), field surveillance and tech development. The link from a template to a capability is blank on all 13.
+- 44 task flow rows, all inactive, with blank amounts and weights. 13 staffing rules, all inactive. Three prerequisite rows, all for investigation: a pistol and a matching receptacle per assigned agent, and one shared vehicle.
+- 15 active resources of four kinds: stockpile, holding, headcount, and stockpiles that also track lifetime credit (Admissible Evidence and Department Funding).
+- 12 active evidence instances with fixed values and 3 inactive collection models with multipliers.
+- 5 network tiers, 10 hardware models (the five routers are placeholders), exact tier matching and 8 transfer states.
+- 6 facilities, 6 capabilities (2 active), 2 facility capability rows, capability staffing rules and 3 staffing overrides.
+- The rooms and values are temporary. The owner stated on December 11, 2026 that they were built out to prove the architecture and will be expanded later, and that only enough rooms and properties are needed for the first department simulation to work (GDD-830).
+- Settled rules written into the Workbench by the October 7 decisions but not yet enforced: how interruptions treat task progress, how a transfer is lost or signed off, and how lost evidence is counted.
+
+## Data design
+
+Approved as proposals, recorded as GDD-829.
+
+- The exports that exist are read into read-only definitions with the shared loader and its cross-reference checks. Task templates, facilities, capabilities, resources, collection models and equipment models have no JSON export yet. This is an open Workbench request (GDD-830), and the Unity design is written against the expected shape until the exports exist.
+- A `ResourceLedger` holds whole-number balances for stockpile resources plus lifetime credit for Admissible Evidence and Department Funding. Holdings and headcounts are counted from the owning state, never stored. All changes go through one method that records the reason.
+- Evidence is runtime batches (category, points, location, and a state of raw, in processing or partly processed). Collection multipliers apply when it is collected, rounded half up. Any non-fixed value roll uses the saved seeded generator.
+- A facility needs only a few properties for the first simulation: ID, track, personnel capacity, starting state (unbuilt or operational), and the capabilities it hosts with their concurrency limits. Zone, panel and interaction asset are carried but not used by the simulation (GDD-830).
+
+## Simulation
+
+- Each strategic-minute step runs conditions first, then tasks, then transfers, so a person incapacity is known before their task advances.
+- A task instance is plain state: template ID, assigned people, target, whole-number progress and a state (running, paused for shift, paused for equipment, failed, completed, cancelled). A person has one active task slot.
+- The interruption rules live in one rules class, one outcome per event, with one test per row. The worked example is a test: a batch worth 100 points, 25 percent processed, gives 25 kept and 75 recorded as lost.
+- A task eligibility check returns a list of reasons, not a yes or no, so FOIMS-X can say why a task cannot start. It checks staffing counts, prerequisites per agent or per task, device limits at the worker location and the personnel condition gate.
+- A facility is unbuilt or operational and hosts capabilities with slots. Staffing resolves from base rules plus overrides. The proposed default is that an override replaces only its own row, with a validator warning when preferred staffing cannot fit the concurrency limit. This is not decided (GDD-832).
+- A transfer system is a table-driven state machine with the 8 states and exact tier matching. A moving transfer is lost on link failure unless paused, and sign-off is a person task that restarts from zero if someone else takes it over.
+- Runtime inventory is minimal counts per model per location, with no item objects until a rule needs them (GDD-830).
+- Completing or losing work posts to the ledger and publishes events (evidence processed, evidence lost, transfer lost) that the metrics system listens to later. FOIMS-X reads read-only snapshots, and all state is serializable lists keyed by ID.
+- Unset rates, weights, loss deductions and transfer timing sit in the tuning asset pattern from the personnel entry.
+
+## Tests
+
+EditMode, no scene: the loader, every interruption row, the staffing and prerequisite checks, the override rule, ledger changes, transfer state transitions, tier matching, and save reload.
+
+## Open items
+
+Recorded as GDD-832.
+
+- The missing JSON exports (task templates, resources, facilities, capabilities, collection and equipment models) are an open Workbench request.
+- Whether an override replaces only its own row (the proposed default) or the whole set for that capability at the facility.
+- Processing rates, flow amounts and weights, undercover chances and rewards, the Public Trust and Congressional Support deductions and the rolling success window.
+- Physical evidence processing, and no transfer task template or evidence kind for transfers.
+- How mission deployment finishes, and how evidence, injury and death are resolved.
+- How a facility goes from unbuilt to operational and what it costs, and the empty Upgrades catalog.
+- Runtime inventory, vehicle allocation and capacity, and missing-receptacle behavior.
+- Device bandwidth upgrades, transfer timing units, and whether the placeholder routers stay.
+
+## Unity documentation
+
+Unity documentation describes Unity and is not evidence of a DoDA design decision. The links below were confirmed under the local `en` directory when this page was written.
+
+- [JsonUtility](../../en/ScriptReference/JsonUtility.html)
+- [ScriptableObject (manual)](../../en/Manual/class-ScriptableObject.html)
+- [ScriptableObject (scripting)](../../en/ScriptReference/ScriptableObject.html)
+- [Application.persistentDataPath](../../en/ScriptReference/Application-persistentDataPath.html)
+- [MonoBehaviour](../../en/ScriptReference/MonoBehaviour.html)
+
+## For readers from Unreal or GZDoom
+
+In Unreal, the definitions map to Data Tables or Data Assets, and the runtime state to plain objects stored in a save game. The ledger plays the role of a currency or inventory component, and a transfer is a state machine like a Gameplay Ability task. In GZDoom the prototype had no such layer, so there is nothing to port. In Unity this is plain C# on the strategic clock, with the UI reading snapshots.

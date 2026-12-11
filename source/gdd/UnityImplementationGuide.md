@@ -63,7 +63,7 @@ Status: WIP. The groups come from page titles and sizes in the GDD page inventor
 | 5 | Hostiles and AI | Hostiles and Missions, Cultist Enemy Classes with its 11 tier pages, Hostiles catalog | Drafted on [Unity Hostiles](UnityHostiles.html) |
 | 6 | Mysticism and spells | Mysticism, Spell Data Model, Spellcasting Architecture, Spells and Tier Spells catalogs | Drafted on [Unity Spells](UnitySpells.html) |
 | 7 | Personnel and care | Personnel, Personnel Conditions, Sobriety, Care and Recovery, Recreation and Places, Effect Levels and their catalogs | Drafted on [Unity Personnel and Care](UnityPersonnelAndCare.html) |
-| 8 | Tasks, evidence and network | Tasks, Task Staffing and Prerequisites, Evidence Types and Resources, Evidence Processing and Loss, Network and Transfers | Not started |
+| 8 | Tasks, evidence and network | Tasks, Task Staffing and Prerequisites, Evidence Types and Resources, Evidence Processing and Loss, Network and Transfers | Drafted on [Unity Tasks, Evidence and Network](UnityTasksEvidenceAndNetwork.html) |
 | 9 | Department and progression | Department Management, Facilities and Capabilities, Equipment and Devices, Metrics, Progression Tiers, Tier 6 Gate and Capstone, Congressional Support | Not started |
 | 10 | Territory and missions | Territories and Maps, Prototype Mission System, authored mission and plot catalogs | Not started |
 
