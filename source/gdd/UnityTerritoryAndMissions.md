@@ -89,3 +89,12 @@ Recorded as GDD-842 to GDD-845. This replaces the wording in the Mission Evidenc
 - The clock does not behave differently in TOST. Time ticks at the same rate as in the mission area, and the player has no time controls in TOST.
 - Objects and projectiles that cause damage destroy computers: bullets, combat magic, explosions, melee weapons and so on. Computers and laptops have very low health, provisionally between 5 (commercial desktop) and 30 (tactical laptop). Direct hits almost always destroy them, but a tactical laptop may survive being thrown or light area damage. The values are provisional.
 - Open: whether the 2 minutes are real time or strategic minutes; what happens to items still in the inventory when a device is destroyed mid-transfer (the player keeps them, per GDD-842); whether paper counts as visual evidence and whether the digital camera and portable scanner exist in the equipment catalog; and how the terms collected evidence and unprocessed evidence map to the raw stockpile.
+
+## Dev note: TOST may be removed
+
+Recorded as GDD-851 to GDD-853, December 11, 2026.
+
+- Dev note: TOST may be removed in the final game. Every TOST decision on this page (GDD-842, GDD-844 and GDD-845) is provisional until the owner confirms that TOST stays.
+- Data sizes and transfer rates should follow the real world. A stack of 200 papers and 20 photographs should be unfeasible to send through TOST, although the player could in principle wait in real time at the mission area for it to finish. A single very high value piece of evidence should be possible to send without much trouble or queue time.
+- Hard drives weigh about the same as they always have, so modern hard drive weights are used. This removes hard drives from the placeholder weights in GDD-850.
+- Open: whether TOST sends only all collected evidence (GDD-842) or lets the player pick items, since the single high value item case reads as picking; whether transfer speeds are 1993 to 1999 dial-up era rates or modern rates; the data size per evidence type, including how paper is scanned; and the estimated transfer time at which TOST stops being worth using.
