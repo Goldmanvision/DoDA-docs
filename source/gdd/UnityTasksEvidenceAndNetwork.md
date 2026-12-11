@@ -114,3 +114,11 @@ Recorded as GDD-857 and GDD-858.
 ## Update, December 11, 2026: ROSE return and vases
 
 Recorded as GDD-859 and GDD-860. A ROSE that has been picked up is in the player inventory. After it is sent through TOST it must be returned to its vase before the player exits the level. See [Unity Territory and Missions](UnityTerritoryAndMissions.html) for the rules, the penalty and the open questions. A ROSE that is returned incorrectly does not count as Unprocessed Evidence after the mission exit.
+
+## Update, December 11, 2026: Secured Unprocessed Evidence
+
+Recorded as GDD-862.
+
+- Unprocessed Evidence (UE) is renamed Secured Unprocessed Evidence (SUE). The name is a play on words: the player takes a ROSE from a vase for SUE. Earlier pages and register rows that say Unprocessed Evidence mean SUE.
+- Photos from an instant film camera are physical items that give extra Collected Evidence at the exit, unless they are scanned and sent through TOST to be stored as SUE (GDD-861).
+- Evidence secured after Mission Complete still counts toward the total SUE (GDD-862).

@@ -140,3 +140,12 @@ Unity documentation describes Unity and is not evidence of a DoDA design decisio
 ## For readers from Unreal or GZDoom
 
 Unreal's Enhanced Input uses input actions, mapping contexts and triggers such as Tap and Hold. Unity's Input System has actions, action maps and interactions, including Tap and Hold, so the concepts map closely. The contextual slots resemble Unreal gameplay abilities chosen by a mapping context. In GZDoom, KEYCONF binds keys to commands and aliases, and weapon behavior sits in state code. Here the Workbench catalog is the authored source, and Unity builds its actions from the exported JSON.
+
+## Update, December 11, 2026: interaction hints
+
+Recorded as GDD-863. This is a proposal for review; nothing is decided or implemented.
+
+- The aim is a diegetic, minimal interface with no object markers or pickup icons. Interactables and pickups, not only ROSEs, need a hint that the player can use them.
+- First idea: the crosshair changes to a hand icon over an interactable. Second idea, being considered: the crosshair does not change, and the player character hand sprite shows the hint. With the weapons holstered or one hand empty, an empty hand reaches out half-way to grab something, as with the keycard animation in Duke Nukem 3D. With the hands occupied, the full hand lowers quickly and rises again empty, until the player fires the weapon or looks away.
+- The interaction prompt and the inventory label the name and color of the item for accessibility. Where the label shows if the crosshair does not change is open.
+- GDD-806 and GDD-807 (the contextual action slot pattern) stay open, and this does not change them.
