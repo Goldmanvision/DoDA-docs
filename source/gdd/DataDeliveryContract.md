@@ -151,11 +151,21 @@ Limits: both were recommended by the assistant as design judgment and accepted b
 
 - The direction and conflict rule for importing data from the Unity project into Workbench.
 - Which JSON library or API to use in Unity, checked against the installed Unity Manual.
-- Where base data lives in the build and where the mod folder lives.
-- Mod ID namespacing, load order and the rules for override versus add.
-- The manifest format and hash algorithm.
+- Decided: base data ships in StreamingAssets and mods live in persistentDataPath under mods (GDD-430).
+- Decided: mod IDs, row-by-row merge by record ID, a player-set load order, the later mod wins, and a disabled flag instead of deletes (GDD-432 to GDD-435, GDD-437).
+- Hash algorithm decided: SHA-256 content hashes (GDD-438). See the Mod IDs and manifest hash section for the manifest.
 - How schema versions map to mod compatibility.
 - Whether a baked cache is ever needed.
 - A Workbench mode that validates a mod folder.
 - Which catalog the spike uses and what counts as a pass.
 - Verified links to the installed Unity Manual pages for the chosen APIs.
+
+## Status update, December 11, 2026
+
+Status: WIP. Added December 11, 2026. The owner approved the proposed JSON-only format with a `schemaVersion` beside the schema name in each catalog (GDD-780). This supersedes the status line at the top of this page and the "None of this is decided" wording under Proposed contract for that item. Nothing is implemented or tested in Unity.
+
+Source-supported finding (GDD-782): `doda-core\generated\data` holds 26 JSON exports. 25 carry a `schema` name and none of those carries a `schemaVersion`. `department_content.json` carries `schemaVersion` 3 and no `schema` name. Adding `schemaVersion` to the exports is a Workbench change tracked as GDD-783, and the vial and hostile exports there predate the vial range change.
+
+The Unity project has no StreamingAssets, Resources or Data folder yet, so the spike under Spike has not started.
+
+Verified Unity pages for the chosen route: [Application.streamingAssetsPath](../../en/ScriptReference/Application-streamingAssetsPath.html), [Application.persistentDataPath](../../en/ScriptReference/Application-persistentDataPath.html), [JsonUtility](../../en/ScriptReference/JsonUtility.html), [StreamingAssets](../../en/Manual/StreamingAssets.html) and [JSON serialization](../../en/Manual/json-serialization.html). The JSON library choice stays open, and these pages are not evidence of a DoDA decision.

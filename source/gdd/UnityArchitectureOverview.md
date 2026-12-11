@@ -116,7 +116,7 @@ A proposed folder for the first new system is `Assets\DoDA\Spellcasting`, with `
 | --- | --- | --- |
 | Hands and casting | `FieldInputRouter.Mode`, `ReticleAim`, the player camera | An aim source adapter, and the hand inputs |
 | Spellbook | A catalog source and the hand model | The TAPLINE UI design, which is undecided |
-| Spell data | The snapshot pattern | A loader and the data delivery route, which are undecided |
+| Spell data | The snapshot pattern | A loader. The delivery route is decided (GDD-424, GDD-429, GDD-430) and the loader is not built |
 | Weapons and akimbo | The hand model | The akimbo and dual wield rules are recorded in [Input Bindings](InputBindings.html) and [Spellcasting Architecture](SpellcastingArchitecture.html). A dynamic dual wield compatibility flag on the weapon is proposed. Numeric values such as timings and lean are undecided |
 
 ## Unity references
@@ -130,7 +130,7 @@ A proposed folder for the first new system is `Assets\DoDA\Spellcasting`, with `
 
 - Whether new input components create their own actions as the router does, or move to the default input actions asset.
 - One assembly or assembly definitions, and when the test scripts are promoted.
-- How authored catalogs reach Unity: generated assets, a file reader or another route.
+- Decided at route level: authored data flows one way as JSON exports, base data ships in StreamingAssets and mods live in persistentDataPath (GDD-429, GDD-430, GDD-780). The loader and the spike are not built.
 - Whether `FieldInputRouter` stays a test script or becomes the permanent input owner.
 - What the FOIMS-X scripts do inside their bodies, and how personnel data will come from the real simulation.
 - Whether the FOIMS-X and TAPLINE interfaces share a UI approach.
@@ -155,3 +155,11 @@ Status: WIP. The routes come from general references, not from a verified projec
 ## Data delivery decision
 
 Status: WIP. Added December 3, 2026. The owner stated that DoDA is single-player, that modding is supported and encouraged and that Workbench owns authored content while Unity owns runtime state, and approved that ownership split. The proposed contract that follows from this, including JSON as the Unity-facing format and one runtime loader for base data and mods, is on [Data Delivery Contract](DataDeliveryContract.html). Most of that contract is proposed and not decided. It narrows the proposed starting route above and does not close the open items on how authored catalogs reach Unity.
+
+## Data delivery status, December 11, 2026
+
+Status: WIP. Added December 11, 2026. The options table above is the December 1 record. The owner decisions GDD-424, GDD-429 and GDD-430 supersede its "no route is decided" statement, and the approval in GDD-780 makes JSON the only format Unity reads. The decided route and the mod rules are on [Data Delivery Contract](DataDeliveryContract.html).
+
+Source-supported finding (GDD-782): the Unity project at `E:\Dev\Unity-DoDA` has no `Assets\StreamingAssets`, `Assets\Resources` or `Assets\Data` folder, so no loader, importer or data folder exists yet.
+
+Unity references for this route: [Application.streamingAssetsPath](../../en/ScriptReference/Application-streamingAssetsPath.html), [Application.persistentDataPath](../../en/ScriptReference/Application-persistentDataPath.html), [JsonUtility](../../en/ScriptReference/JsonUtility.html), [StreamingAssets](../../en/Manual/StreamingAssets.html) and [JSON serialization](../../en/Manual/json-serialization.html). These pages describe Unity and are not evidence of a DoDA design decision.

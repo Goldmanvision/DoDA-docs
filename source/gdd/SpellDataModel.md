@@ -119,7 +119,7 @@ The owner's design has the TAPLINE Spellbook select one spell per hand. In the s
 
 ## Open items
 
-- How authored data reaches Unity. The prototype used a generated read-only ZScript catalog as a stopgap, and the Unity route is not decided.
+- How authored data reaches Unity is decided at route level: one-way JSON exports with base data in StreamingAssets (GDD-424, GDD-429, GDD-430). The generated ZScript catalog was a stopgap for the retired GZDoom prototype (GDD-761). The Unity loader for `spell_catalog.json` is not built.
 - Whether the Spellbook lists only TAPLINE spells or also conventionally learned and prepared ones.
 - Whether a charged item is a `Weapon` hand content or a new kind, and how it appears in a hand.
 - The first spell, its discipline and its ID, and the real qualification IDs.
@@ -129,3 +129,7 @@ The owner's design has the TAPLINE Spellbook select one spell per hand. In the s
 - Agent permission and preparation defaults, including automatic casting.
 - The research package definitions and TAPLINE upgrade costs.
 - The source document names 5th Edition SRD as a mechanical foundation. Nothing here imports those mechanics.
+
+## Data delivery status, December 11, 2026
+
+Status: WIP. Added December 11, 2026. Spell data reaches Unity through the route on [Data Delivery Contract](DataDeliveryContract.html). The Workbench export `spell_catalog.json` exists in `doda-core\generated\data` (GDD-782). It carries a schema name and no `schemaVersion` yet (GDD-783). Nothing reads it in Unity.
