@@ -84,3 +84,13 @@ Recorded as GDD-845 and GDD-846.
 - Chemical and physical evidence cannot be transferred digitally. A field agent or analyst must carry it to another HQ location.
 - For digital transfers this replaces the rule on [Network and Transfers](NetworkAndTransfers.html) that an active transfer is lost when the link fails. That GDD page and the Workbench transfer rules have not been updated yet.
 - Implications for the design above, not decided: evidence stockpiles need a location, so the per-category totals in the ledger become sums over HQ locations (T2 and T3); the Lost transfer state and the sign-off rule in T8 change; and a transfer task, an HQ-to-HQ transfer and a carry task for chemical and physical evidence each need a template, and none is authored.
+
+## Update, December 11, 2026: evidence pipeline and storage
+
+Recorded as GDD-847, GDD-848 and GDD-850.
+
+- Evidence moves through four steps: collected, unprocessed, processed, then used to purchase or unlock leads. A digital transfer never loses collected evidence. Unprocessed evidence can be lost while it is processed.
+- Every HQ has its own evidence storage, so stockpiles are kept per HQ location. This approves the per-location change that GDD-846 listed as open.
+- One weight value on each object drives both storage and physics (carrying, throwing, telekinesis, being launched by an explosion). Digital evidence lives on physical media of period-appropriate sizes (1993 to 1999), such as hard drives, CDs and floppy disks, and the weight comes from the medium.
+- Processed evidence that has been submitted for leads can be destroyed to free room. The more evidence the player keeps at one time, the more Congressional Support and Department Funding the player earns.
+- Open: the weight unit and each HQ capacity; the formula for the Support and Funding reward; the data size of a digital file against the capacity of its medium; and weight tuning for very heavy items such as a van.

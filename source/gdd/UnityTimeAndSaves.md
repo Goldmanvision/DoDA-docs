@@ -88,3 +88,11 @@ Unity documentation describes Unity and is not evidence of a DoDA design decisio
 ## For readers from Unreal or GZDoom
 
 GZDoom advances the game in fixed 35 Hz tics, so game time never varies. Unity's `Time.deltaTime` changes with frame rate, and `Time.timeScale` scales how fast in-game time passes. Unreal's world delta seconds and global time dilation are the closest match. Unity's fixed step defaults to 50 Hz, so it is not a 35 Hz tic. The simulation tick above is therefore DoDA's own clock and does not depend on Unity's frame loop.
+
+## Update, December 11, 2026: mission time
+
+Recorded as GDD-849.
+
+- All mission time is real time: one minute is one minute. Time acceleration exists only at HQ. Timers that are defined in minutes during a mission, such as the 2-minute TOST inactivity rule, run in real time.
+- A passive spell of a type still to be decided slows the global tick rate by a percentage when the player enables the aim box or aims down sights. The camera, aim box and aiming move in real time. Player movement speed follows the global tick rate.
+- Open: the slow-down percentage, and how this maps to Unity time handling, which has not been designed.

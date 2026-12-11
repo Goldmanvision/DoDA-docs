@@ -106,3 +106,10 @@ Unity documentation describes Unity and is not evidence of a DoDA design decisio
 ## For readers from Unreal or GZDoom
 
 In Unreal, the closest match is the Gameplay Ability System: a spell is an ability with a cost, an effect and a tag, and the mana pool is an attribute. The `SpellTuningDef` ScriptableObject is the data asset, and the Niagara counterpart is the particle system. In GZDoom, spells would be weapons or actor states that spend a mana inventory item, with hitscan and projectile attacks such as A_FireBullets and A_SpawnProjectile. The Gravity Gun style telekinesis resembles a physics-pickup mod, and in Unity it is a Rigidbody held at a point in front of the player and then given an impulse.
+
+## Update, December 11, 2026: slow-motion passive spell
+
+Recorded as GDD-849.
+
+- A passive spell type, still to be decided, slows the global tick rate by a percentage when the player enables the aim box or aims down sights. The camera, aim box and aiming stay in real time, and player movement speed follows the global tick rate.
+- Open: the spell type, the slow-down percentage and any cost or limit.

@@ -73,3 +73,11 @@ A completed transfer is processed credit and a lost transfer is recorded as lost
 - Numeric units and conversions for transfer timing are still open.
 - The routers are placeholders and remain active. Whether they stay is undecided.
 - The data does not say which kinds of evidence travel by transfer, and no transfer task template is authored.
+
+## Update, December 11, 2026: digital transfer failure
+
+Recorded as GDD-845 and GDD-847.
+
+- A failed digital transfer can simply be restarted and loses no evidence. This replaces the rule above that an active transfer is lost when the link fails. Only unprocessed evidence can be lost, and only during processing.
+- Chemical and physical evidence cannot be transferred digitally. A field agent or analyst must carry it to another HQ location.
+- The Lost state and the sign-off wording on this page still need review (GDD-846). The Workbench transfer rules need the same change, which is a Workbench change request and is not made here.

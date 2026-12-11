@@ -31,3 +31,10 @@ The prototype has a Personnel Snapshot V1 view, an Assignment Snapshot V1 view, 
 - How the native simulation and presentation split carries into Unity.
 - Which actions pause the clock.
 - Conditions, care and recreation have pages: see [Personnel Conditions](PersonnelConditions.html), [Care and Recovery](CareAndRecovery.html) and [Recreation and Places](RecreationAndPlaces.html). Facilities, capabilities, equipment and the network now have pages: see [Equipment and Devices](EquipmentAndDevices.html), [Facilities and Capabilities](FacilitiesAndCapabilities.html) and [Network and Transfers](NetworkAndTransfers.html).
+
+## Update, December 11, 2026: TOST and evidence storage
+
+Recorded as GDD-842, GDD-844 and GDD-848.
+
+- FOIMS-X remains usable only at HQ terminals. Outside HQ, a laptop or computer opens TOST (FOIMS Terminal On-Site Transfer, also FOIMS-T), a separate subsystem with one option: transfer all collected evidence. See [Unity Territory and Missions](UnityTerritoryAndMissions.html).
+- Every HQ location has its own evidence storage. Evidence can be transferred between HQ locations, for example when one is understaffed or overworked or lacks a facility another has.
