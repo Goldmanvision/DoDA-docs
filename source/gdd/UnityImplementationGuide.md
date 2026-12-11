@@ -57,7 +57,7 @@ Status: WIP. The groups come from page titles and sizes in the GDD page inventor
 | Order | Group | GDD pages | Entry status |
 | --- | --- | --- | --- |
 | 1 | Data foundation | Unity Foundation, Data Delivery Contract, Data Reference, Enum Catalog | Started on [Unity Foundation](UnityFoundation.html) |
-| 2 | Time and save design | Time and Pacing, Time Settings catalog, Save and Profiles | Not started |
+| 2 | Time and save design | Time and Pacing, Time Settings catalog, Save and Profiles | Drafted on [Unity Time and Saves](UnityTimeAndSaves.html) |
 | 3 | Player and input | Player Character, Player Combat and Movement, Input Bindings, Prototype Controls and Weapon Handling | Not started |
 | 4 | Weapons and vehicles | Weapons, Vehicles and Collection Gear, Weapons catalog, Vehicle Types catalog | Not started |
 | 5 | Hostiles and AI | Hostiles and Missions, Cultist Enemy Classes with its 11 tier pages, Hostiles catalog | Not started |
