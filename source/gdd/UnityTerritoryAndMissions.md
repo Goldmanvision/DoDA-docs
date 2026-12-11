@@ -74,3 +74,18 @@ Unity documentation describes Unity and is not evidence of a DoDA design decisio
 ## For readers from Unreal or GZDoom
 
 In Unreal, a mission director plays the role of a game mode plus a mission subsystem, and map loading maps to level streaming and World Partition for large worlds. In GZDoom the prototype hard-coded missions in ZScript with MAPINFO chaining the levels (see [Prototype Mission System](PrototypeMissionSystem.html)). In Unity the director is plain C#, maps are scenes, and additive loading is used only for large maps and areas.
+
+## Update, December 11, 2026: TOST
+
+Recorded as GDD-842 to GDD-845. This replaces the wording in the Mission Evidence section above that a laptop or computer enters FOIMS-X.
+
+- Outside HQ, a laptop or a computer found in the level opens a separate browser-style subsystem called FOIMS Terminal On-Site Transfer (TOST, also FOIMS-T). It is not the full FOIMS-X. The full FOIMS-X stays available only at HQ terminals, so the rule on [Department Management](DepartmentManagement.html) is unchanged. The name is a working name, and the in-world phrase is to toast the evidence.
+- TOST looks similar to FOIMS-X but offers one option: transfer all collected evidence. A progress bar on the terminal shows the total data sent. The laptop is equipped with both hands, and a standard computer must be connected to the internet (transfer system enabled). Computer equipment upgrades come later.
+- The player keeps the evidence if a transfer fails or the computer or laptop is destroyed. Evidence transferred successfully cannot be submitted a second time at HQ. Transferred evidence still has to be processed by analysts at an HQ location.
+- The category rules apply to TOST. Chemical and physical evidence cannot be sent digitally, and visual evidence needs a digital camera or a portable scanner.
+- The player can queue the transfer and leave. If the player returns to the terminal, the transferred amount persists and the progress bar shows it accurately.
+- TOST needs no HQ sign-off. Sign-off happens after the terminal, computer or laptop has been inactive for 2 minutes: all transfers done or failed, and no player input or TOST UI in focus (the TOST UI is consuming input).
+- The progress is per item. Evidence that has transferred immediately converts into collected evidence at HQ, to be processed. The transferred item can be discarded from the player inventory once its transfer is complete. This is mostly cosmetic, because the player collected evidence converts automatically to unprocessed evidence for analysts.
+- The clock does not behave differently in TOST. Time ticks at the same rate as in the mission area, and the player has no time controls in TOST.
+- Objects and projectiles that cause damage destroy computers: bullets, combat magic, explosions, melee weapons and so on. Computers and laptops have very low health, provisionally between 5 (commercial desktop) and 30 (tactical laptop). Direct hits almost always destroy them, but a tactical laptop may survive being thrown or light area damage. The values are provisional.
+- Open: whether the 2 minutes are real time or strategic minutes; what happens to items still in the inventory when a device is destroyed mid-transfer (the player keeps them, per GDD-842); whether paper counts as visual evidence and whether the digital camera and portable scanner exist in the equipment catalog; and how the terms collected evidence and unprocessed evidence map to the raw stockpile.

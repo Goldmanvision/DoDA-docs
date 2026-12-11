@@ -74,3 +74,13 @@ In Unreal, the definitions map to Data Tables or Data Assets, and the runtime st
 ## Correction, December 11, 2026
 
 The data design section above says several exports are missing and calls this an open Workbench request. A later check of the generated data folder corrected that. `department_content.json` holds the task templates, facilities, capabilities, facility capabilities, capability staffing rules and overrides, and the qualification catalog. `resource_catalog.json`, `collection_models.json`, `collection_receptacles.json`, `equipment_catalog.json` and `vehicle_catalog.json` also exist. The statement that these exports are missing is superseded (GDD-834). Facility tiers in the export are Unbuilt, Operational, Modernized and Cutting-Edge. The first simulation uses Unbuilt and Operational plus a new Under construction state (GDD-833). See [Unity Department and Progression](UnityDepartmentAndProgression.html).
+
+## Update, December 11, 2026: transfers and processing
+
+Recorded as GDD-845 and GDD-846.
+
+- Transferring and processing are different tasks. Evidence can be transferred from mission areas to HQ locations and between HQ locations, for example when one location is understaffed or overworked, or when another location has a facility the first does not.
+- A failed digital transfer can simply be restarted and loses no evidence. If processing fails, the evidence is lost.
+- Chemical and physical evidence cannot be transferred digitally. A field agent or analyst must carry it to another HQ location.
+- For digital transfers this replaces the rule on [Network and Transfers](NetworkAndTransfers.html) that an active transfer is lost when the link fails. That GDD page and the Workbench transfer rules have not been updated yet.
+- Implications for the design above, not decided: evidence stockpiles need a location, so the per-category totals in the ledger become sums over HQ locations (T2 and T3); the Lost transfer state and the sign-off rule in T8 change; and a transfer task, an HQ-to-HQ transfer and a carry task for chemical and physical evidence each need a template, and none is authored.
