@@ -149,3 +149,12 @@ Recorded as GDD-863. This is a proposal for review; nothing is decided or implem
 - First idea: the crosshair changes to a hand icon over an interactable. Second idea, being considered: the crosshair does not change, and the player character hand sprite shows the hint. With the weapons holstered or one hand empty, an empty hand reaches out half-way to grab something, as with the keycard animation in Duke Nukem 3D. With the hands occupied, the full hand lowers quickly and rises again empty, until the player fires the weapon or looks away.
 - The interaction prompt and the inventory label the name and color of the item for accessibility. Where the label shows if the crosshair does not change is open.
 - GDD-806 and GDD-807 (the contextual action slot pattern) stay open, and this does not change them.
+
+## Update, December 11, 2026: accessibility labels
+
+Recorded as GDD-865 and GDD-866.
+
+- A hand sprite cannot show an item name without floating text, which the design avoids. The crosshair identifier text (the name and color of the object under the crosshair) is added as an accessibility feature.
+- The TAPLINE inventory UI shows the name and color of the object. The crosshair text and the colorblind modes are extra accommodation for disabled players.
+- Colorblind modes are to be considered as an alternative way to tell colors apart.
+- Open: whether the crosshair text is on by default or opt-in; whether the hand sprite hint stays the main hint (GDD-863); which colorblind approaches to use; and whether the briefing and TAPLINE give the color as text.
