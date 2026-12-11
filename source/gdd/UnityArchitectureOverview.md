@@ -167,3 +167,7 @@ Unity references for this route: [Application.streamingAssetsPath](../../en/Scri
 ## Unity foundation, December 11, 2026
 
 Status: WIP. Added December 11, 2026. The proposed assemblies, the data loading classes and the spike tests are on [Unity Foundation](UnityFoundation.html). The owner approved JsonUtility for the spike and the new page (GDD-784). Everything on that page except those two items is proposed.
+
+## Unity Implementation Guide, December 11, 2026
+
+Status: WIP. Added December 11, 2026. The system-by-system implementation entries, their template and the build order are on [Unity Implementation Guide](UnityImplementationGuide.html). The owner approved the hub page and the order (GDD-787).
