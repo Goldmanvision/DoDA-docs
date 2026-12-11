@@ -1,16 +1,16 @@
 # Enum Catalog
 
-Status: WIP. This page records the structure of the `enum_catalog.csv` Workbench catalog as captured from the local file on 2026-11-30. The design meaning of the catalog is not yet documented here.
+Status: WIP. This page records the structure of the `enum_catalog.csv` Workbench catalog as captured from the local file on 2026-12-11. The design meaning of the catalog is not yet documented here.
 
 ## Source file
 
 | Item | Value |
 | --- | --- |
 | File | `data_authoring\source\enum_catalog.csv` |
-| SHA256 | `E981A5243EE973C9F6C3E2FCDBCA7DD017F06CA84C0C3B2374C11E131532E6AD` |
-| Size | 2838 bytes |
+| SHA256 | `D1341A76E97B248D5ECEC69B3114DCAD28D1A189385E9704B076459AC6F30EBF` |
+| Size | 7171 bytes |
 | Columns | 6 |
-| Data rows | 27 |
+| Data rows | 63 |
 | Header style | Quoted |
 
 ## Columns
@@ -28,7 +28,7 @@ Status: WIP. This page records the structure of the `enum_catalog.csv` Workbench
 
 | Value | Rows |
 | --- | --- |
-| `TRUE` | 27 |
+| `TRUE` | 63 |
 
 ## Reviewed findings
 

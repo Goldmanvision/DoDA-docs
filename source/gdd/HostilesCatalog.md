@@ -1,16 +1,16 @@
 # Hostiles Catalog
 
-Status: WIP. This page records the structure of the `hostiles.csv` Workbench catalog as captured from the local file on 2026-11-30. The design meaning of the catalog is not yet documented here.
+Status: WIP. This page records the structure of the `hostiles.csv` Workbench catalog as captured from the local file on 2026-12-11. The design meaning of the catalog is not yet documented here.
 
 ## Source file
 
 | Item | Value |
 | --- | --- |
 | File | `data_authoring\source\hostiles.csv` |
-| SHA256 | `FB525309BE66B754D453E9FD3AAB268C0D2245ECDD86B7D9AB3D47A998374F90` |
-| Size | 720 bytes |
-| Columns | 11 |
-| Data rows | 4 |
+| SHA256 | `660C2BA78BE124A798D0D0AEAF4342B10EF61E84CFCBD5EC81FC26BA55EDF585` |
+| Size | 2867 bytes |
+| Columns | 13 |
+| Data rows | 11 |
 | Header style | Unquoted |
 
 ## Columns
@@ -22,18 +22,20 @@ Status: WIP. This page records the structure of the `hostiles.csv` Workbench cat
 | 3 | `engine_class` |
 | 4 | `weapon_id` |
 | 5 | `tier_id` |
-| 6 | `authored_only` |
-| 7 | `placeholder` |
-| 8 | `source_reference` |
-| 9 | `description` |
-| 10 | `sort_order` |
-| 11 | `active` |
+| 6 | `cultist_class` |
+| 7 | `cultist_variant` |
+| 8 | `authored_only` |
+| 9 | `placeholder` |
+| 10 | `source_reference` |
+| 11 | `description` |
+| 12 | `sort_order` |
+| 13 | `active` |
 
 ## Active values
 
 | Value | Rows |
 | --- | --- |
-| `false` | 4 |
+| `false` | 11 |
 
 ## Shared identifier columns
 

@@ -1,16 +1,16 @@
 # Weapons Catalog
 
-Status: WIP. This page records the structure of the `weapons.csv` Workbench catalog as captured from the local file on 2026-11-30. The design meaning of the catalog is not yet documented here.
+Status: WIP. This page records the structure of the `weapons.csv` Workbench catalog as captured from the local file on 2026-12-11. The design meaning of the catalog is not yet documented here.
 
 ## Source file
 
 | Item | Value |
 | --- | --- |
 | File | `data_authoring\source\weapons.csv` |
-| SHA256 | `E16990808AEFA674DCF1BBAE04386AE2C40E495167A3D2DDCE875AB20B585FFB` |
-| Size | 459 bytes |
-| Columns | 9 |
-| Data rows | 3 |
+| SHA256 | `2842C87CF3A4774D74B056D80519A87F268E05F8A99F95AEB9E98F29FBED49DB` |
+| Size | 1031 bytes |
+| Columns | 13 |
+| Data rows | 5 |
 | Header style | Unquoted |
 
 ## Columns
@@ -20,18 +20,22 @@ Status: WIP. This page records the structure of the `weapons.csv` Workbench cata
 | 1 | `weapon_id` |
 | 2 | `display_name` |
 | 3 | `weapon_type` |
-| 4 | `engine_class` |
-| 5 | `tags` |
-| 6 | `source_reference` |
-| 7 | `description` |
-| 8 | `sort_order` |
-| 9 | `active` |
+| 4 | `carry_mode` |
+| 5 | `engine_class` |
+| 6 | `tags` |
+| 7 | `fire_modes` |
+| 8 | `default_fire_mode` |
+| 9 | `burst_rounds` |
+| 10 | `source_reference` |
+| 11 | `description` |
+| 12 | `sort_order` |
+| 13 | `active` |
 
 ## Active values
 
 | Value | Rows |
 | --- | --- |
-| `false` | 3 |
+| `false` | 5 |
 
 ## Shared identifier columns
 
