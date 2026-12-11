@@ -60,7 +60,7 @@ Status: WIP. The groups come from page titles and sizes in the GDD page inventor
 | 2 | Time and save design | Time and Pacing, Time Settings catalog, Save and Profiles | Drafted on [Unity Time and Saves](UnityTimeAndSaves.html) |
 | 3 | Player and input | Player Character, Player Combat and Movement, Input Bindings, Prototype Controls and Weapon Handling | Drafted on [Unity Player and Input](UnityPlayerAndInput.html) |
 | 4 | Weapons and vehicles | Weapons, Vehicles and Collection Gear, Weapons catalog, Vehicle Types catalog | Drafted on [Unity Weapons](UnityWeapons.html) |
-| 5 | Hostiles and AI | Hostiles and Missions, Cultist Enemy Classes with its 11 tier pages, Hostiles catalog | Not started |
+| 5 | Hostiles and AI | Hostiles and Missions, Cultist Enemy Classes with its 11 tier pages, Hostiles catalog | Drafted on [Unity Hostiles](UnityHostiles.html) |
 | 6 | Mysticism and spells | Mysticism, Spell Data Model, Spellcasting Architecture, Spells and Tier Spells catalogs | Not started |
 | 7 | Personnel and care | Personnel, Personnel Conditions, Sobriety, Care and Recovery, Recreation and Places, Effect Levels and their catalogs | Not started |
 | 8 | Tasks, evidence and network | Tasks, Task Staffing and Prerequisites, Evidence Types and Resources, Evidence Processing and Loss, Network and Transfers | Not started |
