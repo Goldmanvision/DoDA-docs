@@ -7,9 +7,9 @@ Status: WIP. This page records the structure of the `hostiles.csv` Workbench cat
 | Item | Value |
 | --- | --- |
 | File | `data_authoring\source\hostiles.csv` |
-| SHA256 | `660C2BA78BE124A798D0D0AEAF4342B10EF61E84CFCBD5EC81FC26BA55EDF585` |
-| Size | 2867 bytes |
-| Columns | 13 |
+| SHA256 | `1535E339D94CCA9F6FAF0ED3D90D091B8097E8F795547B09718CC41E8F0AB101` |
+| Size | 2917 bytes |
+| Columns | 15 |
 | Data rows | 11 |
 | Header style | Unquoted |
 
@@ -24,12 +24,14 @@ Status: WIP. This page records the structure of the `hostiles.csv` Workbench cat
 | 5 | `tier_id` |
 | 6 | `cultist_class` |
 | 7 | `cultist_variant` |
-| 8 | `authored_only` |
-| 9 | `placeholder` |
-| 10 | `source_reference` |
-| 11 | `description` |
-| 12 | `sort_order` |
-| 13 | `active` |
+| 8 | `vial_drop_min` |
+| 9 | `vial_drop_max` |
+| 10 | `authored_only` |
+| 11 | `placeholder` |
+| 12 | `source_reference` |
+| 13 | `description` |
+| 14 | `sort_order` |
+| 15 | `active` |
 
 ## Active values
 
@@ -61,18 +63,18 @@ The text below was copied on 2026-11-30 from the Workbench Data Review section [
 
 ## Approved vial drop schema
 
-Status: approved design decisions (GDD-709, owner approval December 9, 2026) and the vial table design that followed (GDD-768, owner decision December 10, 2026). The two Workbench vial tables are installed (GDD-769). The two range fields on `hostiles.csv` are approved but not implemented. The columns table above shows `hostiles.csv` as captured on 2026-12-11 and does not include them.
+Status: approved design decisions (GDD-709, owner approval December 9, 2026) and the vial table design that followed (GDD-768, owner decision December 10, 2026). The two Workbench vial tables are installed (GDD-769). The two range fields were added to `hostiles.csv` as optional columns in doda-core commit b8c97579a899c98171667168ff9a21877ca94331 on branch feature/workbench-data-bridge (GDD-777). The Workbench validates and exports them, and all 11 rows leave them blank.
 
 Each hostile that carries vials has a total range across all vial types. Which vials a Cultist may carry is held in a separate table by Cultist class and variant.
 
-### Fields on hostiles.csv (approved, not implemented)
+### Fields on hostiles.csv
 
 | Field | Rule |
 | --- | --- |
 | `vial_drop_min` | Whole number, 0 or more. The fewest vials dropped in total across all types. |
 | `vial_drop_max` | Whole number, at least `vial_drop_min`. The most vials dropped in total across all types. |
 
-Both fields are blank together or set together. A blank pair means no vial rule. GDD-768 keeps the numeric range here and leaves the amount text on the vial assignment rows.
+Both fields are blank together or set together. A blank pair means no vial rule. GDD-768 keeps the numeric range here and leaves the amount text on the vial assignment rows. The Workbench form shows both as plain text fields, and no row has a value yet.
 
 ### Vial tables in the Workbench
 
@@ -94,7 +96,7 @@ Both fields are blank together or set together. A blank pair means no vial rule.
 
 ### Validation
 
-- Approved for the range fields, not implemented: reject a minimum above the maximum.
+- Range fields, implemented in `doda_hostile_rules.py` (GDD-777): both blank or both set, whole numbers 0 or more, and a maximum at least the minimum.
 - Designed in GDD-768 and installed in GDD-769 for `alchemy_vials`: ids match the Workbench id pattern, `cultist_class` is in CULTIST_CLASS, `vial_id` exists in `vial_roles`, no duplicate class, variant and vial combination, a variant with a no-vials row has no other rows, real rows have an amount, each color is in VIAL_COLOR and unique per role, and every row has a source reference.
 - The GDD-709 rules that referred to `hostile_vial_types.csv` (unknown `hostile_id` or `vial_role`, vial types on a hostile with no range, a warning for a range with no types) have no table to apply to and are not carried forward.
 
@@ -104,7 +106,7 @@ Both fields are blank together or set together. A blank pair means no vial rule.
 - `tier_id` in `hostiles.csv` refers to mission tiers. The Cultist class and variant are carried by `cultist_class` and `cultist_variant` (GDD-757).
 - How vial types are chosen within the total (weights) is undecided.
 - Drop values other than vials are undefined.
-- Implementing `vial_drop_min` and `vial_drop_max` in the Workbench needs separate owner approval.
+- Entering values for `vial_drop_min` and `vial_drop_max` is a separate data change, and the planned tier values above are not entered. No check ties a range to the `alchemy_vials` rows.
 
 ## Design status
 
