@@ -98,3 +98,15 @@ Recorded as GDD-851 to GDD-853, December 11, 2026.
 - Data sizes and transfer rates should follow the real world. A stack of 200 papers and 20 photographs should be unfeasible to send through TOST, although the player could in principle wait in real time at the mission area for it to finish. A single very high value piece of evidence should be possible to send without much trouble or queue time.
 - Hard drives weigh about the same as they always have, so modern hard drive weights are used. This removes hard drives from the placeholder weights in GDD-850.
 - Open: whether TOST sends only all collected evidence (GDD-842) or lets the player pick items, since the single high value item case reads as picking; whether transfer speeds are 1993 to 1999 dial-up era rates or modern rates; the data size per evidence type, including how paper is scanned; and the estimated transfer time at which TOST stops being worth using.
+
+## Update, December 11, 2026: item selection and mission-locked evidence
+
+Recorded as GDD-854 to GDD-856. This amends GDD-842, where TOST had one option, transfer all collected evidence.
+
+- The player picks the items to send through TOST.
+- If an item is still transferring when the player exits the level, the connection times out. The collected evidence that has not been transferred is submitted automatically as unprocessed evidence at the end of the mission.
+- Reason for TOST: a mission can require the player to send evidence that cannot leave the mission area. The term for this type of evidence has not been created yet; this page uses the placeholder mission-locked evidence.
+- Mission-locked evidence is the exception to the timed-out automatic submission. The player must stay in the mission area and complete the transfer before the objective is complete.
+- If every method of TOST is destroyed or inoperable before the player has sent the mission-locked evidence, the mission is failed and the player cannot replay it. The owner compared this to defending the hostage in Rainbow Six: Siege.
+- TOST may still be removed (see the dev note above).
+- Open: the final term for mission-locked evidence; whether mission authoring must make it a digital category, since chemical and physical evidence cannot be sent through TOST; whether its data size must be feasible at the transfer rate; what happens if the player exits before the transfer completes and whether that fails the mission; what counts as inoperable; whether the objective completes when the transfer ends or after the 2-minute sign-off; how a mission that cannot be replayed is stored in saves; and the transfer rate question in GDD-853.
