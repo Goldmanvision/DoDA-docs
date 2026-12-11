@@ -1,0 +1,76 @@
+# Unity Territory and Missions
+
+Status: WIP. Added December 11, 2026. Documentation only. Nothing here is implemented or tested in Unity. Child of [Unity Implementation Guide](UnityImplementationGuide.html). It builds on [Unity Foundation](UnityFoundation.html), [Unity Time and Saves](UnityTimeAndSaves.html), [Unity Personnel and Care](UnityPersonnelAndCare.html), [Unity Tasks, Evidence and Network](UnityTasksEvidenceAndNetwork.html) and [Unity Department and Progression](UnityDepartmentAndProgression.html). The owner approved the design below as proposals on December 11, 2026 (GDD-836, GDD-837). Parts marked open are not decided.
+
+## Source GDD pages
+
+- [Territories and Maps](TerritoriesAndMaps.html), [Tier 6 Gate and Capstone](Tier6GateAndCapstone.html), [Core Gameplay Loop](CoreGameplayLoop.html), [Effect Levels](EffectLevels.html), [Prototype Mission System](PrototypeMissionSystem.html), [Prototype Map Sequence](PrototypeMapSequence.html) and [Legacy Prototype Overview](LegacyPrototypeOverview.html).
+- The catalog pages: [Territories](TerritoriesCatalog.html), [Greater Territories](GreaterTerritoriesCatalog.html), [Greater Territory Tags](GreaterTerritoryTagsCatalog.html), [Greater Territory Tag Links](GreaterTerritoryTagLinksCatalog.html), [Map Formats](MapFormatsCatalog.html), [Maps](MapsCatalog.html), [Territory Settings](TerritorySettingsCatalog.html), [Authored Missions](AuthoredMissionsCatalog.html), [Authored Mission Objectives](AuthoredMissionObjectivesCatalog.html) and [Effect Levels](EffectLevelsCatalog.html).
+- Generated exports in `doda-core\generated\data`: `territory_catalog.json` (territories and settings, with fixed-point values at a scale of 10000) and `authored_mission_catalog.json` (one authored mission). Where the greater territories, tags, formats and maps are exported has not been established (GDD-839).
+
+## What the data holds today
+
+- Six greater territories and four operational territories, all inactive: Ebon Falls (starting), Roswell (plot), Unknown Kaddath (player only, agents not allowed) and the Serena River Site (plot). Population is blank on all four. One territory ID in the export is spelled `TERR_ROSEWELL` while its display name is Roswell.
+- 20 terrain tags in five categories with 27 links to greater territories, six map formats (four mission formats, a planned hub and a planned transit map) and four base maps. MAP04, the assault map, has no objective yet.
+- 14 territory settings, of which three are active: starting Evidence 900, Lead base cost 100 and Lead growth 10 percent. The team size limit of 4 is inactive. Three Tier 6 gate settings are decided (minimum Preparedness 501, minimum 10 operational territories, check interval one budget cycle), and the capstone Lead cost and minimum funding are undecided.
+- One authored mission, the first of the Tier 5 capstone chain (player only, no map, no objectives, inactive). The authored mission objectives table is empty.
+- A territory, a mission area and a map are different things. Entering a mission loads a map. Deployed agents are resolved through stats and dice with no map.
+- The generator contract is open: the data describes a mission-area map generator, and the Unity plan is to assemble missions from prefabs, placement routines and Workbench data. The fields that bridge a mission, an objective, a prefab and a placement rule are not defined.
+- The prototype missions (informant, terminal, secondary file) were hand-coded in ZScript with a director, state, evidence ledger and placed objects. The engine-specific code does not carry into Unity.
+
+## Design
+
+Approved as proposals, recorded as GDD-836.
+
+- **Data.** Both exports are read into read-only definitions with the shared loader. A small `FixedPoint` helper converts scaled integers so no other code touches the scale of 10000.
+- **Territories.** A `TerritoryState` holds locked, unlocked or operational, and the unlock method (at start or a plot event). Plot events are the permanent milestone flags from the department entry. How a Congressional Support territory grant becomes a concrete generated territory is open.
+- **Leads and mission areas.** A Lead is bought with Evidence at the stored price and opens a mission area in a territory. A `MissionArea` holds the territory, tier, chosen map, persistence timer and deployment state. An operational territory offers missions from every unlocked tier, weighted equally, picked by the saved seeded generator.
+- **One mission model.** Generated and authored missions share one model: kind, chain, tier, map, objectives and a player-only flag. The prototype hand-coded missions are not a third kind. Their flow (objective, extraction authorized, extracted, debriefed) is the shared lifecycle, with failed and aborted states.
+- **Director.** A `MissionDirector` is a plain C# service that owns all mission state. Scene objects (terminals, pickups, extraction points, informants) are thin components that send events to the director and never hold state.
+- **Map loading.** A map entry in the data names a Unity scene. A map loads as a single scene by default. Additive loading is used when a map or area is large enough to need it, and the owner decided on December 11, 2026 to keep it for that (GDD-836).
+- **Deployment.** A `DeploymentResolver` resolves agent deployments by stats and dice from the saved generator, with no map. It takes a team of up to 4, applies the personnel condition gate and qualifications, and returns success, failure, incapacity or death plus evidence. The formulas are placeholders in the tuning asset.
+- **Debrief.** The debrief stores a last-mission report in the campaign state and records the result for the success-rate list used by the budget cycle.
+- **Tier 6 gate.** A `Tier6GateEvaluator` runs once per budget cycle after Tier 5 unlocks and returns a list of reasons. Settings that are not configured block the gate, so a missing value can never pass it. The capstone Lead purchase does not advance the ordinary price counter, and eligibility is not rechecked after it.
+- **Open world.** Free roaming through generated towns was considered and dropped from the scope of this project on December 11, 2026 (GDD-836).
+
+## Mission Evidence
+
+Recorded as GDD-837.
+
+- Evidence collected in a mission is credited at extraction. If the player dies or aborts, it is lost (Option B).
+- Exception, in the owner words: a player with a laptop, or at a computer found in the level, can send Evidence out before extraction. The player equips the laptop with both hands, which enters FOIMS-X. A standard computer must be connected to the internet (transfer system enabled), and then the player logs in to FOIMS-X. The player queues the evidence transfer and can then put the laptop away or leave the computer. This uses the existing transfer system.
+- Every category can be sent except chemical forensics. Visual evidence needs a digital camera or a portable scanner. Computer equipment upgrades will be expanded later, and laptop behavior and fragility are not designed.
+- This extends the rule on [Department Management](DepartmentManagement.html) that the player uses FOIMS-X only at HQ terminals. That page needs updating when the owner confirms the details (GDD-839).
+
+## Tests
+
+EditMode, no scene: fixed-point conversion, grant totals, unlock methods, the mission state machine (extraction stays locked until the objective is done), the team limit of 4, reproducible equal-weight tier picks, the deployment resolver with placeholder values, the gate evaluator with unset settings, the capstone price counter, and the Evidence credit rule at extraction, death and abort.
+
+## Open items
+
+Recorded as GDD-839.
+
+- Whether the strategic clock speeds up while the player uses FOIMS-X inside a mission.
+- Whether a queued transfer survives the player dying or aborting, and whether it is lost on link failure like any other transfer.
+- Which categories count as visual Evidence, whether physical items can be sent, and whether the digital camera and portable scanner exist in the equipment catalog.
+- Laptop behavior, fragility and design, and the computer equipment upgrades.
+- The generator contract, the tag-to-content mapping, mission persistence time, the open mission area cap, and the objectives, maps and chain missions for the capstone.
+- How a Congressional Support territory grant becomes a concrete territory, and the deployment qualification for the Serena River Site.
+- Where the greater territories, tags, formats, maps, mission tiers and Congressional Support exports live.
+- Whether a save can be made in the middle of a mission.
+
+## Unity documentation
+
+Unity documentation describes Unity and is not evidence of a DoDA design decision. The links below were confirmed under the local `en` directory when this page was written.
+
+- [JsonUtility](../../en/ScriptReference/JsonUtility.html)
+- [ScriptableObject (manual)](../../en/Manual/class-ScriptableObject.html)
+- [ScriptableObject (scripting)](../../en/ScriptReference/ScriptableObject.html)
+- [SceneManager](../../en/ScriptReference/SceneManagement.SceneManager.html)
+- [SceneManager.LoadSceneAsync](../../en/ScriptReference/SceneManagement.SceneManager.LoadSceneAsync.html)
+- [LoadSceneMode](../../en/ScriptReference/SceneManagement.LoadSceneMode.html)
+- [MonoBehaviour](../../en/ScriptReference/MonoBehaviour.html)
+
+## For readers from Unreal or GZDoom
+
+In Unreal, a mission director plays the role of a game mode plus a mission subsystem, and map loading maps to level streaming and World Partition for large worlds. In GZDoom the prototype hard-coded missions in ZScript with MAPINFO chaining the levels (see [Prototype Mission System](PrototypeMissionSystem.html)). In Unity the director is plain C#, maps are scenes, and additive loading is used only for large maps and areas.

@@ -61,3 +61,7 @@ Unity documentation describes Unity and is not evidence of a DoDA design decisio
 ## For readers from Unreal or GZDoom
 
 In Unreal, the metrics and levels map to Data Tables or Data Assets, and the campaign state to a game instance object saved with a save game. The command objects play the role of player controller requests that a game mode validates. In GZDoom the prototype kept department state in a native C++ module with ZScript reading snapshots (see [Department Management](DepartmentManagement.html)). In Unity the simulation is plain C# on the strategic clock, and the UI reads snapshots and sends commands in the same way.
+
+## Correction, December 11, 2026
+
+Three Tier 6 final gate settings were decided by the owner on December 1, 2026: minimum Preparedness 501, minimum 10 operational territories and a check interval of one budget cycle. The capstone Lead cost and minimum funding are undecided. Statements above that the gate is not configured refer to the requirement references in the export, not to these settings. The territory and settings export is `territory_catalog.json` (GDD-840). See [Unity Territory and Missions](UnityTerritoryAndMissions.html).

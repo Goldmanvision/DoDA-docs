@@ -71,3 +71,7 @@ Unity documentation describes Unity and is not evidence of a DoDA design decisio
 ## For readers from Unreal or GZDoom
 
 In Unreal, the closest match is a set of Data Tables or Data Assets for the definitions, with each person's stats as attributes on a plain object that goes into a save game. The `ConditionTuningDef` ScriptableObject is the data asset. GZDoom had no management layer. In the prototype a native C++ module held the department state and ZScript only read snapshots of it (see [Department Management](DepartmentManagement.html)). In Unity the simulation is plain C# that runs on the strategic clock, and the UI reads snapshots in the same way.
+
+## Correction, December 11, 2026
+
+The Effect Levels catalog and its design page have now been read. It has 49 rows: seven scales of seven levels (Minimal, Very Low, Low, Moderate, High, Very High, Full). Four scales have values: stress reduction and fatigue cost per strategic minute, and hunger restored and intoxication gained as percentages of the range. Energy restore, stress gain and hunger loss have no values. This narrows the open item above about missing effect-level numbers and the unread catalog (GDD-840). See [Effect Levels](EffectLevels.html).
