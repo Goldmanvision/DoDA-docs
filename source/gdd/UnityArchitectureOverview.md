@@ -163,3 +163,7 @@ Status: WIP. Added December 11, 2026. The options table above is the December 1 
 Source-supported finding (GDD-782): the Unity project at `E:\Dev\Unity-DoDA` has no `Assets\StreamingAssets`, `Assets\Resources` or `Assets\Data` folder, so no loader, importer or data folder exists yet.
 
 Unity references for this route: [Application.streamingAssetsPath](../../en/ScriptReference/Application-streamingAssetsPath.html), [Application.persistentDataPath](../../en/ScriptReference/Application-persistentDataPath.html), [JsonUtility](../../en/ScriptReference/JsonUtility.html), [StreamingAssets](../../en/Manual/StreamingAssets.html) and [JSON serialization](../../en/Manual/json-serialization.html). These pages describe Unity and are not evidence of a DoDA design decision.
+
+## Unity foundation, December 11, 2026
+
+Status: WIP. Added December 11, 2026. The proposed assemblies, the data loading classes and the spike tests are on [Unity Foundation](UnityFoundation.html). The owner approved JsonUtility for the spike and the new page (GDD-784). Everything on that page except those two items is proposed.
