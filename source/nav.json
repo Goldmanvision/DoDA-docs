@@ -253,6 +253,7 @@
     { "id": "unity-weapons", "title": "Unity Weapons", "source": "source/gdd/UnityWeapons.md", "output": "pages/UnityWeapons.html", "type": "markdown", "parent": "unity-implementation-guide" },
     { "id": "unity-hostiles", "title": "Unity Hostiles", "source": "source/gdd/UnityHostiles.md", "output": "pages/UnityHostiles.html", "type": "markdown", "parent": "unity-implementation-guide" },
     { "id": "unity-spells", "title": "Unity Spells", "source": "source/gdd/UnitySpells.md", "output": "pages/UnitySpells.html", "type": "markdown", "parent": "unity-implementation-guide" },
+    { "id": "unity-personnel-and-care", "title": "Unity Personnel and Care", "source": "source/gdd/UnityPersonnelAndCare.md", "output": "pages/UnityPersonnelAndCare.html", "type": "markdown", "parent": "unity-implementation-guide" },
     { "id": "spell-data-model", "title": "Spell Data Model", "source": "source/gdd/SpellDataModel.md", "output": "pages/SpellDataModel.html", "type": "markdown", "parent": "mysticism" },
     { "id": "spellcasting-architecture", "title": "Spellcasting Architecture", "source": "source/gdd/SpellcastingArchitecture.md", "output": "pages/SpellcastingArchitecture.html", "type": "markdown", "parent": "mysticism" }
   ],
