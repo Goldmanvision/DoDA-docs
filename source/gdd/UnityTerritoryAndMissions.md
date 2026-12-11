@@ -119,3 +119,15 @@ Recorded as GDD-857 and GDD-858. The full lifecycle is on [Unity Tasks, Evidence
 - A ROSE is not Collected Evidence when it is picked up. It stays a ROSE until it is sent through TOST, and then it becomes Unprocessed Evidence. This is the exception to the automatic submission at the end of a mission.
 - Evidence that is sent through TOST becomes Unprocessed Evidence directly. This corrects the wording above that transferred evidence converts into collected evidence at HQ.
 - Collected Evidence that is not sent becomes Unprocessed Evidence automatically when the player returns to HQ or exits the level, and is kept in Evidence Storage.
+
+## Update, December 11, 2026: ROSE return and vases
+
+Recorded as GDD-859 and GDD-860.
+
+- A ROSE must be returned to its original location after TOST. The original location (the prefab, texture or object) is called a vase. The player cannot exit the level without dropping the ROSE or placing it back in its vase.
+- A ROSE returned to the wrong vase, or in the wrong order, brings a penalty of severity still to be decided. For now, a ROSE that is returned incorrectly does not count as Unprocessed Evidence after the mission exit. The in-world reason is that the cultists found the misplaced item and changed their plans, which makes the evidence useless.
+- The player has to remember, or take physical notes of, where each ROSE goes.
+- A vase is an interactable prefab with two visual states, in place and out of place. When the player interacts with it (F key) and it holds a ROSE, the ROSE is hidden in the prefab and added to the player inventory. When the player interacts with the vase again, the ROSE is shown again and removed from the inventory. This works whether or not the ROSE was sent through TOST.
+- Example: a desk prefab with a paper file box that has a yellow cult sign painted on it. If the file box holds the ROSE, picking it up leaves the box open and empty, and returning it restores the undisturbed state. The papers are the ROSE and the desk and file box are the vase.
+- Digital ROSEs, such as files on a floppy disk, CD or Zip drive, are picked up, inserted into a computer or laptop, sent through TOST, ejected and returned to the vase. Vases for them can be drawers, computers or laptops without internet access, shelves, and the pockets of dead or incapacitated cultists.
+- Open: the penalty severity; what wrong order means; whether dropping a ROSE counts as an incorrect return; whether a ROSE that was sent through TOST is lost if it is returned incorrectly; whether the objective completes at the transfer or after the return; what happens when the player interacts with a vase that holds no ROSE; whether the game ever gives a hint of where a ROSE belongs; and whether Workbench evidence definitions need a vase reference (a Workbench change request).

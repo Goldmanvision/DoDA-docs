@@ -110,3 +110,7 @@ Recorded as GDD-857 and GDD-858.
 - Lifecycle: HE, then CE or ROSE once collected. A CE is sent through TOST or stored at HQ on level exit, and a ROSE can only be sent through TOST. Both become UE. The player assigns an analyst to a facility, then assigns that analyst to the UE. Processing success makes it PE, and processing failure destroys the evidence.
 - PE is used to purchase Mission Leads. Mission Leads purchase new Territories made of new mission areas, with higher tier enemies and higher value evidence and loot.
 - Open: whether a ROSE takes inventory room and weight, and whether it can be dropped or stolen; whether a ROSE destroyed in the field fails the mission; what happens if the player exits with an untransferred ROSE; and a ROSE flag on the Workbench evidence definitions, which is a Workbench change request.
+
+## Update, December 11, 2026: ROSE return and vases
+
+Recorded as GDD-859 and GDD-860. A ROSE that has been picked up is in the player inventory. After it is sent through TOST it must be returned to its vase before the player exits the level. See [Unity Territory and Missions](UnityTerritoryAndMissions.html) for the rules, the penalty and the open questions. A ROSE that is returned incorrectly does not count as Unprocessed Evidence after the mission exit.
