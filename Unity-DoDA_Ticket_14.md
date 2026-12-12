@@ -17,7 +17,7 @@ The owner approved the design as a proposal on December 12, 2026 (GDD-886). It i
 
 ## Proposed work and acceptance criteria
 
-1. Add an is_rose column, TRUE or FALSE, to evidence_type_instances.csv. Every existing row is FALSE. Any other value is a validation error.
+1. Add an is_rose column to evidence_type_instances.csv, written as lowercase true or false like the existing active column. Every existing row is false. Any other value is a validation error.
 2. Add vase_types.csv with vase_type_id, display_name, description, sort_order and active. It starts with no rows.
 3. Add evidence_vase_rules.csv with evidence_instance_id, vase_type_id, active and notes, keyed by both IDs.
 4. Validation errors: duplicate IDs; a rule whose evidence instance does not exist or is not a ROSE; a rule whose vase type is unknown or inactive.
@@ -41,7 +41,7 @@ The owner approved the ticket and accepted the five recommended decisions on Dec
 - Module: the is_rose column change goes in the existing evidence instance rules module. The vase types table, the evidence vase rules table, their validation and the export go in a new module in doda-core, following the one-module-per-rules-slice pattern of the network and authored mission rules.
 - GUI editors: not in this ticket. The two new tables are edited as CSV for now, and editors are a separate later ticket.
 - Export: its own JSON file, not a section of an existing export.
-- Staleness: the first step of the work is a read-only check of whether evidence_type_instances.csv feeds the department export freshness check. If it does, Export All and a pk3 rebuild follow the change, and the ticket records that.
+- Staleness: resolved on December 12, 2026 (GDD-893). The department freshness check hashes only the files in the exporter table list, and evidence_type_instances.csv does not appear by name in the department exporter, so the new column does not make the department export stale and needs no Export All or pk3 rebuild. The evidence rules export (generated/data/evidence_type_instances.json) is separate and is regenerated through the rules exports. The first step of commit 1 confirms the table list directly.
 - Branch: feature/workbench-data-bridge.
 
 ## Evidence checklist
@@ -51,7 +51,7 @@ The owner approved the ticket and accepted the five recommended decisions on Dec
 
 ## Implementation record
 
-Not started.
+Not started. Staleness check recorded December 12, 2026 in GDD-893; no code written.
 
 ## Acceptance record
 
