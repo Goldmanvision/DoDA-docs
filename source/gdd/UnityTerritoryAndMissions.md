@@ -244,3 +244,15 @@ Open items that need the owner:
 - The penalty severity, what wrong order means, and whether dropping a ROSE counts as an incorrect return (GDD-860).
 - Whether the full list of evidence instances (only the first seven rows were seen) holds other columns that affect the flag.
 - Which vase types exist; the table starts empty until the owner supplies them.
+
+## Update, December 12, 2026: vase picker committed in Unity-DoDA
+
+Recorded as GDD-887. Steps 1 to 3 of the vase picker were committed and pushed to main in the Unity-DoDA repository as 04bffa6 (parent d889ef4), with a normal push and no force. The commit holds 27 files: the whole Assets/DoDA/Data folder (26 files, with the runtime, Editor and test assemblies) and the folder Data.meta file. Before this commit the folder was untracked, so the code and the 19 passing tests (GDD-885) were not in version control. The earlier commit d97279f in GDD-884 belongs to the documentation repository, not to Unity-DoDA.
+
+Open item for the owner: 18 other changes in the Unity-DoDA working tree were left untouched and uncommitted.
+
+- Deleted: Assets/Editor.meta, Assets/Editor/HubForceResolve.cs and its .meta file.
+- Modified: four files under Assets/Settings, Packages/packages-lock.json, and five files under ProjectSettings.
+- Untracked: Assets/Settings/Build Profiles and its .meta file, ProjectSettings/Packages, ProjectSettings/SceneTemplateSettings.json, and testResults/.
+
+Whether these come from a Unity version change or from opening the project is not established. The owner decides what to commit, revert or ignore; testResults/ probably belongs in the ignore file.
