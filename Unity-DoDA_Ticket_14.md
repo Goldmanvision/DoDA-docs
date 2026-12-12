@@ -3,7 +3,7 @@
 Date proposed: December 12, 2026
 Status: APPROVED / SCOPE LOCKED
 Date approved: December 12, 2026
-Implementation: Not started
+Implementation: In progress (commit 1 of 4 done)
 Acceptance: Not accepted
 Depends on: None recorded
 
@@ -51,7 +51,7 @@ The owner approved the ticket and accepted the five recommended decisions on Dec
 
 ## Implementation record
 
-Not started. Staleness check recorded December 12, 2026 in GDD-893; no code written.
+Staleness check recorded December 12, 2026 in GDD-893. Commit 1 of 4 done December 12, 2026 in doda-core, commit c6182d725cc6ab1124ca58e7de5abddc8761907b on feature/workbench-data-bridge (GDD-894): the is_rose column was added to evidence_type_instances.csv just before active, with validation that accepts only true or false (case-insensitive), the isRose field in the evidence export, the registry field, and tests. Every existing row is false. The full suite ran 1,542 tests before and 1,544 after, all passing. Work items 2 to 6 are not started, and acceptance is not done.
 
 ## Acceptance record
 
