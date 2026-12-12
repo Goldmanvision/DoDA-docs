@@ -197,3 +197,12 @@ Recorded as GDD-882. Unity documentation describes Unity and is not evidence of 
 - [Assembly definitions introduction](../../en/Manual/assembly-definitions-intro.html)
 - [Creating assembly definitions](../../en/Manual/assembly-definitions-creating.html)
 - [Referencing assembly definitions](../../en/Manual/assembly-definitions-referencing.html)
+
+## Update, December 12, 2026: vase picker code step 1
+
+Recorded as GDD-883. The owner approved starting the vase picker code on December 12, 2026. This is the first step only: the validation rule and its EditMode tests. The owner ran the tests in the Unity Test Runner and reported that all tests were successful.
+
+- Created under the Unity project at Assets\DoDA\Data: Runtime\DoDA.Data.asmdef, Runtime\RoseVaseValidator.cs, Tests\Editor\DoDA.Data.Tests.asmdef and Tests\Editor\RoseVaseValidatorTests.cs.
+- RoseVaseValidator.Validate is a plain C# function that takes whether a target is set, whether it is in the same scene, the vase type ID and the allowed type IDs, and returns a combination of issues: none, no target, different scene, vase type not allowed and rules not loaded. A null allowed list means the Workbench export is not loaded, so no type warning is given. Type IDs are compared exactly, with case.
+- Not yet implemented from the approved design (GDD-879): the RoseObject and VaseObject components, the custom Inspector, pick mode, Undo handling, reading the Workbench export, and the DoDA.Editor assembly.
+- The DoDA.Data and DoDA.Data.Tests assembly names and the Assets\DoDA\Data layout now exist in the Unity project. Unity documentation: [Assembly definition files](../../en/Manual/assembly-definition-files.html) and [Creating assembly definitions](../../en/Manual/assembly-definitions-creating.html). Unity documentation is not evidence of a DoDA design decision.
