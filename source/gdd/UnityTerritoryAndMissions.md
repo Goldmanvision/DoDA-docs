@@ -279,3 +279,26 @@ Open items for the three Workbench change requests (GDD-876, GDD-877 and GDD-878
 - GDD-877 ROSE flag: designed in GDD-886. Open: the vase type list, several ROSEs in one vase (GDD-861), and the return penalty details (GDD-860).
 - GDD-878 any-of objectives: designed here. Open: the evidence point threshold and other parameters, and whether the three proposed condition kinds are the right first set.
 - None of the three is applied in the Workbench. Each needs a scoped ticket before any code.
+
+## Update, December 12, 2026: evidence transfer rules design
+
+Recorded as GDD-889. The owner approved this design as a proposal on December 12, 2026. It is the data shape for the change request GDD-876. Nothing is applied in the Workbench and no code is written.
+
+The basis is GDD-876: digital evidence can be transferred digitally; chemical and physical evidence cannot and must be carried by the agent or analyst; paper is visual evidence and must be scanned first; the routes are mission area to HQ and HQ to HQ; transfer, data and weight values stay placeholders (GDD-868).
+
+- New table transfer_routes.csv with route_id, display_name, from_kind (MISSION_AREA or HQ), to_kind (HQ), sort_order and active. Seeded with the two routes of GDD-876.
+- New table evidence_transfer_rules.csv keyed by evidence_resource_id (the category in evidence_type_instances.csv, such as EVIDENCE_PAPER) and route_id, with transfer_mode, requires_scan, carrier_roles, data_size, weight, active and notes.
+- transfer_mode is DIGITAL, CARRIED or SCAN_THEN_DIGITAL, checked against a new enum catalog group. data_size and weight stay blank, meaning unconfigured, as in the task templates (GDD-868).
+- Seeded only with what GDD-876 states: digital evidence is DIGITAL, chemical evidence is CARRIED, and paper is SCAN_THEN_DIGITAL.
+- Validation errors: an unknown category or route; a duplicate key; SCAN_THEN_DIGITAL without requires_scan; CARRIED without carrier roles or with roles other than AGENT and ANALYST; a DIGITAL or SCAN_THEN_DIGITAL rule that has carrier roles.
+- Validation warning: an active evidence category with no rule.
+- Export: an evidenceTransferRules section in the network transfer rules JSON with the contract version raised. DIGITAL and SCAN_THEN_DIGITAL rules use the existing transfer state machine in doda_network_rules.py.
+
+Conflict to resolve: GDD-870 says a failed digital transfer is restarted and loses nothing, while the Workbench network contract of October 7, 2026 (INT-03) says a link failure during an active transfer loses it. The newer GDD-870 is expected to supersede INT-03, but the contract is not changed and the owner has not confirmed.
+
+Open items for the owner:
+
+- Whether photographic, audio and video evidence is digital or carried. GDD-876 names only digital, chemical, physical and paper, so no rows are seeded for them.
+- Whether a scanned paper original must still be carried afterward.
+- All transfer, data and weight values.
+- Whether GDD-870 supersedes INT-03.
