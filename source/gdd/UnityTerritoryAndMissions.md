@@ -206,3 +206,12 @@ Recorded as GDD-883. The owner approved starting the vase picker code on Decembe
 - RoseVaseValidator.Validate is a plain C# function that takes whether a target is set, whether it is in the same scene, the vase type ID and the allowed type IDs, and returns a combination of issues: none, no target, different scene, vase type not allowed and rules not loaded. A null allowed list means the Workbench export is not loaded, so no type warning is given. Type IDs are compared exactly, with case.
 - Not yet implemented from the approved design (GDD-879): the RoseObject and VaseObject components, the custom Inspector, pick mode, Undo handling, reading the Workbench export, and the DoDA.Editor assembly.
 - The DoDA.Data and DoDA.Data.Tests assembly names and the Assets\DoDA\Data layout now exist in the Unity project. Unity documentation: [Assembly definition files](../../en/Manual/assembly-definition-files.html) and [Creating assembly definitions](../../en/Manual/assembly-definitions-creating.html). Unity documentation is not evidence of a DoDA design decision.
+
+## Update, December 12, 2026: vase picker code step 2
+
+Recorded as GDD-884. The owner approved step 2 on December 12, 2026. The Unity Test Runner results file TestResults_20261212_015011.xml reports 15 of 15 EditMode tests passed, with none failed, skipped or inconclusive, in the DoDA.Data.Tests assembly. That is the 10 validator tests from step 1 and 5 component tests.
+
+- Created under the Unity project at Assets\DoDA\Data: Runtime\VaseObject.cs, Runtime\RoseObject.cs and Tests\Editor\RoseVaseComponentTests.cs.
+- VaseObject is a MonoBehaviour with one private serialized text field, vaseTypeId, empty by default, and a read-only VaseTypeId property. RoseObject is a MonoBehaviour with one private serialized VaseObject field, targetVase, null by default, and a read-only TargetVase property. Both carry DisallowMultipleComponent and hold data only.
+- The tests check the defaults, the serialized field names and types, which the Inspector step will rely on, and that both components carry the DisallowMultipleComponent attribute. A test that adds a component twice was not written, because it is not known whether Unity enforces the attribute for script calls.
+- Not yet implemented from the approved design (GDD-879): the custom Inspector, pick mode, Undo handling, reading the Workbench export and the DoDA.Editor assembly.
