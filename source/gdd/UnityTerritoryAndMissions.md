@@ -225,3 +225,22 @@ Recorded as GDD-885. The owner approved step 3 on December 12, 2026. The Unity T
 - Pick mode listens for the next Scene view click, finds the VaseObject on the clicked object or its parents, and assigns it through the serialized property, which records Undo and marks the scene changed. Escape cancels.
 - Owner screenshots show a ROSE_001 object with the RoseObject component, Target Vase set to VASE_001, and the Workbench rules not loaded box. The owner reported the manual pick checks as passed, as a summary and not step by step.
 - Not yet implemented from the approved design (GDD-879): reading the Workbench rules export, so the allowed vase type is never checked and the Inspector always shows rules not loaded, and highlighting the target in the Scene view.
+
+## Update, December 12, 2026: ROSE flag and vase rules design
+
+Recorded as GDD-886. The owner approved this design as a proposal on December 12, 2026. It answers how Workbench rules name the allowed vase types for each evidence type, which was open in GDD-872, and it is the data shape for the change request GDD-877. Nothing is applied in the Workbench and no Unity code changes.
+
+- ROSE flag: a new is_rose column, TRUE or FALSE, on evidence_type_instances.csv. Every existing row becomes FALSE. The flag sits on the evidence instance, not on the category such as EVIDENCE_PAPER, because only some items of a category are ROSEs (GDD-863).
+- Vase types: a new table vase_types.csv with vase_type_id, display_name, description, sort_order and active. A vase type is the kind of holder. Color and pattern vary between missions and are not part of the type (GDD-863). The IDs are the values of the Unity vaseTypeId field. The table starts empty.
+- Allowed vase types: a new table evidence_vase_rules.csv with evidence_instance_id, vase_type_id, active and notes. Each row says that ROSE evidence may be returned to that vase type. The evidence definition holds no vase reference (GDD-877), and individual ROSE-to-vase links stay in the Unity Editor (GDD-870).
+- Validation errors: duplicate IDs; a rule row whose evidence ID is unknown or is not a ROSE; a rule row that points at an unknown or inactive vase type; an is_rose value that is not TRUE or FALSE.
+- Validation warning: an active ROSE evidence type with no allowed vase types.
+- Export: a JSON file with vaseTypes, roseEvidence and allowedVaseTypesByEvidence and a contractVersion, following the existing rules modules.
+- Unity link, a later separate code step: RoseObject gets an evidenceInstanceId field so the validator can choose the allowed list. The current validator takes a single list, so this needs its own reviewed step.
+
+Open items that need the owner:
+
+- How a vase that holds several ROSEs affects the rules (GDD-861).
+- The penalty severity, what wrong order means, and whether dropping a ROSE counts as an incorrect return (GDD-860).
+- Whether the full list of evidence instances (only the first seven rows were seen) holds other columns that affect the flag.
+- Which vase types exist; the table starts empty until the owner supplies them.
