@@ -1,7 +1,8 @@
 # Ticket 14 - Workbench ROSE Flag and Vase Rules
 
 Date proposed: December 12, 2026
-Status: PROPOSED / NOT APPROVED / SCOPE NOT LOCKED
+Status: APPROVED / SCOPE LOCKED
+Date approved: December 12, 2026
 Implementation: Not started
 Acceptance: Not accepted
 Depends on: None recorded
@@ -33,13 +34,15 @@ The owner approved the design as a proposal on December 12, 2026 (GDD-886). It i
 - Transfer rules (GDD-876, GDD-889) and any-of objectives (GDD-878, GDD-888).
 - Seeding vase types or ROSE evidence rows. The owner supplies those.
 
-## Decisions needed before locking
+## Decisions (locked December 12, 2026)
 
-- Module name and location in doda-core, and whether the work extends the evidence instance rules module or adds a new one.
-- Whether the Workbench GUI needs editors for the two new tables in this ticket or in a later one.
-- Whether the export is its own JSON file or a section of an existing one.
-- Whether the new column makes any export stale and so needs Export All and a pk3 rebuild.
-- Which branch the work lands on.
+The owner approved the ticket and accepted the five recommended decisions on December 12, 2026.
+
+- Module: the is_rose column change goes in the existing evidence instance rules module. The vase types table, the evidence vase rules table, their validation and the export go in a new module in doda-core, following the one-module-per-rules-slice pattern of the network and authored mission rules.
+- GUI editors: not in this ticket. The two new tables are edited as CSV for now, and editors are a separate later ticket.
+- Export: its own JSON file, not a section of an existing export.
+- Staleness: the first step of the work is a read-only check of whether evidence_type_instances.csv feeds the department export freshness check. If it does, Export All and a pk3 rebuild follow the change, and the ticket records that.
+- Branch: feature/workbench-data-bridge.
 
 ## Evidence checklist
 
@@ -56,4 +59,4 @@ Not accepted.
 
 ## Export status
 
-Proposed ticket text exported December 12, 2026 with records GDD-890 and NA-230. Scope remains a proposal until the owner approves it.
+Proposed text exported December 12, 2026 with records GDD-890 and NA-230. Approved and scope locked December 12, 2026 with records GDD-891 and NA-231. No code written.
