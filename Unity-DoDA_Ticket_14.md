@@ -3,7 +3,7 @@
 Date proposed: December 12, 2026
 Status: APPROVED / SCOPE LOCKED
 Date approved: December 12, 2026
-Implementation: In progress (commit 1 of 4 done)
+Implementation: In progress (commits 1 to 3 of 4 done)
 Acceptance: Not accepted
 Depends on: None recorded
 
@@ -20,7 +20,7 @@ The owner approved the design as a proposal on December 12, 2026 (GDD-886). It i
 1. Add an is_rose column to evidence_type_instances.csv, written as lowercase true or false like the existing active column. Every existing row is false. Any other value is a validation error.
 2. Add vase_types.csv with vase_type_id, display_name, description, sort_order and active. It starts with no rows.
 3. Add evidence_vase_rules.csv with evidence_instance_id, vase_type_id, active and notes, keyed by both IDs.
-4. Validation errors: duplicate IDs; a rule whose evidence instance does not exist or is not a ROSE; a rule whose vase type is unknown or inactive.
+4. Validation errors: duplicate IDs; a rule whose evidence instance does not exist or is not a ROSE; a rule whose vase type is unknown, or an active rule whose vase type is inactive.
 5. Validation warning: an active ROSE evidence instance with no active allowed vase type.
 6. An export with vaseTypes, roseEvidence, allowedVaseTypesByEvidence and a contract version, in the style of the existing rules modules.
 7. Tests for each validation rule and for the export. The full existing test suite passes after each commit.
@@ -51,7 +51,7 @@ The owner approved the ticket and accepted the five recommended decisions on Dec
 
 ## Implementation record
 
-Staleness check recorded December 12, 2026 in GDD-893. Commit 1 of 4 done December 12, 2026 in doda-core, commit c6182d725cc6ab1124ca58e7de5abddc8761907b on feature/workbench-data-bridge (GDD-894): the is_rose column was added to evidence_type_instances.csv just before active, with validation that accepts only true or false (case-insensitive), the isRose field in the evidence export, the registry field, and tests. Every existing row is false. The full suite ran 1,542 tests before and 1,544 after, all passing. Work items 2 to 6 are not started, and acceptance is not done.
+Staleness check recorded December 12, 2026 in GDD-893. Commit 1 of 4 done December 12, 2026 in doda-core, commit c6182d725cc6ab1124ca58e7de5abddc8761907b on feature/workbench-data-bridge (GDD-894): the is_rose column was added to evidence_type_instances.csv just before active, with validation that accepts only true or false (case-insensitive), the isRose field in the evidence export, the registry field, and tests. Every existing row is false. The full suite ran 1,542 tests before and 1,544 after, all passing. Commit 2 of 4 done December 12, 2026, doda-core commit ddd584a388e915dbdb76cc575a05339abc9755e3 (GDD-895): vase_types.csv (header only), its validation in the new module doda_rose_vase_rules.py, wiring into the Workbench and headless validation, and tests; the suite went from 1,544 to 1,554 tests. Commit 3 of 4 done the same day, doda-core commit 376504e1bc05bb8f20e9002f0f5261a38f80aa03 (GDD-895): evidence_vase_rules.csv (header only), its errors and the no-active-allowed-vase-type warning, and tests; the suite went from 1,554 to 1,567 tests. All runs passed. Work item 6 (the export) and the export tests in item 7 are not done, and acceptance is not done.
 
 ## Acceptance record
 
