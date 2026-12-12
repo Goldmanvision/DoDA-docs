@@ -172,3 +172,28 @@ Recorded as GDD-879 to GDD-881. These are approved design proposals. Nothing is 
 - Same-scene rule: a ROSE and its vase must be in the same scene.
 - GDD-872 answers: no stable ID now, because a plain reference is enough within one scene; whether mid-mission saves need a vase ID is left to the save design, and adding a GUID field to VaseObject later is additive. A Workbench rule lists vase type IDs per evidence type, using the author.modname ID convention. Editor validation is a warning and not an error.
 - Open (GDD-881): the local Unity page for SceneView.duringSceneGui has not been checked; the Workbench rules export for allowed vase types does not exist yet; whether the save design needs a vase ID.
+
+## Update, December 12, 2026: verified Unity documentation links
+
+Recorded as GDD-882. Unity documentation describes Unity and is not evidence of a DoDA design decision. Each link below was confirmed to exist under the local en directory on December 12, 2026. They support the vase picker design (GDD-879) and the proposed assembly layout.
+
+- [SceneView](../../en/ScriptReference/SceneView.html)
+- [SceneView.duringSceneGui](../../en/ScriptReference/SceneView-duringSceneGui.html)
+- [HandleUtility](../../en/ScriptReference/HandleUtility.html)
+- [HandleUtility.PickGameObject](../../en/ScriptReference/HandleUtility.PickGameObject.html)
+- [EditorSceneManager.preventCrossSceneReferences](../../en/ScriptReference/SceneManagement.EditorSceneManager-preventCrossSceneReferences.html)
+- [Undo.RecordObject](../../en/ScriptReference/Undo.RecordObject.html)
+- [PropertyDrawer](../../en/ScriptReference/PropertyDrawer.html)
+- [Editor](../../en/ScriptReference/Editor.html)
+- [CustomEditor](../../en/ScriptReference/CustomEditor.html)
+- [EditorGUILayout.ObjectField](../../en/ScriptReference/EditorGUILayout.ObjectField.html)
+- [Event](../../en/ScriptReference/Event.html)
+- [GlobalObjectId](../../en/ScriptReference/GlobalObjectId.html)
+- [MonoBehaviour.OnValidate](../../en/ScriptReference/MonoBehaviour.OnValidate.html)
+- [EditorUtility.SetDirty](../../en/ScriptReference/EditorUtility.SetDirty.html)
+- [SerializedObject](../../en/ScriptReference/SerializedObject.html)
+- [SerializedProperty](../../en/ScriptReference/SerializedProperty.html)
+- [Assembly definition files](../../en/Manual/assembly-definition-files.html)
+- [Assembly definitions introduction](../../en/Manual/assembly-definitions-intro.html)
+- [Creating assembly definitions](../../en/Manual/assembly-definitions-creating.html)
+- [Referencing assembly definitions](../../en/Manual/assembly-definitions-referencing.html)
