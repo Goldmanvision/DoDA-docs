@@ -256,3 +256,26 @@ Open item for the owner: 18 other changes in the Unity-DoDA working tree were le
 - Untracked: Assets/Settings/Build Profiles and its .meta file, ProjectSettings/Packages, ProjectSettings/SceneTemplateSettings.json, and testResults/.
 
 Whether these come from a Unity version change or from opening the project is not established. The owner decides what to commit, revert or ignore; testResults/ probably belongs in the ignore file.
+
+## Update, December 12, 2026: any-of objectives design
+
+Recorded as GDD-888. The owner approved this design as a proposal on December 12, 2026. It is the data shape for the change request GDD-878. Nothing is applied in the Workbench and no code is written.
+
+The basis is the existing authored_mission_objectives.csv, with objective_id, mission_id, display_name, required, source_reference, description, sort_order and active. The example in GDD-862 is the reason: the player sends the ROSE through TOST, gathers a set number of evidence points, or neutralizes every hostile threat, and any one of the three gives mission success.
+
+- New table objective_conditions.csv with objective_id, condition_id, display_name, condition_kind, description, sort_order and active. The key is objective_id plus condition_id. Each row is one alternative that can satisfy its objective.
+- An objective with no active condition rows behaves as it does now. With two or more active conditions it is any-of and is met when any one condition is met. The design has no all-of objective.
+- The objectives table is unchanged, so existing rows and the capstone required-objective check stay valid and no migration is needed.
+- condition_kind is checked against a new OBJECTIVE_CONDITION_KIND group in the enum catalog. The three examples of GDD-862 are proposed as the first values: SEND_ROSE_THROUGH_TOST, REACH_EVIDENCE_POINTS and NEUTRALIZE_ALL_HOSTILES.
+- Validation errors: a condition whose objective does not exist; a duplicate condition_id within one objective; an unknown or inactive condition_kind; an active condition on an inactive objective.
+- Validation warning: an objective with exactly one active condition, which is the same as having no list.
+- Export: each objective in authored_mission_catalog.json gets a conditions list and an anyOf flag that is true with two or more active conditions.
+- Left out: a parameter column, because values such as the evidence point threshold are not decided, and how a condition is detected as met, which is game runtime and outside the Workbench.
+- Rejected alternative: a group column on the objectives table, because the alternatives belong to one objective and are not separate objectives.
+
+Open items for the three Workbench change requests (GDD-876, GDD-877 and GDD-878):
+
+- GDD-876 transfer rules per evidence category: the data shape is not designed. Transfer, data and weight values stay placeholders (GDD-868). It needs the owner to review a draft.
+- GDD-877 ROSE flag: designed in GDD-886. Open: the vase type list, several ROSEs in one vase (GDD-861), and the return penalty details (GDD-860).
+- GDD-878 any-of objectives: designed here. Open: the evidence point threshold and other parameters, and whether the three proposed condition kinds are the right first set.
+- None of the three is applied in the Workbench. Each needs a scoped ticket before any code.
