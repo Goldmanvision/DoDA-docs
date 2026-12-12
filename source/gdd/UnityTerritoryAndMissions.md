@@ -215,3 +215,13 @@ Recorded as GDD-884. The owner approved step 2 on December 12, 2026. The Unity T
 - VaseObject is a MonoBehaviour with one private serialized text field, vaseTypeId, empty by default, and a read-only VaseTypeId property. RoseObject is a MonoBehaviour with one private serialized VaseObject field, targetVase, null by default, and a read-only TargetVase property. Both carry DisallowMultipleComponent and hold data only.
 - The tests check the defaults, the serialized field names and types, which the Inspector step will rely on, and that both components carry the DisallowMultipleComponent attribute. A test that adds a component twice was not written, because it is not known whether Unity enforces the attribute for script calls.
 - Not yet implemented from the approved design (GDD-879): the custom Inspector, pick mode, Undo handling, reading the Workbench export and the DoDA.Editor assembly.
+
+## Update, December 12, 2026: vase picker code step 3
+
+Recorded as GDD-885. The owner approved step 3 on December 12, 2026. The Unity Test Runner results file TestResults_20261212_021157.xml reports 19 of 19 EditMode tests passed, with none failed, skipped or inconclusive: 10 validator tests, 5 component tests and 4 message tests. The owner also reported at 2:33 AM EST that the manual pick test passed and that the vase and rose components work.
+
+- Created under the Unity project at Assets\DoDA\Data: Editor\DoDA.Editor.asmdef, Editor\RoseObjectEditor.cs, Runtime\RoseVaseMessages.cs and Tests\Editor\RoseVaseMessagesTests.cs.
+- RoseObjectEditor is a custom Inspector for RoseObject. It draws the Target Vase field and a Pick vase button, and shows the validator messages: warnings for no target, a different scene or a disallowed type, and an info box when Workbench rules are not loaded. RoseVaseMessages turns validator results into those messages. DoDA.Editor is an Editor-only assembly that references DoDA.Data.
+- Pick mode listens for the next Scene view click, finds the VaseObject on the clicked object or its parents, and assigns it through the serialized property, which records Undo and marks the scene changed. Escape cancels.
+- Owner screenshots show a ROSE_001 object with the RoseObject component, Target Vase set to VASE_001, and the Workbench rules not loaded box. The owner reported the manual pick checks as passed, as a summary and not step by step.
+- Not yet implemented from the approved design (GDD-879): reading the Workbench rules export, so the allowed vase type is never checked and the Inspector always shows rules not loaded, and highlighting the target in the Scene view.
