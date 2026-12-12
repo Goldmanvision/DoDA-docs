@@ -155,3 +155,11 @@ Recorded as GDD-869 to GDD-872.
 - Approved Workbench change requests (to be written, not yet made): the transfer rules (a failed digital transfer is restarted and loses nothing), a ROSE flag on the evidence types (without a vase reference), and any-of mission objectives.
 - Editor requirement: a ROSE object has a property field in the Inspector with a vase target select button. Clicking it turns on vase selection mode, and the next prefab clicked in the scene becomes the target vase of that ROSE. The link is a plain serialized scene reference, with no separate stable ID layer.
 - Open (GDD-872): a stable ID is only needed if mid-mission saves must remember which ROSEs were picked up, or if links cross scenes; a Unity Editor check that every ROSE has a vase of an allowed type is not designed.
+
+## Update, December 11, 2026: Workbench change requests
+
+Recorded as GDD-876 to GDD-878. The owner approved these three changes on December 11, 2026. They are requests only. None is applied in Workbench, and nothing is implemented in Unity.
+
+- Transfer rules (GDD-876): Workbench holds the TOST transfer rules per evidence category. Digital evidence can be transferred digitally. Chemical and physical evidence cannot, and must be carried by the agent or analyst. Paper is visual evidence and must be scanned first. Routes are mission area to HQ and HQ to HQ. Transfer, data and weight values stay placeholders (GDD-868).
+- ROSE flag (GDD-877): an evidence type gets a ROSE flag and no vase reference. Workbench rules name the allowed vase types. Individual ROSE-to-vase links, scene positions and prefab IDs stay in the Unity Editor and are not recorded in Workbench. How rules name vase types and whether a stable ID is needed stay open (GDD-872).
+- Any-of objectives (GDD-878): an objective may list alternative conditions and is met when any one of them is met. The exact data shape is not decided.
