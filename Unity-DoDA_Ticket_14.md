@@ -3,8 +3,8 @@
 Date proposed: December 12, 2026
 Status: APPROVED / SCOPE LOCKED
 Date approved: December 12, 2026
-Implementation: Code complete, not accepted (commits 1 to 5 done; commit 5 added the contract version)
-Acceptance: Not accepted
+Implementation: Complete (commits 1 to 5 done; commit 5 added the contract version)
+Acceptance: Accepted December 12, 2026
 Depends on: None recorded
 
 ## Deliverable
@@ -46,8 +46,8 @@ The owner approved the ticket and accepted the five recommended decisions on Dec
 
 ## Evidence checklist
 
-- [ ] Each numbered item above has recorded evidence.
-- [ ] Limitations and unresolved questions are recorded.
+- [x] Each numbered item above has recorded evidence.
+- [x] Limitations and unresolved questions are recorded.
 
 ## Implementation record
 
@@ -55,7 +55,7 @@ Staleness check recorded December 12, 2026 in GDD-893. Commit 1 of 4 done Decemb
 
 ## Acceptance record
 
-Not accepted.
+Accepted by the owner on December 12, 2026 (GDD-898). The owner replied "yes / approved / go" to the acceptance request, with no conditions. The evidence was reviewed against items 1 to 8: items 1 to 5 by commits 1 to 3, item 6 by commits 4 and 5, item 7 by the tests added in each commit and a full suite that passed after every commit (1,542 tests before the work and 1,576 after), and item 8 by the commits changing no ZScript catalog, editor or other export code beyond the new column and the added module wiring. Limitations accepted with the ticket: the Workbench GUI was not opened and Export All was not run; the new tables are empty so exported rows exist only in unit tests; the is_rose parser, the column position, the rule that an inactive vase type is an error only for an active rule, and the contract version value 2026-12-12.1 were assistant choices; the full suite ran once after the final edits and only the focused export tests ran before the last commit. Unresolved: ROSE-01 (scene links and runtime placement, selection and pickup of vases) and ROSE-02 (player-facing handling of an active ROSE evidence instance with no allowed vase type; validation currently warns). Unity changes and GUI editors for the new tables remain separate later work.
 
 ## Export status
 
