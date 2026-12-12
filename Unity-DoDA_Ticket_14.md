@@ -1,0 +1,59 @@
+# Ticket 14 - Workbench ROSE Flag and Vase Rules
+
+Date proposed: December 12, 2026
+Status: PROPOSED / NOT APPROVED / SCOPE NOT LOCKED
+Implementation: Not started
+Acceptance: Not accepted
+Depends on: None recorded
+
+## Deliverable
+
+Workbench authoring, validation and export in doda-core for ROSE evidence and the vase types that may hold it, as designed in GDD-886: an is_rose column on evidence_type_instances.csv, a vase types table, a table of allowed vase types for each ROSE evidence type, and an export that Unity can read in a later step.
+
+## Basis
+
+The owner approved the design as a proposal on December 12, 2026 (GDD-886). It is the data shape for the approved change request GDD-877 and answers the question in GDD-872 of how Workbench rules name the allowed vase types for each evidence type. The Workbench holds types and rules only. Individual ROSE-to-vase links, scene positions and prefab IDs stay in the Unity Editor (GDD-870). The Unity vase picker (GDD-879, GDD-885, GDD-887) already checks a vase target against an allowed list but has no data to load.
+
+## Proposed work and acceptance criteria
+
+1. Add an is_rose column, TRUE or FALSE, to evidence_type_instances.csv. Every existing row is FALSE. Any other value is a validation error.
+2. Add vase_types.csv with vase_type_id, display_name, description, sort_order and active. It starts with no rows.
+3. Add evidence_vase_rules.csv with evidence_instance_id, vase_type_id, active and notes, keyed by both IDs.
+4. Validation errors: duplicate IDs; a rule whose evidence instance does not exist or is not a ROSE; a rule whose vase type is unknown or inactive.
+5. Validation warning: an active ROSE evidence instance with no active allowed vase type.
+6. An export with vaseTypes, roseEvidence, allowedVaseTypesByEvidence and a contract version, in the style of the existing rules modules.
+7. Tests for each validation rule and for the export. The full existing test suite passes after each commit.
+8. The existing evidence instance behavior, the editor, the exports and the ZScript catalog are unchanged apart from the new column.
+
+## Explicit exclusions
+
+- Any Unity change, including an evidenceInstanceId field on RoseObject and reading the export.
+- Scene placement, prefab IDs and individual ROSE-to-vase links (GDD-870).
+- The return penalty, the order rules and several ROSEs in one vase (GDD-860, GDD-861).
+- Transfer rules (GDD-876, GDD-889) and any-of objectives (GDD-878, GDD-888).
+- Seeding vase types or ROSE evidence rows. The owner supplies those.
+
+## Decisions needed before locking
+
+- Module name and location in doda-core, and whether the work extends the evidence instance rules module or adds a new one.
+- Whether the Workbench GUI needs editors for the two new tables in this ticket or in a later one.
+- Whether the export is its own JSON file or a section of an existing one.
+- Whether the new column makes any export stale and so needs Export All and a pk3 rebuild.
+- Which branch the work lands on.
+
+## Evidence checklist
+
+- [ ] Each numbered item above has recorded evidence.
+- [ ] Limitations and unresolved questions are recorded.
+
+## Implementation record
+
+Not started.
+
+## Acceptance record
+
+Not accepted.
+
+## Export status
+
+Proposed ticket text exported December 12, 2026 with records GDD-890 and NA-230. Scope remains a proposal until the owner approves it.
