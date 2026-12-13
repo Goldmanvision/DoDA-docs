@@ -1,7 +1,8 @@
 # Ticket 15 - Workbench Editors for Vase Types and Evidence Vase Rules
 
 Date proposed: December 12, 2026
-Status: PROPOSED / NOT APPROVED / SCOPE NOT LOCKED
+Status: APPROVED / SCOPE LOCKED
+Date approved: December 12, 2026
 Implementation: Not started
 Acceptance: Not accepted
 Depends on: Ticket 14 (accepted, GDD-898)
@@ -30,9 +31,9 @@ Ticket 14 (accepted, GDD-898) delivered the two tables, their validation and the
 - Changes to the export format, the validation rules, or ROSE-02.
 - Dropdown or picker widgets, unless the existing editors already provide them.
 
-## Open decisions (recommended defaults)
+## Decisions (locked December 12, 2026)
 
-The owner is asked to approve the ticket and the five recommended decisions below.
+The owner approved the ticket and accepted the five recommended decisions on December 12, 2026.
 
 - Inspect first: begin with a read-only check of the editor mechanics and the staleness question (item 4), as in Ticket 14.
 - Page group: put both pages in the same group as the Evidence Type Instances page, so authoring stays together.
@@ -55,4 +56,4 @@ Not accepted.
 
 ## Export status
 
-Proposed text exported December 12, 2026 with records GDD-899 and NA-232. No code written.
+Proposed text exported December 12, 2026 with records GDD-899 and NA-232. Approved and scope locked December 12, 2026 with records GDD-900 and NA-233. No code written.
