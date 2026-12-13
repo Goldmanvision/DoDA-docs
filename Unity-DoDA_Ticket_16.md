@@ -97,3 +97,7 @@ Accepted by the owner on December 12, 2026 (GDD-907). The owner replied "yes / a
 ## Export status
 
 Proposed text exported December 12, 2026 with records GDD-903 and NA-234. Approved and scope locked December 12, 2026 with records GDD-904 and NA-235. Vase type IDs amended December 12, 2026 with records GDD-905 and NA-236. Implementation recorded December 12, 2026 with records GDD-906 and NA-237. Accepted December 12, 2026 with records GDD-907 and NA-238.
+
+## Post-acceptance GUI check
+
+Observed December 12, 2026, 11:55 PM EST (GDD-908). In the DoDA Content Workbench v0.13.0 the Vase Types tab lists 18 rows, VASE_DESK (sort 10) through the Hidden Cache row (sort 180), all active, sort order rising by 10, every ID with the uppercase VASE_ prefix. Five ID cells (File Cabinet, Refrigerator, Body Pockets, Car Glovebox, Hidden Cache) were truncated by the column width, so those full IDs were not read in the GUI. After Refresh and Validate All (23:54 to 23:55), the GUI validation loaded vase_types: 18 and evidence_vase_rules: 0 and finished with zero errors and 25 warnings, all in task_templates and task_template_flows; the network rules check passed with 0 errors and 17 warnings, none about vase types. No row was selected, so no description field was viewed. The printed "RESULT: FAIL (catalog stale or missing)" test line and the two unexamined JSON lines remain unexplained. This observation does not change the acceptance of Ticket 16.
