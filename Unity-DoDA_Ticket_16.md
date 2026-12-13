@@ -19,24 +19,24 @@ The owner supplied a candidate list of vase types on December 12, 2026. It was r
 
 | sort_order | vase_type_id | display_name | description |
 |---|---|---|---|
-| 10 | desk | Desk | A desk or writing table, including its drawers. |
-| 20 | table | Table | Any freestanding table, including coffee tables. |
-| 30 | bookshelf | Bookshelf | A shelf unit for books and papers. |
-| 40 | dresser | Dresser | A chest of drawers, including nightstands and loose drawer units. |
-| 50 | cabinet | Cabinet | A cabinet or cupboard with doors. |
-| 60 | closet | Closet | A closet or wardrobe. |
-| 70 | file_cabinet | File Cabinet | A filing cabinet with drawers for records. |
-| 80 | file_box | File Box | A portable box or carton for files and papers. |
-| 90 | locker | Locker | A locker, including weapon lockers. |
-| 100 | safe | Safe | A safe, including weapon safes. |
-| 110 | chest | Chest | A lidded storage container, including trunks, footlockers, lockboxes, stash boxes and weapon boxes. |
-| 120 | luggage | Luggage | A suitcase, briefcase, bag or similar carried luggage. |
-| 130 | refrigerator | Refrigerator | A refrigerator or freezer. |
-| 140 | coffin | Coffin | A coffin or sarcophagus. |
-| 150 | body_pockets | Body Pockets | The pockets and carried items of a dead or incapacitated person. |
-| 160 | car_trunk | Car Trunk | The trunk or cargo area of a vehicle. |
-| 170 | car_glovebox | Car Glovebox | The glove box or interior compartment of a vehicle. |
-| 180 | hidden_cache | Hidden Cache | A concealed hiding place that is not a normal container. |
+| 10 | VASE_DESK | Desk | A desk or writing table, including its drawers. |
+| 20 | VASE_TABLE | Table | Any freestanding table, including coffee tables. |
+| 30 | VASE_BOOKSHELF | Bookshelf | A shelf unit for books and papers. |
+| 40 | VASE_DRESSER | Dresser | A chest of drawers, including nightstands and loose drawer units. |
+| 50 | VASE_CABINET | Cabinet | A cabinet or cupboard with doors. |
+| 60 | VASE_CLOSET | Closet | A closet or wardrobe. |
+| 70 | VASE_FILE_CABINET | File Cabinet | A filing cabinet with drawers for records. |
+| 80 | VASE_FILE_BOX | File Box | A portable box or carton for files and papers. |
+| 90 | VASE_LOCKER | Locker | A locker, including weapon lockers. |
+| 100 | VASE_SAFE | Safe | A safe, including weapon safes. |
+| 110 | VASE_CHEST | Chest | A lidded storage container, including trunks, footlockers, lockboxes, stash boxes and weapon boxes. |
+| 120 | VASE_LUGGAGE | Luggage | A suitcase, briefcase, bag or similar carried luggage. |
+| 130 | VASE_REFRIGERATOR | Refrigerator | A refrigerator or freezer. |
+| 140 | VASE_COFFIN | Coffin | A coffin or sarcophagus. |
+| 150 | VASE_BODY_POCKETS | Body Pockets | The pockets and carried items of a dead or incapacitated person. |
+| 160 | VASE_CAR_TRUNK | Car Trunk | The trunk or cargo area of a vehicle. |
+| 170 | VASE_CAR_GLOVEBOX | Car Glovebox | The glove box or interior compartment of a vehicle. |
+| 180 | VASE_HIDDEN_CACHE | Hidden Cache | A concealed hiding place that is not a normal container. |
 
 All rows are active (true).
 
@@ -50,6 +50,10 @@ All rows are active (true).
 - npc_inventory became body_pockets ("inventory" is a UI term).
 - hidden_stash became hidden_cache.
 - file_cabinet, file_box, luggage, car_trunk and car_glovebox are unchanged.
+
+## ID amendment (December 12, 2026)
+
+The read-only inspection found that the Ticket 14 validator requires every vase_type_id to match [A-Z][A-Z0-9_]* (uppercase letters, digits and underscores, starting with a letter), so the lowercase IDs first proposed in this ticket would all be rejected. Changing the validator is excluded from this ticket. The owner approved replacing the IDs with uppercase IDs that carry a VASE_ prefix on December 12, 2026. Display names, descriptions and sort orders are unchanged. The lowercase names in the renames and merges section below are the owner-list names; each maps to the VASE_ ID with the same name in the table above (for example, desk to VASE_DESK).
 
 ## Proposed work and acceptance criteria
 
@@ -92,4 +96,4 @@ Not accepted.
 
 ## Export status
 
-Proposed text exported December 12, 2026 with records GDD-903 and NA-234. Approved and scope locked December 12, 2026 with records GDD-904 and NA-235. No code written.
+Proposed text exported December 12, 2026 with records GDD-903 and NA-234. Approved and scope locked December 12, 2026 with records GDD-904 and NA-235. Vase type IDs amended December 12, 2026 with records GDD-905 and NA-236. No code written.
