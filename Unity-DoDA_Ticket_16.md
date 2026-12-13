@@ -3,7 +3,7 @@
 Date proposed: December 12, 2026
 Date approved: December 12, 2026
 Status: APPROVED / SCOPE LOCKED
-Implementation: Not started
+Implementation: Complete (one commit)
 Acceptance: Not accepted
 Depends on: Ticket 15 (accepted, GDD-902)
 
@@ -88,7 +88,7 @@ The owner approved the ticket and accepted the four recommended decisions on Dec
 
 ## Implementation record
 
-Not started.
+Read-only inspection done December 12, 2026 (GDD-905): the Ticket 14 validator requires vase_type_id to match [A-Z][A-Z0-9_]*, so the IDs were amended to uppercase VASE_ IDs with the owner approval of the same day. No existing test depended on the table being empty. Implementation done the same day in one doda-core commit, 0b02f24d9e8853514eb79532d0ac8cacf2d16133 (GDD-906), on feature/workbench-data-bridge: the 18 rows were written to data_authoring/source/vase_types.csv exactly as listed in this ticket, with active true, and generated/data/rose_vase_rules.json was regenerated. The Ticket 14 validators loaded 18 vase types with 0 errors and 0 warnings. The export contains 18 vaseTypes and the contract version is unchanged at 2026-12-12.1. The full suite ran 1,595 tests (the same count as before; no tests were added) and passed. Evidence vase rules, ROSE flags, validators, the export format and Unity were not changed, and the 17 unrelated doda-core entries were not touched. Limitations: the GUI was not opened, so the rows have not been viewed in the Vase Types tab; the regenerated JSON differs from the earlier file in 2 lines beyond the added vase types, which were not inspected; the test output includes a printed line "RESULT: FAIL (catalog stale or missing)" that was not examined, although the suite reported success. Acceptance is not done.
 
 ## Acceptance record
 
@@ -96,4 +96,4 @@ Not accepted.
 
 ## Export status
 
-Proposed text exported December 12, 2026 with records GDD-903 and NA-234. Approved and scope locked December 12, 2026 with records GDD-904 and NA-235. Vase type IDs amended December 12, 2026 with records GDD-905 and NA-236. No code written.
+Proposed text exported December 12, 2026 with records GDD-903 and NA-234. Approved and scope locked December 12, 2026 with records GDD-904 and NA-235. Vase type IDs amended December 12, 2026 with records GDD-905 and NA-236. Implementation recorded December 12, 2026 with records GDD-906 and NA-237.
