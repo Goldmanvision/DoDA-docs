@@ -3,7 +3,7 @@
 Date proposed: December 12, 2026
 Status: APPROVED / SCOPE LOCKED
 Date approved: December 12, 2026
-Implementation: Not started
+Implementation: Complete (one commit; the planned tabs commit was merged into it)
 Acceptance: Not accepted
 Depends on: Ticket 14 (accepted, GDD-898)
 
@@ -48,7 +48,7 @@ The owner approved the ticket and accepted the five recommended decisions on Dec
 
 ## Implementation record
 
-Not started.
+Read-only inspection done December 12, 2026 (GDD-901): the freshness check covers only the department export and the ZScript catalog, so no freshness registration is needed; Export All and the rules export already regenerate generated/data/rose_vase_rules.json through doda_headless.export_rules; validate_candidate copies every registered table, so registering the two tables lets one added call give cross-table edit-time validation. Implementation done the same day in one doda-core commit, 5685e8fe00286703c185ffd22be59a95dfad45db (GDD-901), on feature/workbench-data-bridge: the Vase Types and Evidence Vase Rules pages and tables in the Content group, the check_registry additions, the validate_candidate call, the two editor tabs after the Evidence Type Instances tab, and 19 new tests; the suite went from 1,576 to 1,595 tests, all passing. The planned second commit for the tabs was merged into this one because the existing test_editor_coverage requires every registry table to have an editor. Acceptance is not done.
 
 ## Acceptance record
 
