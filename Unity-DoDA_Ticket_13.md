@@ -3,8 +3,8 @@
 Date proposed: December 2, 2026
 Date approved: December 2, 2026
 Status: APPROVED / SCOPE LOCKED
-Implementation: Implemented in two commits, pushed to feature/workbench-data-bridge on December 2, 2026 (GDD-418); not accepted
-Acceptance: Not accepted
+Implementation: Implemented in two commits, pushed to feature/workbench-data-bridge on December 2, 2026 (GDD-418); accepted December 13, 2026 (GDD-911)
+Acceptance: Accepted December 13, 2026
 Depends on: None recorded
 
 ## Deliverable
@@ -46,8 +46,8 @@ Test plan: the full suite passed at 1456 tests before any change (GDD-415) and m
 
 ## Evidence checklist
 
-- [ ] Each numbered item above has recorded evidence.
-- [ ] Limitations and unresolved questions are recorded.
+- [x] Each numbered item above has recorded evidence.
+- [x] Limitations and unresolved questions are recorded.
 
 ## Implementation record
 
@@ -62,7 +62,7 @@ Recorded December 2, 2026. Both commits are on feature/workbench-data-bridge in 
 
 ## Acceptance record
 
-Not accepted.
+Accepted by the owner on December 13, 2026 (GDD-911). The owner decided that, because the command-line interface was committed on feature/workbench-data-bridge and the live run found no errors, Ticket 13 can be accepted and closed. Evidence: the CLI module and headless module are tracked and clean in doda-core at 0b02f24 (CLI commit 316602d); the live run recorded in GDD-910 had list-pages valid with 75 pages, check-registry valid, export-all --dry-run valid with 0 errors and 42 warnings and 32 planned outputs including rose_vase_rules.json, and diff-summary valid; test_workbench_cli.py ran 25 tests, OK. Limitations accepted with the ticket: the GUI was not launched; test bodies were not read; validate-all and the full export-all were not run in the live check; the pk3 is unclassified by diff-summary. The gaps listed in GDD-910 (test, status or freshness, catalog check, output-file commands) are not part of Ticket 13 and are left for a later ticket. Unity or runtime behavior is not claimed.
 
 ## Export status
 
