@@ -1,7 +1,8 @@
 # Ticket 16 - Author the Initial Vase Types
 
 Date proposed: December 12, 2026
-Status: PROPOSED / AWAITING OWNER APPROVAL
+Date approved: December 12, 2026
+Status: APPROVED / SCOPE LOCKED
 Implementation: Not started
 Acceptance: Not accepted
 Depends on: Ticket 15 (accepted, GDD-902)
@@ -67,7 +68,9 @@ All rows are active (true).
 - Changes to validators, the export format, ROSE-01 or ROSE-02.
 - The recommended additions (computer, shelf, trash_bin, toolbox, mailbox, bed, altar, display_case), which the owner has not approved.
 
-## Recommended decisions (pending owner approval)
+## Decisions (locked December 12, 2026)
+
+The owner approved the ticket and accepted the four recommended decisions on December 12, 2026.
 
 - Inspect first: read-only check of the validators and test assumptions, as in Tickets 14 and 15.
 - Authoring method: a script writes the CSV rows (reproducible), not typing in the GUI. The owner may edit names and descriptions later in the Vase Types tab.
@@ -89,4 +92,4 @@ Not accepted.
 
 ## Export status
 
-Proposed text exported December 12, 2026 with records GDD-903 and NA-234. No code written.
+Proposed text exported December 12, 2026 with records GDD-903 and NA-234. Approved and scope locked December 12, 2026 with records GDD-904 and NA-235. No code written.
