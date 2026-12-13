@@ -4,7 +4,7 @@ Date proposed: December 12, 2026
 Date approved: December 12, 2026
 Status: APPROVED / SCOPE LOCKED
 Implementation: Complete (one commit)
-Acceptance: Not accepted
+Acceptance: Accepted December 12, 2026
 Depends on: Ticket 15 (accepted, GDD-902)
 
 ## Deliverable
@@ -83,17 +83,17 @@ The owner approved the ticket and accepted the four recommended decisions on Dec
 
 ## Evidence checklist
 
-- [ ] Each numbered item above has recorded evidence.
-- [ ] Limitations and unresolved questions are recorded.
+- [x] Each numbered item above has recorded evidence.
+- [x] Limitations and unresolved questions are recorded.
 
 ## Implementation record
 
-Read-only inspection done December 12, 2026 (GDD-905): the Ticket 14 validator requires vase_type_id to match [A-Z][A-Z0-9_]*, so the IDs were amended to uppercase VASE_ IDs with the owner approval of the same day. No existing test depended on the table being empty. Implementation done the same day in one doda-core commit, 0b02f24d9e8853514eb79532d0ac8cacf2d16133 (GDD-906), on feature/workbench-data-bridge: the 18 rows were written to data_authoring/source/vase_types.csv exactly as listed in this ticket, with active true, and generated/data/rose_vase_rules.json was regenerated. The Ticket 14 validators loaded 18 vase types with 0 errors and 0 warnings. The export contains 18 vaseTypes and the contract version is unchanged at 2026-12-12.1. The full suite ran 1,595 tests (the same count as before; no tests were added) and passed. Evidence vase rules, ROSE flags, validators, the export format and Unity were not changed, and the 17 unrelated doda-core entries were not touched. Limitations: the GUI was not opened, so the rows have not been viewed in the Vase Types tab; the regenerated JSON differs from the earlier file in 2 lines beyond the added vase types, which were not inspected; the test output includes a printed line "RESULT: FAIL (catalog stale or missing)" that was not examined, although the suite reported success. Acceptance is not done.
+Read-only inspection done December 12, 2026 (GDD-905): the Ticket 14 validator requires vase_type_id to match [A-Z][A-Z0-9_]*, so the IDs were amended to uppercase VASE_ IDs with the owner approval of the same day. No existing test depended on the table being empty. Implementation done the same day in one doda-core commit, 0b02f24d9e8853514eb79532d0ac8cacf2d16133 (GDD-906), on feature/workbench-data-bridge: the 18 rows were written to data_authoring/source/vase_types.csv exactly as listed in this ticket, with active true, and generated/data/rose_vase_rules.json was regenerated. The Ticket 14 validators loaded 18 vase types with 0 errors and 0 warnings. The export contains 18 vaseTypes and the contract version is unchanged at 2026-12-12.1. The full suite ran 1,595 tests (the same count as before; no tests were added) and passed. Evidence vase rules, ROSE flags, validators, the export format and Unity were not changed, and the 17 unrelated doda-core entries were not touched. Limitations: the GUI was not opened, so the rows have not been viewed in the Vase Types tab; the regenerated JSON differs from the earlier file in 2 lines beyond the added vase types, which were not inspected; the test output includes a printed line "RESULT: FAIL (catalog stale or missing)" that was not examined, although the suite reported success. Accepted December 12, 2026 (GDD-907).
 
 ## Acceptance record
 
-Not accepted.
+Accepted by the owner on December 12, 2026 (GDD-907). The owner replied "yes / approved / go" to the acceptance request, with no conditions. The evidence was reviewed against the numbered items: the inspection that found the uppercase ID rule (GDD-905); 18 rows in vase_types.csv exactly as listed in this ticket, from VASE_DESK to VASE_HIDDEN_CACHE; the Ticket 14 validators loading 18 vase types with 0 errors and 0 warnings; the regenerated export with 18 vase types and contract version 2026-12-12.1 unchanged; and a full suite that ran 1,595 tests (the same count as before) and passed, in one doda-core commit, 0b02f24d9e8853514eb79532d0ac8cacf2d16133. Limitations accepted with the ticket: the GUI was not opened, so the rows have not been viewed in the Vase Types tab; two lines of the regenerated JSON beyond the added vase types were not inspected; a printed test line "RESULT: FAIL (catalog stale or missing)" was not examined although the suite passed. Evidence vase rules, ROSE flags on evidence instances, Unity reading the export, ROSE-01 and ROSE-02 remain separate later work.
 
 ## Export status
 
-Proposed text exported December 12, 2026 with records GDD-903 and NA-234. Approved and scope locked December 12, 2026 with records GDD-904 and NA-235. Vase type IDs amended December 12, 2026 with records GDD-905 and NA-236. Implementation recorded December 12, 2026 with records GDD-906 and NA-237.
+Proposed text exported December 12, 2026 with records GDD-903 and NA-234. Approved and scope locked December 12, 2026 with records GDD-904 and NA-235. Vase type IDs amended December 12, 2026 with records GDD-905 and NA-236. Implementation recorded December 12, 2026 with records GDD-906 and NA-237. Accepted December 12, 2026 with records GDD-907 and NA-238.
