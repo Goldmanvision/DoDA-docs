@@ -4,7 +4,7 @@ Date proposed: December 14, 2026
 Date approved: December 14, 2026
 Status: APPROVED / SCOPE LOCKED
 Implementation: Complete (one commit, pushed)
-Acceptance: Not accepted
+Acceptance: Accepted December 14, 2026
 Depends on: Ticket 14 (accepted, GDD-898), Ticket 15 (accepted, GDD-902), Ticket 16 (accepted, GDD-907)
 
 ## Deliverable
@@ -55,17 +55,17 @@ Total 111 rules, every rule active with empty notes. No vase type exists for a c
 
 ## Evidence checklist
 
-- [ ] Each numbered item above has recorded evidence.
-- [ ] Limitations and unresolved questions are recorded.
+- [x] Each numbered item above has recorded evidence.
+- [x] Limitations and unresolved questions are recorded.
 
 ## Implementation record
 
-Implemented December 14, 2026 in one doda-core commit, 6f921cefd38eb26b272a2d1ef514bf46f1a189e6 on feature/workbench-data-bridge (GDD-914): is_rose set to true on all 12 rows of evidence_type_instances.csv; 111 rules added to evidence_vase_rules.csv (paper 44, photographic 50, hard drive 7, traffic logs 10), all active; generated/data/rose_vase_rules.json and generated/data/evidence_type_instances.json regenerated. Validation passed, and the rose export counts are 18 vase types, 12 ROSE evidence instances and 111 allowed-vase entries at contract version 2026-12-12.1. The full suite ran 1595 tests, OK. Two tests in test_rose_vase_ui.py assumed every real evidence row was not a ROSE; a two-line fixture change in setUpClass (2 lines added) forces the copied rows to false, with no change to the checks. Rechecked December 14, 2026: no department module in the Workbench names evidence_type_instances, so the GDD-893 finding still holds and no Export All or pk3 rebuild was needed for this change. The commit was pushed to origin. Not accepted. Limitations: the GUI was not opened to view the rows; Export All and a pk3 rebuild were not run; the 17 unrelated working-tree entries stay uncommitted; the vase lists are owner-approved design choices, not Unity evidence.
+Implemented December 14, 2026 in one doda-core commit, 6f921cefd38eb26b272a2d1ef514bf46f1a189e6 on feature/workbench-data-bridge (GDD-914): is_rose set to true on all 12 rows of evidence_type_instances.csv; 111 rules added to evidence_vase_rules.csv (paper 44, photographic 50, hard drive 7, traffic logs 10), all active; generated/data/rose_vase_rules.json and generated/data/evidence_type_instances.json regenerated. Validation passed, and the rose export counts are 18 vase types, 12 ROSE evidence instances and 111 allowed-vase entries at contract version 2026-12-12.1. The full suite ran 1595 tests, OK. Two tests in test_rose_vase_ui.py assumed every real evidence row was not a ROSE; a two-line fixture change in setUpClass (2 lines added) forces the copied rows to false, with no change to the checks. Rechecked December 14, 2026: no department module in the Workbench names evidence_type_instances, so the GDD-893 finding still holds and no Export All or pk3 rebuild was needed for this change. The commit was pushed to origin. Accepted December 14, 2026 (GDD-915). Limitations: the GUI was not opened to view the rows; Export All and a pk3 rebuild were not run; the 17 unrelated working-tree entries stay uncommitted; the vase lists are owner-approved design choices, not Unity evidence.
 
 ## Acceptance record
 
-Not accepted.
+Accepted by the owner on December 14, 2026 (GDD-915). The owner replied "yes / approved / go" to the acceptance request, with no conditions. No GUI check of the rows was recorded before acceptance. The evidence was reviewed against items 1 to 7: items 1 and 2 by doda-core commit 6f921cefd38eb26b272a2d1ef514bf46f1a189e6 (12 rows flagged is_rose = true and 111 active rules added, unique pairs, only the 18 Ticket 16 vase IDs); item 3 by the validate command, which passed; item 4 by the regenerated exports (rose_vase_rules.json with 18 vase types, 12 ROSE evidence instances and 111 allowed-vase entries at contract version 2026-12-12.1, and evidence_type_instances.json with isRose true on all 12); item 5 by the full suite, which ran 1,595 tests, OK, with two tests in test_rose_vase_ui.py needing a two-line fixture change because they assumed non-ROSE real data; item 6 by one commit that staged only five files and was pushed to origin; item 7 by the unchanged code and the staleness recheck recorded in GDD-914. Limitations accepted with the ticket: the GUI was not opened to view the rows; Export All and a pk3 rebuild were not run; the vase lists are owner design choices, not Unity evidence; the test fixture change was an assistant choice. Unresolved: ROSE-01 (scene links and runtime placement), ROSE-02 (player-facing handling), Unity reading the export, no vase type for a computer or server, and the later CLI ticket from GDD-910.
 
 ## Export status
 
-Proposed text written December 14, 2026 with record GDD-912. Approved and scope locked December 14, 2026 with record GDD-913. Implemented December 14, 2026 in doda-core commit 6f921ce (GDD-914).
+Proposed text written December 14, 2026 with record GDD-912. Approved and scope locked December 14, 2026 with record GDD-913. Implemented December 14, 2026 in doda-core commit 6f921ce (GDD-914). Accepted December 14, 2026 with records GDD-915 and NA-242.
