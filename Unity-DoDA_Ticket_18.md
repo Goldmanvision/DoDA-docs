@@ -1,8 +1,8 @@
 # Ticket 18 - Workbench CLI Status, Catalog Check, Test and Output Options
 
 Date proposed: December 14, 2026
-Date approved: Not yet approved
-Status: PROPOSED
+Date approved: December 14, 2026
+Status: APPROVED / SCOPE LOCKED
 Implementation: Not started
 Acceptance: Not accepted
 Depends on: Ticket 13 (accepted, GDD-911)
@@ -33,13 +33,13 @@ The live run of the Ticket 13 command-line interface on December 13, 2026 (GDD-9
 - ROSE-01, ROSE-02 and Unity reading the ROSE export.
 - Non-Windows clipboard support.
 
-## Decisions (to be locked on approval)
+## Decisions (locked December 14, 2026)
 
 - status exits 0 by default, with --strict returning 1 on stale exports (owner reply, December 14, 2026).
 - The clipboard option uses PowerShell Set-Clipboard through a subprocess (owner reply, December 14, 2026).
 - Non-JSON changed files are classified binary-change by a hash comparison with no content inspection (owner reply, December 14, 2026).
 - Three commits as listed in item 7 (owner reply, December 14, 2026).
-- Scope is not locked until the owner approves this ticket.
+- The owner approved the ticket and locked its scope on December 14, 2026 (GDD-917).
 
 ## Evidence checklist
 
@@ -56,4 +56,4 @@ Not accepted.
 
 ## Export status
 
-Proposed text written December 14, 2026 with records GDD-916 and NA-243. No code or data changed in doda-core.
+Proposed text written December 14, 2026 with records GDD-916 and NA-243. Approved and scope locked December 14, 2026 with records GDD-917 and NA-244. No code or data changed in doda-core.
