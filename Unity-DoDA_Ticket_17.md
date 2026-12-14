@@ -1,8 +1,8 @@
 # Ticket 17 - Author the ROSE Evidence Flags and Vase Rules
 
 Date proposed: December 14, 2026
-Date approved: Not yet approved
-Status: PROPOSED
+Date approved: December 14, 2026
+Status: APPROVED / SCOPE LOCKED
 Implementation: Not started
 Acceptance: Not accepted
 Depends on: Ticket 14 (accepted, GDD-898), Ticket 15 (accepted, GDD-902), Ticket 16 (accepted, GDD-907)
@@ -47,11 +47,11 @@ Total 111 rules, every rule active with empty notes. No vase type exists for a c
 - ROSE-01 and ROSE-02 handling, the return penalty, order rules and several ROSEs in one vase.
 - Workbench code changes and the CLI gaps from GDD-910.
 
-## Decisions (to be locked on approval)
+## Decisions (locked December 14, 2026)
 
 - Keep the Ticket 14 is_rose design and flag every existing instance (owner reply, December 14, 2026).
 - Vase lists as in the table above, editable later through the Ticket 15 tabs or the CSV (owner reply, December 14, 2026).
-- Scope is not locked until the owner approves this ticket.
+- The owner approved the ticket and locked its scope on December 14, 2026 (GDD-913).
 
 ## Evidence checklist
 
@@ -68,4 +68,4 @@ Not accepted.
 
 ## Export status
 
-Proposed text written December 14, 2026 with record GDD-912. No code or data changed in doda-core.
+Proposed text written December 14, 2026 with record GDD-912. Approved and scope locked December 14, 2026 with record GDD-913. No code or data changed in doda-core.
