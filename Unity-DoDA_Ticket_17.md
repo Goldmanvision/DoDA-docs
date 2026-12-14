@@ -3,7 +3,7 @@
 Date proposed: December 14, 2026
 Date approved: December 14, 2026
 Status: APPROVED / SCOPE LOCKED
-Implementation: Not started
+Implementation: Complete (one commit, pushed)
 Acceptance: Not accepted
 Depends on: Ticket 14 (accepted, GDD-898), Ticket 15 (accepted, GDD-902), Ticket 16 (accepted, GDD-907)
 
@@ -60,7 +60,7 @@ Total 111 rules, every rule active with empty notes. No vase type exists for a c
 
 ## Implementation record
 
-Not started.
+Implemented December 14, 2026 in one doda-core commit, 6f921cefd38eb26b272a2d1ef514bf46f1a189e6 on feature/workbench-data-bridge (GDD-914): is_rose set to true on all 12 rows of evidence_type_instances.csv; 111 rules added to evidence_vase_rules.csv (paper 44, photographic 50, hard drive 7, traffic logs 10), all active; generated/data/rose_vase_rules.json and generated/data/evidence_type_instances.json regenerated. Validation passed, and the rose export counts are 18 vase types, 12 ROSE evidence instances and 111 allowed-vase entries at contract version 2026-12-12.1. The full suite ran 1595 tests, OK. Two tests in test_rose_vase_ui.py assumed every real evidence row was not a ROSE; a two-line fixture change in setUpClass (2 lines added) forces the copied rows to false, with no change to the checks. Rechecked December 14, 2026: no department module in the Workbench names evidence_type_instances, so the GDD-893 finding still holds and no Export All or pk3 rebuild was needed for this change. The commit was pushed to origin. Not accepted. Limitations: the GUI was not opened to view the rows; Export All and a pk3 rebuild were not run; the 17 unrelated working-tree entries stay uncommitted; the vase lists are owner-approved design choices, not Unity evidence.
 
 ## Acceptance record
 
@@ -68,4 +68,4 @@ Not accepted.
 
 ## Export status
 
-Proposed text written December 14, 2026 with record GDD-912. Approved and scope locked December 14, 2026 with record GDD-913. No code or data changed in doda-core.
+Proposed text written December 14, 2026 with record GDD-912. Approved and scope locked December 14, 2026 with record GDD-913. Implemented December 14, 2026 in doda-core commit 6f921ce (GDD-914).
