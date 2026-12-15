@@ -2,8 +2,8 @@
 
 Date proposed: December 15, 2026
 Date approved: December 15, 2026
-Status: APPROVED / SCOPE LOCKED
-Implementation: Not started
+Status: IMPLEMENTED / AWAITING ACCEPTANCE
+Implementation: Implemented December 15, 2026
 Acceptance: Not accepted
 Depends on: Ticket 18 (accepted, GDD-919)
 
@@ -41,12 +41,28 @@ Ticket 18 (GDD-918) found that running the Workbench tests with Python 3.14 wrot
 
 ## Evidence checklist
 
-- [ ] Each numbered item above has recorded evidence.
-- [ ] Limitations and unresolved questions are recorded.
+- [x] Each numbered item above has recorded evidence.
+- [x] Limitations and unresolved questions are recorded.
 
 ## Implementation record
 
-Not started.
+Implemented December 15, 2026 in one doda-core commit, d6e35ef, on feature/workbench-data-bridge, pushed to origin.
+
+Evidence by ticket item:
+
+- Item 1: before the change, the root .gitignore had 2 lines (/generated/_tests_tmp and /data_authoring/backups; LF endings, final newline, no BOM) and .idea/.gitignore held Rider defaults. The two text files that mention pycache or .pyc (WorkbenchUpdate_thread.md lines 99 and 7835-7836, and a generated/_tests_tmp script at line 18) only exclude those folders from uploads or scans and do not depend on tracked bytecode.
+- Item 2: __pycache__/ and *.py[cod] were appended to the root .gitignore; the existing 2 lines are unchanged.
+- Item 3: git rm --cached removed 115 tracked .pyc files (101 under tools/doda_content_workbench and 14 under backups/content_workbench_pre_v11_20261001_120128); all 115 stay on disk, and git ls-files now finds no .pyc or .pyo file. The commit changes only those 115 index entries and .gitignore.
+- Item 4: git check-ignore matched a __pycache__ path to the new rule. The full suite ran without -B (1622 tests, OK) and a real Workbench CLI status run exited 0, and the working tree then held exactly the same 17 baseline entries (16 MAPS files and the validation report) beyond the staged change.
+- Item 5: one commit, pushed; origin matches HEAD.
+- Item 6: this record, GDD-922 and NA-249.
+
+Limitations and unresolved questions:
+
+- Git history still contains the bytecode; it was not rewritten, so repository size is unchanged.
+- The ignore rules are in the root .gitignore only.
+- The 16 MAPS autosave and backup files remain untracked and are not ignored; that was excluded from this ticket.
+- Ticket 19 is not accepted.
 
 ## Acceptance record
 
@@ -54,4 +70,4 @@ Not accepted.
 
 ## Export status
 
-Proposed text written December 15, 2026 with records GDD-920 and NA-247. Approved and scope locked December 15, 2026 with records GDD-921 and NA-248. No code or data changed in doda-core.
+Proposed text written December 15, 2026 with records GDD-920 and NA-247. Approved and scope locked December 15, 2026 with records GDD-921 and NA-248. Implementation recorded December 15, 2026 with records GDD-922 and NA-249; doda-core commit d6e35ef on feature/workbench-data-bridge.
