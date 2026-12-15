@@ -1,8 +1,8 @@
 # Ticket 20 - Wire the Unity ROSE Inspector to the Workbench Rules Export
 
 Date proposed: December 15, 2026
-Date approved: Not yet approved
-Status: PROPOSED / NOT APPROVED
+Date approved: December 15, 2026
+Status: APPROVED / SCOPE LOCKED
 Implementation: Not started
 Acceptance: Not accepted
 Depends on: Ticket 14 (accepted, GDD-898), Ticket 15 (accepted, GDD-902), Ticket 16 (accepted, GDD-907), Ticket 17 (accepted, GDD-915)
@@ -41,13 +41,14 @@ Read-only inspections on December 15, 2026 (i214, i215, i217, i219) found the Un
 
 - All recommendations approved: the scope is the authoring-time part of ROSE-01 only, with runtime pickup staying open; Unity reads a copy of the export under Assets/DoDA/Data/ with a contract version check.
 - Evidence input is a dropdown filled from the export.
-- Assistant addition awaiting approval: a plain text fallback when the export is missing, so the rules-not-loaded message keeps working.
+- A plain text fallback when the export is missing, so the rules-not-loaded message keeps working (an assistant addition, approved with the ticket).
+- The owner approved the ticket and locked its scope on December 15, 2026 (GDD-927).
 
 ## Open questions
 
 - Parsing method: allowedVaseTypesByEvidence is an object keyed by evidence ID. The Unity lock file lists com.unity.nuget.newtonsoft-json 3.2.1 but manifest.json does not list it directly, and the assembly reference was not checked. The method is chosen and recorded at implementation; the flat evidenceVaseRules rows are an alternative that would need the loader to repeat the active-flag rules.
 - How the copy is refreshed after the Workbench regenerates the export (manual copy or a small script) is not decided.
-- The TestRoom scene diff has not been read, so it is not confirmed to contain only the GDD-892 fixtures.
+- The TestRoom scene diff has not been read, so it is not confirmed to contain only the GDD-892 fixtures. The approval of December 15, 2026 did not settle this, so item 1 stays a condition to confirm before that commit.
 
 ## Evidence checklist
 
@@ -56,4 +57,4 @@ Read-only inspections on December 15, 2026 (i214, i215, i217, i219) found the Un
 
 ## Export status
 
-Proposed text written December 15, 2026 with records GDD-925 and NA-252. Not approved; scope not locked.
+Proposed text written December 15, 2026 with records GDD-925 and NA-252. Approved and scope locked December 15, 2026 with records GDD-927 and NA-253. Not implemented.
