@@ -2,8 +2,8 @@
 
 Date proposed: December 14, 2026
 Date approved: December 14, 2026
-Status: APPROVED / SCOPE LOCKED
-Implementation: Not started
+Status: IMPLEMENTED / AWAITING ACCEPTANCE
+Implementation: Implemented December 15, 2026
 Acceptance: Not accepted
 Depends on: Ticket 13 (accepted, GDD-911)
 
@@ -43,12 +43,36 @@ The live run of the Ticket 13 command-line interface on December 13, 2026 (GDD-9
 
 ## Evidence checklist
 
-- [ ] Each numbered item above has recorded evidence.
-- [ ] Limitations and unresolved questions are recorded.
+- [x] Each numbered item above has recorded evidence.
+- [x] Limitations and unresolved questions are recorded.
 
 ## Implementation record
 
-Not started.
+Implemented December 15, 2026 in three doda-core commits on feature/workbench-data-bridge, pushed to origin.
+
+- Commit 1, ecd69cb: status (read-only, with --strict) and check-catalog, with 8 new tests.
+- Commit 2, c88de9c: the test command with --pattern, and --out and --clipboard on every command, with 14 new tests.
+- Commit 3, 4b50367: diff-summary labels a changed non-JSON file binary-change by SHA-256 hash and identical bytes noise-only, with 5 new tests and one updated assertion.
+
+Evidence by ticket item:
+
+- Item 1: a real status run against doda-core reported both stages CURRENT and exited 0; status --strict exited 0; status --json parsed with command status and current true. Tests cover stale, strict, current and JSON, and assert nothing is exported.
+- Item 2: a real check-catalog run printed PASS (catalog current) and exited 0. Tests cover current, stale, error and JSON, and assert generate is never called.
+- Item 3: a real test run with --pattern test_workbench_cli.py ran 47 tests, all OK, exit 0 (at commit 2); a pattern matching nothing exits 1. Tests cover pass, fail, error, skip, pattern and no match.
+- Item 4: a real status --out run wrote a 73-byte UTF-8 file without a BOM that matched stdout. --clipboard is covered by mocked tests (success, failure exit 2, non-Windows exit 2, nothing copied unless requested); no real clipboard write was run.
+- Item 5: a real diff-summary against HEAD reported content-change: 1; against d4a07ec it reported binary-change: 1 (build/doda-generated-content.pk3), content-change: 6, new-file: 4, noise-only: 19.
+- Item 5 finding: the validation report content-change is genuine. Besides the generatedAtUtc timestamp (already noise), its stats gained vase_types (18) and evidence_vase_rules (0). No noise rule was added.
+- Item 6: the CLI test file went from 25 to 52 tests, all OK; the full suite passed after each commit; the CLI and headless modules still import without tkinter (existing test).
+- Item 7: three commits as listed; the working tree held the same 17 entries (16 MAPS files and the validation report) after each commit; the branch was pushed.
+- Item 8: read-only inspections of the CLI, headless module, doda_export_freshness and doda_zscript_catalog were run before commit 1.
+
+Limitations and unresolved questions:
+
+- A real --clipboard write was not run, so as not to overwrite the owner clipboard.
+- test exits 1 when the pattern matches no tests; the ticket text did not specify this case.
+- binary-change means only that the bytes differ and contents were not inspected; it also applies to changed text files such as README and csv files.
+- Running Python 3.14 during the first test runs wrote 135 .pyc entries into the doda-core working tree (9 tracked .pyc files modified, 126 untracked). They were removed and later runs used -B. Nine .pyc files are tracked in doda-core; whether to untrack them is an open question outside this ticket.
+- The GUI was not launched. Ticket 18 is not accepted.
 
 ## Acceptance record
 
@@ -56,4 +80,4 @@ Not accepted.
 
 ## Export status
 
-Proposed text written December 14, 2026 with records GDD-916 and NA-243. Approved and scope locked December 14, 2026 with records GDD-917 and NA-244. No code or data changed in doda-core.
+Proposed text written December 14, 2026 with records GDD-916 and NA-243. Approved and scope locked December 14, 2026 with records GDD-917 and NA-244. Implementation recorded December 15, 2026 with records GDD-918 and NA-245; doda-core commits ecd69cb, c88de9c and 4b50367 on feature/workbench-data-bridge.
