@@ -1,8 +1,8 @@
 # Ticket 19 - Untrack Python Bytecode in doda-core
 
 Date proposed: December 15, 2026
-Date approved: Not yet approved
-Status: PROPOSED
+Date approved: December 15, 2026
+Status: APPROVED / SCOPE LOCKED
 Implementation: Not started
 Acceptance: Not accepted
 Depends on: Ticket 18 (accepted, GDD-919)
@@ -31,13 +31,13 @@ Ticket 18 (GDD-918) found that running the Workbench tests with Python 3.14 wrot
 - Ignore rules for MAPS autosave and backup files or for the generated/_tests_tmp folder.
 - Untracking any non-bytecode file under backups/.
 
-## Decisions (proposed, to be locked on approval)
+## Decisions (locked December 15, 2026)
 
 - Ignore rules are `__pycache__/` and `*.py[cod]` in the root .gitignore only.
 - The 14 .pyc files under backups/ are untracked together with the other 101.
 - Files stay on disk (git rm --cached); history is not rewritten.
 - One commit, pushed after verification.
-- Scope is not locked until the owner approves this ticket.
+- The owner approved the ticket and locked its scope on December 15, 2026 (GDD-921).
 
 ## Evidence checklist
 
@@ -54,4 +54,4 @@ Not accepted.
 
 ## Export status
 
-Proposed text written December 15, 2026 with records GDD-920 and NA-247. No code or data changed in doda-core.
+Proposed text written December 15, 2026 with records GDD-920 and NA-247. Approved and scope locked December 15, 2026 with records GDD-921 and NA-248. No code or data changed in doda-core.
