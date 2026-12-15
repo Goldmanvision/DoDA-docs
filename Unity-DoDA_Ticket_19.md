@@ -2,9 +2,9 @@
 
 Date proposed: December 15, 2026
 Date approved: December 15, 2026
-Status: IMPLEMENTED / AWAITING ACCEPTANCE
+Status: ACCEPTED
 Implementation: Implemented December 15, 2026
-Acceptance: Not accepted
+Acceptance: Accepted December 15, 2026
 Depends on: Ticket 18 (accepted, GDD-919)
 
 ## Deliverable
@@ -66,8 +66,18 @@ Limitations and unresolved questions:
 
 ## Acceptance record
 
-Not accepted.
+Accepted December 15, 2026. The owner replied yes / approved / go to the implementation summary, which listed doda-core commit d6e35ef (pushed to feature/workbench-data-bridge), the 115 untracked .pyc files, the passing full suite run without -B and the unchanged 17-entry working tree.
+
+Accepted scope: all six numbered items as recorded in the implementation record.
+
+Limitations carried forward:
+
+- Git history still contains the bytecode; it was not rewritten, so repository size is unchanged.
+- The ignore rules are in the root .gitignore only.
+- The 16 MAPS autosave and backup files remain untracked and are not ignored; that was excluded from this ticket.
+
+Open after acceptance: whether to ignore the MAPS autosave and backup files (a possible separate ticket); ROSE-01; ROSE-02.
 
 ## Export status
 
-Proposed text written December 15, 2026 with records GDD-920 and NA-247. Approved and scope locked December 15, 2026 with records GDD-921 and NA-248. Implementation recorded December 15, 2026 with records GDD-922 and NA-249; doda-core commit d6e35ef on feature/workbench-data-bridge.
+Proposed text written December 15, 2026 with records GDD-920 and NA-247. Approved and scope locked December 15, 2026 with records GDD-921 and NA-248. Implementation recorded December 15, 2026 with records GDD-922 and NA-249; doda-core commit d6e35ef on feature/workbench-data-bridge. Accepted December 15, 2026 with records GDD-923 and NA-250.
