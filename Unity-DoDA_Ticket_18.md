@@ -2,9 +2,9 @@
 
 Date proposed: December 14, 2026
 Date approved: December 14, 2026
-Status: IMPLEMENTED / AWAITING ACCEPTANCE
+Status: ACCEPTED
 Implementation: Implemented December 15, 2026
-Acceptance: Not accepted
+Acceptance: Accepted December 15, 2026
 Depends on: Ticket 13 (accepted, GDD-911)
 
 ## Deliverable
@@ -76,8 +76,19 @@ Limitations and unresolved questions:
 
 ## Acceptance record
 
-Not accepted.
+Accepted December 15, 2026. The owner replied yes / approved / go to the implementation summary, which listed the three pushed doda-core commits (ecd69cb, c88de9c, 4b50367), the test counts and the real read-only runs.
+
+Accepted scope: all eight numbered items as recorded in the implementation record.
+
+Limitations carried forward:
+
+- A real --clipboard write was not run; it is covered by mocked tests only.
+- test exits 1 when the pattern matches no tests; the ticket text did not specify this case.
+- binary-change means the bytes differ and contents were not inspected, and it also labels changed text files.
+- The GUI was not launched.
+
+Open after acceptance: whether to untrack the nine .pyc files tracked in doda-core (outside this ticket); ROSE-01; ROSE-02.
 
 ## Export status
 
-Proposed text written December 14, 2026 with records GDD-916 and NA-243. Approved and scope locked December 14, 2026 with records GDD-917 and NA-244. Implementation recorded December 15, 2026 with records GDD-918 and NA-245; doda-core commits ecd69cb, c88de9c and 4b50367 on feature/workbench-data-bridge.
+Proposed text written December 14, 2026 with records GDD-916 and NA-243. Approved and scope locked December 14, 2026 with records GDD-917 and NA-244. Implementation recorded December 15, 2026 with records GDD-918 and NA-245; doda-core commits ecd69cb, c88de9c and 4b50367 on feature/workbench-data-bridge. Accepted December 15, 2026 with records GDD-919 and NA-246.
