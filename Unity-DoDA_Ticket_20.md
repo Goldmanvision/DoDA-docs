@@ -1,0 +1,59 @@
+# Ticket 20 - Wire the Unity ROSE Inspector to the Workbench Rules Export
+
+Date proposed: December 15, 2026
+Date approved: Not yet approved
+Status: PROPOSED / NOT APPROVED
+Implementation: Not started
+Acceptance: Not accepted
+Depends on: Ticket 14 (accepted, GDD-898), Ticket 15 (accepted, GDD-902), Ticket 16 (accepted, GDD-907), Ticket 17 (accepted, GDD-915)
+
+## Deliverable
+
+A Unity-DoDA change that adds an evidenceInstanceId dropdown to RoseObject and makes the existing Pick vase Inspector check each ROSE-to-vase link against the Workbench export generated/data/rose_vase_rules.json, using a copy of that file inside the Unity project. This is the authoring-time part of ROSE-01 only.
+
+## Basis
+
+GDD-896 defines ROSE-01 as scene links and runtime placement, selection and pickup of vases, and GDD-870 puts scene placement and individual ROSE-to-vase links in the Unity Editor, not the Workbench. GDD-886 planned an evidenceInstanceId field on RoseObject as a later separate Unity code step. Tickets 14 to 17 delivered the Workbench side: 18 vase types, 12 ROSE evidence instances and 111 allowed-vase rules, exported at contract version 2026-12-12.1.
+
+Read-only inspections on December 15, 2026 (i214, i215, i217, i219) found the Unity side at Unity-DoDA main, commit 04bffa6 (December 12, 2026). RoseObject has one serialized field, targetVase, and no evidence field. RoseObjectEditor has the Pick vase control and calls RoseVaseValidator.Validate with a null rules argument, so the editor always shows that Workbench rules are not loaded. RoseVaseValidator already treats null as rules not loaded and an empty collection as no vase type allowed. VaseObject has a vaseTypeId string, blank on the test vases (GDD-892). The export holds allowedVaseTypesByEvidence as an object keyed by evidence ID with a sorted list of vase type IDs, and a flat evidenceVaseRules array whose rows have evidenceInstanceId, vaseTypeId, active and notes. The export rules block reports sceneLinksImplemented and runtimePickupImplemented as false.
+
+## Proposed work and acceptance criteria
+
+1. Precondition: the modified Assets/Scenes/TestRoom.unity, which should hold the GDD-892 vase fixtures, is committed alone in its own Unity commit after the owner confirms that the scene change is those fixtures.
+2. Add a copy of generated/data/rose_vase_rules.json under Assets/DoDA/Data/ (folder name to be fixed at implementation), byte-identical to the doda-core file at contract version 2026-12-12.1.
+3. Add a serialized string field evidenceInstanceId to RoseObject (default empty) with a read-only property. The existing targetVase field and its serialized name stay unchanged, so existing scene links survive.
+4. Add a loader that reads the copy and returns, per evidence ID, the allowed vase type IDs from allowedVaseTypesByEvidence. A missing, unreadable or invalid file, or a contract version other than 2026-12-12.1, leaves the rules as not loaded (null) and shows a message; it never fails silently.
+5. RoseObjectEditor shows evidenceInstanceId as a dropdown filled from the active ROSE evidence IDs in the export, and falls back to a plain text field when the rules are not loaded. It passes the allowed list for the chosen evidence to RoseVaseValidator.Validate instead of null.
+6. A blank evidence ID is reported with a new RoseVaseIssues flag and message (No evidence type is set). Existing flags, their values and messages stay unchanged.
+7. New EditMode tests cover the loader (valid file, missing file, bad JSON, wrong contract version, evidence with no entry), the new field name and default, the blank-evidence flag, and an allowed and a disallowed vase type for one evidence ID. The 19 existing EditMode tests still pass. The owner runs the tests in Unity and supplies the result file.
+8. Manual check in TestRoom: with an evidence ID and a vase type ID set on one ROSE and its vase, the Inspector shows no vase-type warning for an allowed pair and VaseTypeNotAllowed for a disallowed pair. The result is recorded, and any scene edits made for the check are committed separately from the code.
+9. One Unity commit stages only the named scripts, their .meta files, the tests and the rules copy. The remaining unrelated working-tree entries stay unstaged. No doda-core file, export or Workbench code changes.
+
+## Explicit exclusions
+
+- Runtime placement, selection and pickup of vases, the F key interaction, inventory and the two vase states (the rest of ROSE-01, blocked on the open interaction design in GDD-863 and GDD-864).
+- ROSE-02, the return penalty, wrong-order rules and several ROSEs in one vase (GDD-860, GDD-861, GDD-864).
+- New vase types, new evidence instances and any doda-core or Workbench change.
+- Changing sceneLinksImplemented or runtimePickupImplemented in the export, which describe runtime behavior.
+- The Workbench move into Unity-DoDA (a separate ticket, GDD-926) and the CLI gaps from GDD-910.
+
+## Decisions (owner replies, December 15, 2026)
+
+- All recommendations approved: the scope is the authoring-time part of ROSE-01 only, with runtime pickup staying open; Unity reads a copy of the export under Assets/DoDA/Data/ with a contract version check.
+- Evidence input is a dropdown filled from the export.
+- Assistant addition awaiting approval: a plain text fallback when the export is missing, so the rules-not-loaded message keeps working.
+
+## Open questions
+
+- Parsing method: allowedVaseTypesByEvidence is an object keyed by evidence ID. The Unity lock file lists com.unity.nuget.newtonsoft-json 3.2.1 but manifest.json does not list it directly, and the assembly reference was not checked. The method is chosen and recorded at implementation; the flat evidenceVaseRules rows are an alternative that would need the loader to repeat the active-flag rules.
+- How the copy is refreshed after the Workbench regenerates the export (manual copy or a small script) is not decided.
+- The TestRoom scene diff has not been read, so it is not confirmed to contain only the GDD-892 fixtures.
+
+## Evidence checklist
+
+- [ ] Each numbered item above has recorded evidence.
+- [ ] Limitations and unresolved questions are recorded.
+
+## Export status
+
+Proposed text written December 15, 2026 with records GDD-925 and NA-252. Not approved; scope not locked.
