@@ -3,7 +3,7 @@
 Date proposed: December 15, 2026
 Date approved: December 15, 2026
 Status: APPROVED / SCOPE LOCKED
-Implementation: Not started
+Implementation: In progress (items 2 to 7 implemented and tested in the Unity-DoDA working tree, not committed; items 8 and 9 pending; GDD-932)
 Acceptance: Not accepted
 Depends on: Ticket 14 (accepted, GDD-898), Ticket 15 (accepted, GDD-902), Ticket 16 (accepted, GDD-907), Ticket 17 (accepted, GDD-915)
 
@@ -43,6 +43,7 @@ Read-only inspections on December 15, 2026 (i214, i215, i217, i219) found the Un
 - Evidence input is a dropdown filled from the export.
 - A plain text fallback when the export is missing, so the rules-not-loaded message keeps working (an assistant addition, approved with the ticket).
 - The owner approved the ticket and locked its scope on December 15, 2026 (GDD-927).
+- Parsing method decided at implementation (December 15, 2026): the loader reads the flat vaseTypes, roseEvidence and evidenceVaseRules arrays with UnityEngine.JsonUtility and rebuilds the allowed lists, instead of using Newtonsoft; it matched allowedVaseTypesByEvidence for all 12 active evidence IDs (111 pairs, 0 mismatches) (GDD-932).
 
 ## Open questions
 
@@ -57,4 +58,4 @@ Read-only inspections on December 15, 2026 (i214, i215, i217, i219) found the Un
 
 ## Export status
 
-Proposed text written December 15, 2026 with records GDD-925 and NA-252. Approved and scope locked December 15, 2026 with records GDD-927 and NA-253. Not implemented.
+Proposed text written December 15, 2026 with records GDD-925 and NA-252. Approved and scope locked December 15, 2026 with records GDD-927 and NA-253. Items 2 to 7 implemented and tested December 15, 2026 (GDD-932), not committed.
