@@ -48,7 +48,7 @@ Read-only inspections on December 15, 2026 (i214, i215, i217, i219) found the Un
 
 - Parsing method: allowedVaseTypesByEvidence is an object keyed by evidence ID. The Unity lock file lists com.unity.nuget.newtonsoft-json 3.2.1 but manifest.json does not list it directly, and the assembly reference was not checked. The method is chosen and recorded at implementation; the flat evidenceVaseRules rows are an alternative that would need the loader to repeat the active-flag rules.
 - How the copy is refreshed after the Workbench regenerates the export (manual copy or a small script) is not decided.
-- The TestRoom scene diff has not been read, so it is not confirmed to contain only the GDD-892 fixtures. The approval of December 15, 2026 did not settle this, so item 1 stays a condition to confirm before that commit.
+- Item 1 was completed on December 15, 2026: the TestRoom scene diff was read (i222, i223) and held more than the GDD-892 fixtures (green physics ball props, Landmark_ball_green_giant in place of Landmark_Green, and two package-sourced components on the light and camera). The owner confirmed that everything in the scene stays, and the scene was committed whole and alone as Unity-DoDA 5698d3c and pushed (GDD-928).
 
 ## Evidence checklist
 
