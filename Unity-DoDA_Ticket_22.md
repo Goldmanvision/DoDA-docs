@@ -3,7 +3,7 @@
 Date proposed: December 16, 2026
 Date approved: December 16, 2026
 Status: IMPLEMENTED / ACCEPTED (December 16, 2026)
-Implementation: Implemented in Unity-DoDA commit 768fc5f (local, not pushed when recorded). See Implementation record.
+Implementation: Implemented in Unity-DoDA commit 768fc5f and pushed to origin/main on December 16, 2026. See Implementation record.
 Acceptance: Accepted by the owner on December 16, 2026 (GDD-954).
 Depends on: none beyond the existing TestRoom scripts listed under Basis
 
@@ -70,7 +70,7 @@ The owner decided that the new input actions use the Unity Input System asset an
 - [x] Limitations and unresolved questions are recorded (GDD-953, GDD-956, GDD-959, GDD-960).
 ## Implementation record (December 16, 2026)
 
-Status: implemented and accepted by the owner (GDD-953, GDD-954). Unity-DoDA commit 768fc5f9dc18290411569ca0ab624d1ceaabc5b0 on main (parent dfb88d0), made locally on December 16, 2026. It was not pushed when this section was written.
+Status: implemented and accepted by the owner (GDD-953, GDD-954). Unity-DoDA commit 768fc5f9dc18290411569ca0ab624d1ceaabc5b0 on main (parent dfb88d0), made locally on December 16, 2026. It was pushed to origin/main later on December 16, 2026.
 
 ### What was built
 - Runtime assembly DoDA.Gameplay (Assets/DoDA/Gameplay/Runtime): PlayerMovementLogic (stance, speed, lean and tip-toe rules with no engine dependency), PlayerMovementSettings (serialized placeholder values) and PressTimer (tap and hold detection for one key).
@@ -85,7 +85,7 @@ Status: implemented and accepted by the owner (GDD-953, GDD-954). Unity-DoDA com
 - Speeds: walk 2, run 4, sprint 6 units per second; crouch speed multiplier 0.5, prone 0.25.
 - Heights: standing 1.8, crouch 0.5 and prone 0.25 of standing; standing eye height 1.6.
 - Lean: offset 0.4, roll 0 (owner decision), speed 8, chord window 0.06 seconds.
-- Tip-toe: standing raise 0.1, crouched view 0.9 of standing eye height, prone view at crouch eye height.
+- Tip-toe: standing raise 0.5 (tuned by the owner on December 16, 2026 and committed with the scene in e05e305; the code default is 0.1), crouched view 0.9 of standing eye height, prone view at crouch eye height.
 - Tap and hold timing: 0.25 seconds each for Left Ctrl, Q and E.
 - Modes: sprint Hold, crouch Toggle, lean Hold. Lean while sprinting is off by default. Lean is allowed in every stance.
 
@@ -104,10 +104,10 @@ Status: implemented and accepted by the owner (GDD-953, GDD-954). Unity-DoDA com
 ### Evidence
 - Unity Test Runner, EditMode, results file written 06:24:21 EST on December 16, 2026: 97 tests, 97 passed, 0 failed (61 existing plus 36 new).
 - Owner Play check on December 16, 2026: crouch tap, prone by hold, Q and E lean, Q+E tip-toe without flick, the aim box and the Inspector tooltips worked. Walk, run and sprint results were not itemized in the report.
-- Values saved in the scene: tipToeRaise 0.1, crouchTipToeEyeFraction 0.9, leanRollDegrees 0, leanOffset 0.4. The newest fields (chord window, per-key timing) were not yet serialized in the scene, so the script defaults apply.
+- Values saved in the scene at commit 768fc5f: tipToeRaise 0.1, crouchTipToeEyeFraction 0.9, leanRollDegrees 0, leanOffset 0.4. The newest fields (chord window, per-key timing) were not yet serialized in the scene, so the script defaults apply.
 
 ### Limitations and not done
-- All values are placeholders until the world scale is set; the standing Tip Toe Raise is still to be tuned.
+- All values are placeholders until the world scale is set; the standing Tip Toe Raise is 0.5 for now and will be tuned as play continues (GDD-963).
 - Q and E tap and hold values are reserved for the weapon tickets; movement does not use them.
 - Unity does not read the Workbench input catalog export yet.
 - Not built: the standing ledge peek, NPC sight exposure while leaning, the sprite and skeleton, stamina, weapons and inventory.
