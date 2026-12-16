@@ -59,3 +59,11 @@ Read-only inspections on December 15, 2026 (i214, i215, i217, i219) found the Un
 ## Export status
 
 Proposed text written December 15, 2026 with records GDD-925 and NA-252. Approved and scope locked December 15, 2026 with records GDD-927 and NA-253. Items 2 to 7 implemented and tested December 15, 2026 (GDD-932). Code committed and pushed as Unity-DoDA 750d453 (GDD-935). Item 8 manual check reported passed by the owner on December 15, 2026 after vaseTypeId was set on both vase objects; the saved scene state was read from the file (GDD-935). The TestRoom scene edits are not yet committed (owner approved a separate scene commit, GDD-936). Not accepted.
+
+## Update December 16, 2026: scene commit and model packs (GDD-937, GDD-938)
+
+- The TestRoom scene was committed as Unity-DoDA `e493940` and pushed to `origin/main` together with the ignore rule `6a9097b`.
+- The owner decided the model and texture packs under `Assets/DoDA/models` and `Assets/DoDA/All.dae` stay in local and cloud storage and are not committed (GDD-937).
+- The scene references eight of those assets. A clone without the packs shows missing meshes and materials on the added furniture and book props. Keep each `.meta` file with its asset.
+- No license file was found in the packs, so redistribution terms are not established.
+- Ticket 20 is not accepted. Acceptance needs an owner decision.
