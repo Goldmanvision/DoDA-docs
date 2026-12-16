@@ -78,3 +78,14 @@ Confirmed intended local export root: E:\Dev\Unity Hub\Documentation\Unity-DoDA.
 Active batch, exact local filenames, CSV schemas, and existing target identities remain unconfirmed. Local export remains pending; preserve Unity's offline documentation outside the dedicated Unity-DoDA subfolder.
 
 Future CLI blocks must include a copy-to-clipboard step.
+
+## Player and inventory phase (decided December 16, 2026; GDD-945 to GDD-950)
+
+The owner set the order of work before the ROSE, VASE and TOST tasks: the player must be able to move, shoot, pick up objects and carry them first. ROSE-02 and the compatibility rules question (GDD-930) stay open and unchanged until this phase is done.
+
+- Ticket order (approved): 22 player movement, stance and lean; 23 ray cast shot, impact physics and last-hit record; 24 Workbench item and gear schema with export; 25 Unity inventory logic and tests; 26 temporary inventory screen with auto-sort and auto-stack; 27 world pickup and drop, gear-driven capacity and the auto-drop option.
+- Inventory model (GDD-946): items have shape-conforming footprints with rotation, one stack per footprint with a per-item stack limit, one grid sized to the maximum cells with unused cells hidden, capacity from worn items, width the square root of capacity rounded up, a centered partial last row, cells enabled right to left, repack first and drop what does not fit when capacity shrinks, no weight limit, auto-sort and auto-stack.
+- Worn items (GDD-947): slot values and typed slots per item, one worn item per category, belt sub-categories, and item data held in Workbench and read by Unity through an export.
+- Player and shot (GDD-948): first-person capsule body for now, sprite characters with a hidden 3D skeleton later, ray cast shot, physical projectiles reserved for the slow-motion spell.
+- Open (GDD-949): what the auto-drop option changes, base capacity with nothing worn, final footprint and slot values, and sprint stamina once player stats exist.
+- Ticket 22 is proposed, approved and scope locked (GDD-950). It is not implemented.
