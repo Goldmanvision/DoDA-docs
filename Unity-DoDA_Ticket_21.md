@@ -73,3 +73,10 @@ Proposed and approved text written December 15, 2026 with records GDD-931 and NA
 - The six ROSE components and two vase components keep their evidence IDs, vase types and links. The scene change is not part of the Ticket 21 scope and does not change its status.
 - The scene references model and material assets stored outside git (GDD-937), so a clone without them shows missing meshes and materials on the cosmetic objects.
 - Workflow decision (GDD-943): the owner tests textures and models in the new TestRoom while script work continues. Script commits stage named paths only, and scene commits happen only when the owner asks.
+
+## Update December 16, 2026: acceptance (GDD-944)
+
+- The owner accepted Ticket 21 on December 16, 2026. This replaces the earlier line in the implementation update that Ticket 21 was not accepted.
+- Accepted scope: multi-object editing for the ROSE and vase Inspectors, searchable evidence and vase type pickers, and the `NoVaseType` flag (32) with the message No vase type is set, committed and pushed as Unity-DoDA `cb8056e`. 61 of 61 EditMode tests passed.
+- Not decided by this acceptance: whether the ROSE Inspector should set the vase type of a linked vase, and the compatibility rules question (GDD-930). ROSE-02 and later work remain open.
+- The TestRoom scene commit `dfb88d0` (GDD-942) is separate and is not part of the Ticket 21 scope.
