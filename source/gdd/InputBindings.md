@@ -938,3 +938,23 @@ Status: owner decisions and implementation facts of December 16, 2026. Where thi
 - NPC sight exposure while leaning. The physical capsule does not move during a lean, so sight needs its own sample points (head, chest, pelvis, feet) with lean weights. Placeholder weights 1.0, 0.6, 0.2 and 0 were accepted by the owner. Stance exposure multipliers, how they combine with the weights, whether the same exposure applies to NPC fire, and where the values live are not decided. The player takes no locational damage, so the points are sight probes only. NPCs will lean, crouch and go prone like the player (GDD-959). Deferred until the NPC and perception systems exist (GDD-963).
 - Whether tip-toe and lean aim both weapons in dual wield and Akimbo.
 - Lean distance, final heights and all timing values depend on the world scale.
+
+## Ticket 23 shot and weapon hand, December 16, 2026
+
+Status: owner decisions and implementation facts of December 16, 2026. Where this section differs from earlier sections on this page, this section governs. The earlier text has not been edited. The built behavior is in the TestRoom only, for one weapon. See Unity-DoDA Ticket 23 (GDD-965 to GDD-969).
+
+### Decided
+- Leaning changes the weapon hand automatically. Starting a lean, or changing the lean side, sets the hand to the lean side, and releasing the lean keeps the hand. This answers the question under Weapon handling owner decisions about how leaning switches the single weapon hand (GDD-967).
+- The aim box reticle changes the hand when it enters the left or right zone of the box. The middle band is the hysteresis hold band and changes nothing. A change needs a new entry into a zone, so a reticle that stays in one zone does not keep overriding a later lean (GDD-967).
+- All weapon wielding modes inherit the lean and reticle hand behavior (GDD-967).
+- The hand is locked while a lean is held. A reticle crossing during a lean does not change it (GDD-967).
+- Shots and the visible ray start at the active hand. Tip-toe (Q and E together) shoots from the bottom centre of the view. The shot still lands where the reticle points, and a wall between the camera and the start point makes the shot start at the camera (GDD-968).
+
+### Recorded
+- Built in Unity-DoDA commit e0e200ee3c07350f78e9044629ada60a3c9e7751. EditMode tests: 141 expected (97 existing, 24 shot and 20 hand selector tests). The owner reported the tests and the Play checks as passed (GDD-969).
+- Placeholders: hand switch band 0.3 of the aim box half width on each side (the legacy hold band ratio is 30 percent), right hand offset (0.2, -0.15, 0.3), tip-toe origin offset (0, -0.15, 0.3). The Fire input is the Attack action with the left mouse button, and its Enter key binding was removed.
+
+### Still open
+- How the reticle hand rule combines with the V hand swap in dual wield, and what the active hand means in Akimbo, where both weapons aim as one (GDD-967).
+- Final band size, offsets and the wall rule for the shot start (GDD-968).
+- Whether Unity reads the Workbench input catalog for these bindings. It does not yet.
