@@ -65,3 +65,11 @@ Proposed and approved text written December 15, 2026 with records GDD-931 and NA
 - Resolved at implementation: `VaseObject` had no custom editor, so `VaseObjectEditor` is new. The pickers use a custom popup with a search field (`SearchablePickerPopup`) instead of the Unity AdvancedDropdown, because its search could not be confirmed outside the Editor.
 - Still undecided: whether the ROSE Inspector should set the vase type of a linked vase, and the compatibility rules question (GDD-930).
 - Ticket 21 is not accepted. Acceptance needs an owner decision.
+
+## Update December 16, 2026: TestRoom scene commit (GDD-942, GDD-943)
+
+- The TestRoom.unity change that remained after the manual check was committed as Unity-DoDA `dfb88d0` (scene file only) and pushed to `origin/main`. The owner chose to commit it and designated it the new TestRoom.
+- Compared with `cb8056e` the scene removes `Wall_East`, `Wall_North` and `Wall_West`, adds `Car_02` and `Car_03` prefab instances, enlarges the Floor with a different material, and moves props, landmarks and the camera field of view.
+- The six ROSE components and two vase components keep their evidence IDs, vase types and links. The scene change is not part of the Ticket 21 scope and does not change its status.
+- The scene references model and material assets stored outside git (GDD-937), so a clone without them shows missing meshes and materials on the cosmetic objects.
+- Workflow decision (GDD-943): the owner tests textures and models in the new TestRoom while script work continues. Script commits stage named paths only, and scene commits happen only when the owner asks.
