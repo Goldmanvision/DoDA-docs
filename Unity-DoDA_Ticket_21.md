@@ -2,9 +2,9 @@
 
 Date proposed: December 15, 2026
 Date approved: December 15, 2026
-Status: APPROVED / SCOPE LOCKED
+Status: ACCEPTED
 Implementation: Done: code committed and pushed as Unity-DoDA cb8056e (GDD-940); 61 of 61 EditMode tests passed; item 8 manual check reported passed by the owner.
-Acceptance: Not accepted
+Acceptance: Accepted December 16, 2026 (GDD-944)
 Depends on: Ticket 20 (accepted December 16, 2026, GDD-939)
 
 ## Deliverable
