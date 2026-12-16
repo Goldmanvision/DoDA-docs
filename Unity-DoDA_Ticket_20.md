@@ -58,4 +58,4 @@ Read-only inspections on December 15, 2026 (i214, i215, i217, i219) found the Un
 
 ## Export status
 
-Proposed text written December 15, 2026 with records GDD-925 and NA-252. Approved and scope locked December 15, 2026 with records GDD-927 and NA-253. Items 2 to 7 implemented and tested December 15, 2026 (GDD-932), not committed.
+Proposed text written December 15, 2026 with records GDD-925 and NA-252. Approved and scope locked December 15, 2026 with records GDD-927 and NA-253. Items 2 to 7 implemented and tested December 15, 2026 (GDD-932), not committed. Item 8 is partly done: evidence IDs are set on the six ROSEs in TestRoom (uncommitted), but vaseTypeId is blank on both vase objects, so the check is pending (GDD-933).

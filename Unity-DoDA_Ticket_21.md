@@ -22,9 +22,10 @@ GDD-870 puts scene placement and individual ROSE-to-vase links in the Unity Edit
 3. The vase object Inspector supports multi-object editing of the vase type in the same way. The vase object's script, field name and editor are read-only inspected first and fixed at implementation; no existing serialized field name changes.
 4. The vase type picker and the evidence picker become searchable dropdowns (the Unity AdvancedDropdown, whose search field is confirmed in the Editor at implementation). The vase type list comes from the active vaseTypes in the Workbench export copy, shown by display name with the ID, in export sort order. When the rules are not loaded, each falls back to a plain text field.
 5. With several ROSEs selected, validation is evaluated per ROSE and the Inspector reports issue counts across the selection (for example, how many of the selected ROSEs show VaseTypeNotAllowed). Single selection behaves as in Ticket 20.
-6. New EditMode tests cover the pure logic: building picker items from the export, the search filter, and the mixed-value resolution across a selection. The existing 35 tests keep passing.
-7. Manual check in TestRoom with the owner's fixtures (VASE_A table, VASE_B desk, ROSE_A hard drives, ROSE_B document binders): select several ROSE_A objects, set vase and evidence in one edit, confirm mixed-value display and a single undo, and search the vase type picker.
-8. One Unity commit stages only the named scripts, their .meta files and the tests. The unrelated working-tree entries stay unstaged. No doda-core file, export or Workbench change.
+6. A vase object with a blank vaseTypeId is reported with its own RoseVaseIssues flag (next free value 32) and a message, No vase type is set, instead of the VaseTypeNotAllowed message that Ticket 20 shows for it. Existing flags, values and messages stay unchanged. This item amends the locked scope with the owner approval of December 15, 2026 (GDD-934).
+7. New EditMode tests cover the pure logic: building picker items from the export, the search filter, the mixed-value resolution across a selection, and the blank vase type flag and message. The existing 35 tests keep passing.
+8. Manual check in TestRoom with the owner's fixtures (VASE_A table, VASE_B desk, ROSE_A hard drives, ROSE_B document binders): select several ROSE_A objects, set vase and evidence in one edit, confirm mixed-value display and a single undo, and search the vase type picker.
+9. One Unity commit stages only the named scripts, their .meta files and the tests. The unrelated working-tree entries stay unstaged. No doda-core file, export or Workbench change.
 
 ## Explicit exclusions
 
@@ -40,12 +41,13 @@ GDD-870 puts scene placement and individual ROSE-to-vase links in the Unity Edit
 - Multi-selected objects must be editable.
 - The vase type dropdown needs a search field.
 - The owner approved this ticket and locked its scope on December 15, 2026 (GDD-931, NA-254).
+- On December 15, 2026 the owner approved adding the No vase type is set flag and message to the scope (item 6) after a read-only inspection showed that a blank vaseTypeId currently produces the VaseTypeNotAllowed message (GDD-933, GDD-934, NA-255).
 
 ## Open questions
 
 - Compatibility rules: the owner believes all vase types should conceivably hold all ROSE types and is unsure whether the rules should stay, change or be removed. Under the current export VASE_TABLE is allowed for no evidence type and hard drives are not allowed on a table or bookshelf. Not decided (GDD-930).
 - The owner asked to set the VASE and VASE_TYPE for several selected ROSEs. The approved scope sets the vase link and evidence ID from the ROSE Inspector and the vase type from the vase object Inspector. Whether the ROSE Inspector should also change the vase type of the linked vase is not decided.
-- The vase object's script, field name and editor have not yet been inspected for this ticket.
+- VaseObject has one serialized string field, vaseTypeId (read-only inspection of December 15, 2026, GDD-933); whether the vase object has a custom editor is not yet confirmed.
 - Whether the AdvancedDropdown search field is enough, or a different picker is needed, is confirmed at implementation.
 
 ## Evidence checklist
@@ -55,4 +57,4 @@ GDD-870 puts scene placement and individual ROSE-to-vase links in the Unity Edit
 
 ## Export status
 
-Proposed and approved text written December 15, 2026 with records GDD-931 and NA-254. Not implemented.
+Proposed and approved text written December 15, 2026 with records GDD-931 and NA-254. Scope amended December 15, 2026 with records GDD-934 and NA-255 (item 6 added). Not implemented.
