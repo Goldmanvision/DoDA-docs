@@ -111,8 +111,7 @@ Status: implemented and accepted by the owner (GDD-953, GDD-954). Unity-DoDA com
 - Q and E tap and hold values are reserved for the weapon tickets; movement does not use them.
 - Unity does not read the Workbench input catalog export yet.
 - Not built: the standing ledge peek, NPC sight exposure while leaning, the sprite and skeleton, stamina, weapons and inventory.
-- Unrelated Unity working-tree changes were not committed (GDD-960).
-
+- Unity editor-generated changes were committed separately on December 16, 2026 (Unity-DoDA bf83365 and 200ac42, GDD-961, GDD-962). ProjectSettings.asset and UnityConnectSettings.asset stay uncommitted because they carry Unity account identifiers (GDD-961).
 ## Export status
 
 Proposed and approved text written December 16, 2026 with records GDD-945 to GDD-950. Implementation and acceptance recorded December 16, 2026 in GDD-953 to GDD-960.
