@@ -916,3 +916,25 @@ Not done: Unity or runtime validation, manual document review, browser rendering
 - The failure dialog, the exception path and the dirty-draft note were not exercised.
 - Whether the duplicated capstone warning predates the Ticket 13 wrapper was not verified. No code was changed.
 - No Unity or runtime validation, manual document review, browser rendering or Ticket 13 acceptance is claimed.
+
+## Ticket 22 movement implementation, December 16, 2026
+
+Status: owner decisions and implementation facts of December 16, 2026. Where this section differs from earlier sections on this page, this section governs. The earlier text has not been edited. The built behavior is in the TestRoom only; the Workbench input catalog is not read by Unity yet. See Unity-DoDA Ticket 22 (GDD-953 to GDD-960).
+
+### Decided
+- Holding Q or E leans and shows the aim box. The camera does not tilt (lean roll is 0). The aim box stays up until the lean key is released (GDD-955).
+- Holding Q and E together is tip-toe. It also shows the aim box, kept up until both keys are released (GDD-955).
+- Tip-toe rises by stance: from prone to crouch eye height, from crouching to a little under standing eye height (placeholder 0.9 of it), and from standing by a small placeholder raise of 0.1. This replaces the earlier few-inches-in-any-stance wording for crouching and prone. Under a low ceiling the rise is blocked (GDD-956).
+- Q and E pressed or released a frame apart must not produce a sideways lean. A single lean key must be held for a short window (placeholder 0.06 seconds) before the lean starts, and once both keys have been down no lean starts until both are released (GDD-957).
+- Left Ctrl, Q and E each have their own tap and hold timing in the Unity input router (placeholder 0.25 seconds each). The Workbench input catalog already has per-binding duration columns; Unity does not read them yet (GDD-958).
+- Visibility to NPCs is highest standing, then crouching, then prone (GDD-959).
+
+### Recorded
+- Built in Unity-DoDA commit 768fc5f (local, not pushed when recorded). EditMode tests: 97 passed. Owner Play check reported working.
+- Lean wall blocking exists as a sideways sphere probe (radius 0.15 plus a 0.1 margin). Whether that is the final rule is not decided.
+
+### Still open
+- Standing tip-toe as a peek over low cover: a series of raycasts or sphere casts finds the nearest collision geometry and allows the view over the top within a height limit, similar to mounting or climbing. Not designed or built (GDD-956).
+- NPC sight exposure while leaning. The physical capsule does not move during a lean, so sight needs its own sample points (head, chest, pelvis, feet) with lean weights. Placeholder weights 1.0, 0.6, 0.2 and 0 were accepted by the owner. Stance exposure multipliers, how they combine with the weights, whether the same exposure applies to NPC fire, and where the values live are not decided. The player takes no locational damage, so the points are sight probes only. NPCs will lean, crouch and go prone like the player (GDD-959).
+- Whether tip-toe and lean aim both weapons in dual wield and Akimbo.
+- Lean distance, final heights and all timing values depend on the world scale.

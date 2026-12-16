@@ -88,4 +88,4 @@ The owner set the order of work before the ROSE, VASE and TOST tasks: the player
 - Worn items (GDD-947): slot values and typed slots per item, one worn item per category, belt sub-categories, and item data held in Workbench and read by Unity through an export.
 - Player and shot (GDD-948): first-person capsule body for now, sprite characters with a hidden 3D skeleton later, ray cast shot, physical projectiles reserved for the slow-motion spell.
 - Open (GDD-949): what the auto-drop option changes, base capacity with nothing worn, final footprint and slot values, and sprint stamina once player stats exist.
-- Ticket 22 is proposed, approved and scope locked (GDD-950). It is not implemented.
+- Ticket 22 is implemented and accepted (GDD-953, GDD-954): Unity-DoDA commit 768fc5f, local and not pushed when recorded. Open design items from it: the standing tip-toe ledge peek (GDD-956) and NPC sight exposure while leaning (GDD-959).
