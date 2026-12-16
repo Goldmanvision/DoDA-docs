@@ -3,7 +3,7 @@
 Date proposed: December 15, 2026
 Date approved: December 15, 2026
 Status: APPROVED / SCOPE LOCKED
-Implementation: Not started
+Implementation: Done: code committed and pushed as Unity-DoDA cb8056e (GDD-940); 61 of 61 EditMode tests passed; item 8 manual check reported passed by the owner.
 Acceptance: Not accepted
 Depends on: Ticket 20 (accepted December 16, 2026, GDD-939)
 
@@ -58,3 +58,10 @@ GDD-870 puts scene placement and individual ROSE-to-vase links in the Unity Edit
 ## Export status
 
 Proposed and approved text written December 15, 2026 with records GDD-931 and NA-254. Scope amended December 15, 2026 with records GDD-934 and NA-255 (item 6 added). Not implemented.
+
+## Update December 16, 2026: implementation (GDD-940, GDD-941)
+
+- The code was committed and pushed as Unity-DoDA `cb8056e`: multi-object editing for the ROSE and vase Inspectors, searchable pickers, and the `NoVaseType` flag (32) with the message No vase type is set. 61 of 61 EditMode tests passed (35 existing, 26 new) and the owner reported the TestRoom manual check successful.
+- Resolved at implementation: `VaseObject` had no custom editor, so `VaseObjectEditor` is new. The pickers use a custom popup with a search field (`SearchablePickerPopup`) instead of the Unity AdvancedDropdown, because its search could not be confirmed outside the Editor.
+- Still undecided: whether the ROSE Inspector should set the vase type of a linked vase, and the compatibility rules question (GDD-930).
+- Ticket 21 is not accepted. Acceptance needs an owner decision.
