@@ -3,7 +3,7 @@
 Date proposed: December 15, 2026
 Date approved: December 15, 2026
 Status: APPROVED / SCOPE LOCKED
-Implementation: In progress (items 2 to 7 implemented and tested in the Unity-DoDA working tree, not committed; items 8 and 9 pending; GDD-932)
+Implementation: Done except the TestRoom scene commit: code committed and pushed as Unity-DoDA 750d453 (GDD-932, GDD-935); item 8 manual check reported passed by the owner; scene commit pending
 Acceptance: Not accepted
 Depends on: Ticket 14 (accepted, GDD-898), Ticket 15 (accepted, GDD-902), Ticket 16 (accepted, GDD-907), Ticket 17 (accepted, GDD-915)
 
@@ -58,4 +58,4 @@ Read-only inspections on December 15, 2026 (i214, i215, i217, i219) found the Un
 
 ## Export status
 
-Proposed text written December 15, 2026 with records GDD-925 and NA-252. Approved and scope locked December 15, 2026 with records GDD-927 and NA-253. Items 2 to 7 implemented and tested December 15, 2026 (GDD-932), not committed. Item 8 is partly done: evidence IDs are set on the six ROSEs in TestRoom (uncommitted), but vaseTypeId is blank on both vase objects, so the check is pending (GDD-933).
+Proposed text written December 15, 2026 with records GDD-925 and NA-252. Approved and scope locked December 15, 2026 with records GDD-927 and NA-253. Items 2 to 7 implemented and tested December 15, 2026 (GDD-932). Code committed and pushed as Unity-DoDA 750d453 (GDD-935). Item 8 manual check reported passed by the owner on December 15, 2026 after vaseTypeId was set on both vase objects; the saved scene state was read from the file (GDD-935). The TestRoom scene edits are not yet committed (owner approved a separate scene commit, GDD-936). Not accepted.
