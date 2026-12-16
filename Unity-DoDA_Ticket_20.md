@@ -2,9 +2,9 @@
 
 Date proposed: December 15, 2026
 Date approved: December 15, 2026
-Status: APPROVED / SCOPE LOCKED
-Implementation: Done except the TestRoom scene commit: code committed and pushed as Unity-DoDA 750d453 (GDD-932, GDD-935); item 8 manual check reported passed by the owner; scene commit pending
-Acceptance: Not accepted
+Status: ACCEPTED
+Implementation: Done: code committed and pushed as Unity-DoDA 750d453 (GDD-932, GDD-935); item 8 manual check reported passed by the owner; TestRoom scene committed and pushed as e493940 with the ignore rule 6a9097b (GDD-937, GDD-938).
+Acceptance: Accepted December 16, 2026 (GDD-939)
 Depends on: Ticket 14 (accepted, GDD-898), Ticket 15 (accepted, GDD-902), Ticket 16 (accepted, GDD-907), Ticket 17 (accepted, GDD-915)
 
 ## Deliverable
@@ -66,4 +66,4 @@ Proposed text written December 15, 2026 with records GDD-925 and NA-252. Approve
 - The owner decided the model and texture packs under `Assets/DoDA/models` and `Assets/DoDA/All.dae` stay in local and cloud storage and are not committed (GDD-937).
 - The scene references eight of those assets. A clone without the packs shows missing meshes and materials on the added furniture and book props. Keep each `.meta` file with its asset.
 - No license file was found in the packs, so redistribution terms are not established.
-- Ticket 20 is not accepted. Acceptance needs an owner decision.
+- Ticket 20 was accepted by the owner on December 16, 2026 (GDD-939).

@@ -5,7 +5,7 @@ Date approved: December 15, 2026
 Status: APPROVED / SCOPE LOCKED
 Implementation: Not started
 Acceptance: Not accepted
-Depends on: Ticket 20 (implemented and tested in the Unity-DoDA working tree, GDD-932; not yet committed, verified by the manual check, or accepted)
+Depends on: Ticket 20 (accepted December 16, 2026, GDD-939)
 
 ## Deliverable
 
