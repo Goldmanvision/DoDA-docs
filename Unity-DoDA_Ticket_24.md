@@ -24,6 +24,7 @@ An item and gear schema in the DoDA Content Workbench with the data an inventory
 4. Export: the Workbench writes the items to an export file with a version number. Done when a sample export file is produced from a small set of items.
 5. Unity loader: DoDA.Data reads the export, validates it and keeps the last valid data when a new export is invalid. Done when EditMode tests cover a valid export, duplicate IDs and a missing required field, and the full suite passes.
 6. A small fixture of placeholder items for later tickets, for example a pouch, a holster and a stackable item. Names and numbers are placeholders.
+7. Copy script (approved December 17, 2026, GDD-981): a script validates the Workbench export, backs up the existing Unity copy, copies the export into Assets/DoDA/Data/Generated in Unity-DoDA and compares hashes. It stages and commits nothing in Unity-DoDA. Done when a run with a valid export copies the file, a run with an invalid export copies nothing, and the output says which happened.
 
 ## Explicit exclusions
 
@@ -38,11 +39,20 @@ An item and gear schema in the DoDA Content Workbench with the data an inventory
 - One worn item per category, with belt sub-categories (GDD-947).
 - Footprints follow the item shape and can rotate (GDD-946).
 
+## Owner answers (December 17, 2026)
+
+Recorded in GDD-981 and GDD-982.
+- Weapons and the item schema: yes. A holsterable weapon gets an item row (footprint, stack limit, worn category) and keeps its weapon-specific fields in the weapons catalog. A HELD_ONLY weapon has no inventory footprint (GDD-749).
+- Prototype weapon set: the sprite photoshoot has props for the Beretta M92, the dagger and the sword only. The .38 hammerless revolver (5 shot) is the second ranged weapon instead of the shotgun and the MP5kSD, so the player can swap between two ranged weapons and use combo dual wield, which is two different weapons combined for akimbo. The weapons catalog is not changed yet.
+- The Unity loader stays in this ticket (item 5).
+- A script copies the export into Unity (item 7). If a script cannot do it, the owner copies it by hand.
+
 ## Open questions
 
 - Final footprint and slot values, and the base capacity with nothing worn (GDD-949).
-- Whether the Unity loader belongs in this ticket or in Ticket 25.
-- Whether weapons use the same item schema.
+- Answered December 17, 2026 (GDD-981): the Unity loader stays in this ticket.
+- Answered December 17, 2026 (GDD-981): weapons that can be holstered link to item rows.
+- Whether the shotgun and MP5kSD rows stay in the weapons catalog as inactive rows (proposed: keep them), and the id and fields of the new .38 revolver row (proposed: PISTOL, HOLSTERABLE, no balance values, the 5-shot capacity in the description until weapon statistics exist, WPN-OPEN-02).
 - The export format, file location and version rules, which come from the inspection.
 
 ## Inspection record (December 17, 2026)
