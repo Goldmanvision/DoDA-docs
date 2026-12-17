@@ -86,12 +86,14 @@ Status: owner decisions and built behavior recorded in GDD-970 to GDD-973. Where
 
 ### Evidence
 - Unity-DoDA commit dee4da1 (local, not pushed when recorded), 6 files. The owner reported all tests successful after the letter and color step (about 8:19 PM EST December 16) and after the vertical follow (about 1:46 AM EST December 17). The checks were not itemized (GDD-973).
+- Pushed to origin/main about 4:03 AM EST on December 17, 2026: Unity-DoDA dee4da1 and DoDA-docs 7ec4c9a (GDD-975).
 
 ### Limitations and not done
 - The pitch, sound and circle code have no automated tests. The circle is an IMGUI placeholder created at run time, and Inspector changes persist only if a Hand Indicator component is added to the scene.
 - The clip lookup by name works in the editor only, so a build needs the clip assigned.
 - The sprite layout is not yet per weapon.
 - TestRoom.unity (owner-added test props) and the ProjectSettings changes were not committed.
+- Shots from a low position, such as prone with tip-toe at a wall, do not clear the wall edge. The owner deferred the fix until the sprites exist and can be tuned (GDD-974).
 
 ## Open questions
 
@@ -100,9 +102,12 @@ Status: owner decisions and built behavior recorded in GDD-970 to GDD-973. Where
 - Whether a lean should move the hand circle and the shot start toward the lean side when the reticle is in the middle band. Today they stay at the center while the letter shows the lean hand (GDD-972).
 - Whether the center zone needs its own band size apart from the 0.3 hold band, and whether the aim box closed should use the center, which is the default today (GDD-971).
 - How the sprite layout becomes per-weapon data, and the final sprite-to-crosshair distance (GDD-972).
+- How the shot clears a low wall edge in the prone and tip-toe positions, once the sprites exist (GDD-974).
 
 ## Export status
 
 Written December 16, 2026 after implementation and acceptance, with records GDD-965 to GDD-969.
 
 Updated December 17, 2026 with the later changes, records GDD-970 to GDD-973.
+
+Updated again December 17, 2026 with the wall clearing deferral and the push state, records GDD-974 and GDD-975.

@@ -964,3 +964,4 @@ Status: owner decisions and implementation facts of December 16, 2026. Where thi
 - Whether a lean should move the hand circle and the shot start toward the lean side when the reticle is in the middle band (GDD-972).
 - Whether the center zone needs its own band size, and whether the aim box closed should use the center (GDD-971).
 - How the hand sprite layout becomes per-weapon data (GDD-972).
+- Shots from a low position, such as prone with tip-toe at a wall, do not clear the wall edge. The owner deferred the fix until the sprites exist and can be tuned (GDD-974).
