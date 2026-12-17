@@ -949,12 +949,18 @@ Status: owner decisions and implementation facts of December 16, 2026. Where thi
 - All weapon wielding modes inherit the lean and reticle hand behavior (GDD-967).
 - The hand is locked while a lean is held. A reticle crossing during a lean does not change it (GDD-967).
 - Shots and the visible ray start at the active hand. Tip-toe (Q and E together) shoots from the bottom centre of the view. The shot still lands where the reticle points, and a wall between the camera and the start point makes the shot start at the camera (GDD-968).
+- Later on December 16, 2026: the shot, its 3D sound and the future hand sprite also have a center position when the crosshair is near or in the center of the aim box. The hand sprite placeholder is a large circle at the bottom of the screen that follows the crosshair sideways and up and down, and the shot starts at the circle. Its letter shows the sprite to use: R right hand, L left hand, C center grip. Where this differs from the previous bullet, this bullet governs (GDD-971, GDD-972).
+- The Beretta M9 placeholder sound is the firing sound for now, with a small random pitch up and down, played as a 3D sound at the shot start (GDD-970).
 
 ### Recorded
 - Built in Unity-DoDA commit e0e200ee3c07350f78e9044629ada60a3c9e7751. EditMode tests: 141 expected (97 existing, 24 shot and 20 hand selector tests). The owner reported the tests and the Play checks as passed (GDD-969).
 - Placeholders: hand switch band 0.3 of the aim box half width on each side (the legacy hold band ratio is 30 percent), right hand offset (0.2, -0.15, 0.3), tip-toe origin offset (0, -0.15, 0.3). The Fire input is the Attack action with the left mouse button, and its Enter key binding was removed.
+- Built in Unity-DoDA commit dee4da1 (local, not pushed when recorded). Hand circle layout: diameter 0.25 of the screen height, sideways travel 0.35 of the screen width, offset from the crosshair (0, -0.425) of the screen height. The shot start is the circle projected 0.3 in front of the camera. Fire sound pitch range plus or minus 1 semitone (GDD-970 to GDD-973).
 
 ### Still open
 - How the reticle hand rule combines with the V hand swap in dual wield, and what the active hand means in Akimbo, where both weapons aim as one (GDD-967).
 - Final band size, offsets and the wall rule for the shot start (GDD-968).
 - Whether Unity reads the Workbench input catalog for these bindings. It does not yet.
+- Whether a lean should move the hand circle and the shot start toward the lean side when the reticle is in the middle band (GDD-972).
+- Whether the center zone needs its own band size, and whether the aim box closed should use the center (GDD-971).
+- How the hand sprite layout becomes per-weapon data (GDD-972).
