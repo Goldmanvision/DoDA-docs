@@ -95,6 +95,15 @@ Status: owner decisions and built behavior recorded in GDD-970 to GDD-973. Where
 - TestRoom.unity (owner-added test props) and the ProjectSettings changes were not committed.
 - Shots from a low position, such as prone with tip-toe at a wall, do not clear the wall edge. The owner deferred the fix until the sprites exist and can be tuned (GDD-974).
 
+## Wall clearance evidence, December 17, 2026
+
+Status: the fix stays deferred until the sprites exist (GDD-974). Evidence recorded in GDD-989.
+
+- The owner fired a standing shot in aim mode and did not move the crosshair afterwards. The screenshot shows the aim box, a red square at the crosshair position when the shot was fired, a red circle at the hit point and the green C hand circle near the bottom of the screen.
+- Measured by eye from the screenshot (about 1133 by 730 pixels, plus or minus a few pixels): crosshair square at about (525, 260), hit marker at about (505, 314), C circle at about (518, 640). The hit marker is about 20 pixels left of and 54 pixels below the crosshair, on the top edge of a brick block.
+- Reading, not tested: the crosshair sits above the top edge of the block, so the camera ray clears the block. The shot starts at the hand circle, much lower on screen, and its line to the aim point clips the block first. This is the same mechanism as the low wall case in GDD-974.
+- Two options for the tuning once the sprites exist, neither decided: keep the hand-origin behavior, or start the shot at the camera when the line from the hand to the aim point is blocked but the camera line is clear.
+- The screenshot file is not in the documentation yet; the owner has it.
 ## Open questions
 
 - How the reticle rule combines with the V hand swap in dual wield, and what the active hand means in Akimbo, where both weapons aim as one (GDD-967).
