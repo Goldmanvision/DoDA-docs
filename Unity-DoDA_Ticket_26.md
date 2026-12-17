@@ -1,8 +1,8 @@
 # Ticket 26 - Temporary Inventory Screen
 
 Date proposed: December 17, 2026
-Date approved: pending owner approval
-Status: PROPOSED (December 17, 2026)
+Date approved: December 17, 2026 (GDD-978)
+Status: APPROVED, NOT STARTED (December 17, 2026)
 Depends on: Ticket 25 (inventory logic) and the existing Field and UI input modes
 
 ## Deliverable
@@ -49,4 +49,4 @@ A temporary inventory screen in the TestRoom that shows the grid from Ticket 25 
 
 ## Export status
 
-Proposed December 17, 2026 with records GDD-976 and GDD-977. Not yet approved.
+Proposed December 17, 2026 with records GDD-976 and GDD-977. Approved as written by the owner on December 17, 2026 (GDD-978). The open questions stay open and the first item of the ticket is its read-only inspection.

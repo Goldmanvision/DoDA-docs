@@ -1,8 +1,8 @@
 # Ticket 24 - Workbench Item and Gear Schema with Export
 
 Date proposed: December 17, 2026
-Date approved: pending owner approval
-Status: PROPOSED (December 17, 2026)
+Date approved: December 17, 2026 (GDD-978)
+Status: APPROVED, NOT STARTED (December 17, 2026)
 Depends on: none in Unity-DoDA. Uses the existing DoDA Content Workbench and its export.
 
 ## Deliverable
@@ -52,4 +52,4 @@ An item and gear schema in the DoDA Content Workbench with the data an inventory
 
 ## Export status
 
-Proposed December 17, 2026 with records GDD-976 and GDD-977. Not yet approved.
+Proposed December 17, 2026 with records GDD-976 and GDD-977. Approved as written by the owner on December 17, 2026 (GDD-978). The open questions stay open and the first item of the ticket is its read-only inspection.
