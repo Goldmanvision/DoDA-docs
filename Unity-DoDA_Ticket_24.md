@@ -2,7 +2,7 @@
 
 Date proposed: December 17, 2026
 Date approved: December 17, 2026 (GDD-978)
-Status: APPROVED, IN PROGRESS (December 17, 2026): item 1 recorded (GDD-980); the Workbench side of items 2, 3, 4 and 6 is built and not committed (GDD-983, GDD-984); items 5 and 7 and the Workbench editor page are not started
+Status: APPROVED, IN PROGRESS (December 17, 2026): items 1 to 7 are built and tested (GDD-980, GDD-984 to GDD-986) except the Workbench editor page part of item 2; nothing is committed in doda-core or Unity-DoDA; awaiting owner acceptance
 Depends on: none in Unity-DoDA. Uses the existing DoDA Content Workbench and its export.
 
 ## Deliverable
@@ -90,7 +90,7 @@ Status: built in doda-core on branch feature/workbench-data-bridge (HEAD d6e35ef
 - data_authoring/source/items.csv with the approved columns: item_id, display_name, description, footprint_cells, can_rotate, stack_limit, worn_category, belt_subcategory, capacity_cells, typed_slots, weapon_id, sort_order, active. It holds five placeholder fixture rows: a jacket, a belt, a belt pouch, a bandage and a Beretta M92 item linked to WPN_BERETTA_M92 (inactive while the weapon is inactive).
 - data_authoring/source/enum_catalog.csv gained six placeholder rows: WORN_CATEGORY (CLOTHING, BELT) and BELT_SUBCATEGORY (POUCH, HOLSTER, SHEATH, BLADE_FROG).
 - tools/doda_content_workbench/doda_headless.py: four edits that add the item validation to validate_rules and the item export to export_rules, with the output generated/data/item_catalog.json.
-- generated/data/item_catalog.json: schema doda.item_catalog, contract version 2026-12-17.1, tool version 0.1.0, 5 items.
+- generated/data/item_catalog.json: schema doda.item_catalog, contract version 2026-12-17.1 when first built (changed to 2026-12-17.2, see the Unity side record below), tool version 0.1.0, 5 items.
 
 ### Rules enforced
 - item_id is uppercase words with underscores and is unique. display_name is required.
@@ -111,6 +111,31 @@ Status: built in doda-core on branch feature/workbench-data-bridge (HEAD d6e35ef
 - Item 5, the Unity loader, and item 7, the copy script.
 - A commit in doda-core, and an Export All refresh of the department content.
 - The fixture holds placeholder names and numbers, and the final worn categories are not decided.
+## Implementation record, Unity side and copy script (December 17, 2026)
+
+Status: built and tested; not committed in Unity-DoDA or doda-core. Results: GDD-985 and GDD-986.
+
+### Export contract change
+- Unity JsonUtility cannot read arrays inside arrays, so the footprint cells in the export changed from [x,y] pairs to objects with x and y. The contract version went from 2026-12-17.1 to 2026-12-17.2. Nothing had read the .1 file.
+
+### Copy script (item 7)
+- E:\Dev\DoDA-Ops\Copy-ItemCatalogToUnity.ps1, outside both repositories. It runs the Workbench export, which validates first, and copies nothing if that fails. It checks the schema, skips the copy when the content matches the Unity copy (ignoring generatedAtUtc), backs up the existing Unity copy to E:\Dev\DoDA-Ops\item-catalog-backups, copies the file to Assets/DoDA/Data/Generated/item_catalog.json and compares hashes. It stages and commits nothing.
+- First run: copied the file (4339 bytes, sha256 starting 8CF53D62DF80EB3B).
+
+### Unity loader (item 5)
+- Assets/DoDA/Data/Runtime/ItemCatalog.cs: the parser and the item definitions (ItemDefinition, cells, typed slots). It checks the schema and the contract version, reports every problem in one message (duplicate item IDs, a missing item ID, an empty, repeated or negative footprint, a stack limit below 1, negative capacity, a bad typed slot), leaves out inactive items and sorts by sort order then ID.
+- ItemCatalogLoader.cs reads a file and returns null with a message on failure, like RoseVaseRulesLoader. ItemCatalogStore.cs holds the last valid catalog and keeps it when a reload fails.
+- Assets/DoDA/Data/Tests/Editor/ItemCatalogTests.cs: 23 tests.
+
+### Evidence
+- Unity Test Runner, EditMode, results file TestResults_20261217_062213.xml (about 6:21 AM EST, December 17, 2026): 164 tests, 164 passed, 0 failed, 0 inconclusive, 0 skipped. DoDA.Data.Tests 84 (23 ItemCatalogTests and the 61 existing tests); DoDA.Gameplay.Tests 80.
+- ShippedExportLoadsWhenPresent passed without being skipped, so the loader read the copied item_catalog.json in the project.
+
+### Not done
+- Nothing is committed: the three C# files, the test file, the JSON copy and their Unity .meta files in Unity-DoDA, and the Workbench changes in doda-core.
+- No game code uses the loader yet. Nothing reads typed slots, and the Unity parser does not check that a footprint is one connected shape (the Workbench does).
+- The Workbench editor page, the checks inside the Workbench test suite, and an Export All refresh of the department content.
+- The copy script lives outside both repositories, so its final location is open.
 ## Evidence checklist
 
 - [ ] Each numbered item above has recorded evidence.
@@ -118,4 +143,4 @@ Status: built in doda-core on branch feature/workbench-data-bridge (HEAD d6e35ef
 
 ## Export status
 
-Proposed December 17, 2026 with records GDD-976 and GDD-977. Approved as written by the owner on December 17, 2026 (GDD-978). The open questions stay open and the first item of the ticket is its read-only inspection. Item 1 was done on December 17, 2026 (GDD-979, GDD-980); items 2 to 6 are not started.
+Proposed December 17, 2026 with records GDD-976 and GDD-977. Approved as written by the owner on December 17, 2026 (GDD-978). The open questions stay open and the first item of the ticket is its read-only inspection. Item 1 was done on December 17, 2026 (GDD-979, GDD-980). Items 2 to 7 were built later the same day (GDD-984 to GDD-986).
