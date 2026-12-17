@@ -2,7 +2,9 @@
 
 Date proposed: December 17, 2026
 Date approved: December 17, 2026 (GDD-978)
-Status: APPROVED, IN PROGRESS (December 17, 2026): items 1 to 7 are built and tested (GDD-980, GDD-984 to GDD-986) except the Workbench editor page part of item 2; nothing is committed in doda-core or Unity-DoDA; awaiting owner acceptance
+Status: IMPLEMENTED / ACCEPTED (December 17, 2026), with the Workbench editor page for items deferred to a follow-up
+Implementation: doda-core commit 677560b on feature/workbench-data-bridge and Unity-DoDA commit 4663cba on main, both local and not pushed when recorded. See Commit and acceptance record.
+Acceptance: accepted by the owner on December 17, 2026 (GDD-987).
 Depends on: none in Unity-DoDA. Uses the existing DoDA Content Workbench and its export.
 
 ## Deliverable
@@ -136,6 +138,14 @@ Status: built and tested; not committed in Unity-DoDA or doda-core. Results: GDD
 - No game code uses the loader yet. Nothing reads typed slots, and the Unity parser does not check that a footprint is one connected shape (the Workbench does).
 - The Workbench editor page, the checks inside the Workbench test suite, and an Export All refresh of the department content.
 - The copy script lives outside both repositories, so its final location is open.
+## Commit and acceptance record (December 17, 2026)
+
+Status: accepted by the owner (GDD-987). Commits and scope: GDD-988.
+
+- doda-core, branch feature/workbench-data-bridge: commit 677560b (parent d6e35ef), 5 files: data_authoring/source/enum_catalog.csv, data_authoring/source/items.csv, generated/data/item_catalog.json, tools/doda_content_workbench/doda_headless.py, tools/doda_content_workbench/doda_item_rules.py. Local, not pushed when recorded.
+- Unity-DoDA, branch main: commit 4663cba (parent dee4da1), 10 files: the item catalog loader, store and tests, the item_catalog.json copy and their Unity .meta files. Local, not pushed when recorded. TestRoom.unity and the two ProjectSettings files were left out of the commit.
+- Not run: Export All, so the stale department export warning remains.
+- Deferred: the Workbench editor page for items, and the copy of the negative checks into the Workbench test suite.
 ## Evidence checklist
 
 - [ ] Each numbered item above has recorded evidence.
