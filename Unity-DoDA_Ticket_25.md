@@ -2,7 +2,7 @@
 
 Date proposed: December 17, 2026
 Date approved: December 17, 2026 (GDD-978)
-Status: APPROVED, NOT STARTED (December 17, 2026)
+Status: built and tested; awaiting owner acceptance (December 17, 2026). Decisions: GDD-990. Inspection: GDD-991. Results: GDD-992.
 Depends on: Ticket 24 (item and gear schema and its loader)
 
 ## Deliverable
@@ -40,20 +40,29 @@ The inventory model recorded on December 16, 2026 (GDD-946):
 
 ## Decisions already recorded
 
-All items under Basis (GDD-946).
+All items under Basis (GDD-946). Added December 17, 2026 (GDD-990): the partial last row is centered on an integer grid with the odd leftover column on the left; auto-sort and repack put the largest footprint first, then item ID; rotation is in 90 degree steps for items whose canRotate is true.
 
 ## Open questions
 
 - What the auto-drop option changes, and the base capacity with nothing worn (GDD-949).
-- How cells are enabled right to left within a partial last row, to be confirmed against the GDD-946 text before work starts.
-- The auto-sort order and the repack order.
-- Whether rotation is in 90 degree steps only.
+- Cell enabling within a partial last row: built as the integer-grid rule of GDD-990 (centered, extra empty column on the left, cells fill from the right). The owner approval did not choose between two readings, so the owner is asked to confirm at acceptance.
+- Resolved (GDD-990): largest footprint first, then item ID, for both auto-sort and repack.
+- Resolved (GDD-990): 90 degree steps only, and only for items whose canRotate is true.
 
 ## Evidence checklist
 
-- [ ] Each numbered item above has recorded evidence.
-- [ ] Limitations and unresolved questions are recorded.
+- [x] Each numbered item above has recorded evidence (GDD-991, GDD-992).
+- [x] Limitations and unresolved questions are recorded (GDD-990, GDD-992).
+
+## Results (December 17, 2026)
+
+- Item 1, inspection: GDD-991.
+- Items 2 to 6, grid, placement and rotation, stacks, capacity change, auto-sort and auto-stack: built in InventoryGridLayout.cs, ItemShape.cs and Inventory.cs, with 55 new EditMode cases (GDD-992).
+- Item 7, full suite: 219 of 219 passed, 0 failed (GDD-992).
+- Decisions: GDD-990.
 
 ## Export status
 
 Proposed December 17, 2026 with records GDD-976 and GDD-977. Approved as written by the owner on December 17, 2026 (GDD-978). The open questions stay open and the first item of the ticket is its read-only inspection.
+
+Built and tested December 17, 2026 (GDD-991, GDD-992) after the owner decisions of GDD-990. Not yet accepted by the owner. The open question on the auto-drop option and the base capacity stays open (GDD-949).
