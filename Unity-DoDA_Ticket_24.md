@@ -2,7 +2,7 @@
 
 Date proposed: December 17, 2026
 Date approved: December 17, 2026 (GDD-978)
-Status: APPROVED, IN PROGRESS (December 17, 2026): item 1, the inspection, is recorded (GDD-980)
+Status: APPROVED, IN PROGRESS (December 17, 2026): item 1 recorded (GDD-980); the Workbench side of items 2, 3, 4 and 6 is built and not committed (GDD-983, GDD-984); items 5 and 7 and the Workbench editor page are not started
 Depends on: none in Unity-DoDA. Uses the existing DoDA Content Workbench and its export.
 
 ## Deliverable
@@ -81,6 +81,36 @@ Item 1 was done on December 17, 2026 with two read-only scripts (i337 and i338).
 ### Not read or not found
 - No Python file refers to the Unity-DoDA folder, so how an export reaches Assets/DoDA/Data/Generated is not known (manual copy or another script).
 - The page registry table definitions, the weapon rules, the enum catalog entries for categories and RoseVaseRules.TryParse were not read.
+## Implementation record, Workbench side (December 17, 2026)
+
+Status: built in doda-core on branch feature/workbench-data-bridge (HEAD d6e35ef) and not committed. Approved columns and rules: GDD-983. Results: GDD-984.
+
+### What was built
+- tools/doda_content_workbench/doda_item_rules.py: validate_items, export and a command line (validate, export), following the rose and vase module.
+- data_authoring/source/items.csv with the approved columns: item_id, display_name, description, footprint_cells, can_rotate, stack_limit, worn_category, belt_subcategory, capacity_cells, typed_slots, weapon_id, sort_order, active. It holds five placeholder fixture rows: a jacket, a belt, a belt pouch, a bandage and a Beretta M92 item linked to WPN_BERETTA_M92 (inactive while the weapon is inactive).
+- data_authoring/source/enum_catalog.csv gained six placeholder rows: WORN_CATEGORY (CLOTHING, BELT) and BELT_SUBCATEGORY (POUCH, HOLSTER, SHEATH, BLADE_FROG).
+- tools/doda_content_workbench/doda_headless.py: four edits that add the item validation to validate_rules and the item export to export_rules, with the output generated/data/item_catalog.json.
+- generated/data/item_catalog.json: schema doda.item_catalog, contract version 2026-12-17.1, tool version 0.1.0, 5 items.
+
+### Rules enforced
+- item_id is uppercase words with underscores and is unique. display_name is required.
+- footprint_cells (x,y;x,y) are unique and form one shape touching edge to edge. The export gives them as cells with a width and a height.
+- stack_limit is at least 1. capacity_cells is 0 or more. sort_order is 0 or more.
+- worn_category and belt_subcategory are blank or active values in the enum groups above.
+- typed_slots is blank or TYPE:count entries separated by semicolons. This format is a proposal, not confirmed against GDD-947.
+- weapon_id is blank or a weapon in the weapons catalog. A HELD_ONLY weapon cannot have an item row (GDD-749). An active item that points to an inactive weapon gives a warning.
+
+### Evidence
+- Before the change: rules errors 0 and warnings 16, source errors 0 and warnings 25. After: rules errors 0 and warnings 17, source errors 0 and warnings 25. The one new warning is that the department export is stale because enum_catalog.csv changed. Export All was not run.
+- The item module validate and export both passed, with 5 items exported.
+- 13 of 13 negative checks passed (valid row, duplicate ID, bad ID, empty footprint, disconnected footprint, repeated cell, stack limit 0, unknown worn category, unknown belt subcategory, unknown weapon, HELD_ONLY weapon, bad typed slots, negative capacity). They were run by script i341 and are not part of the Workbench test suite.
+
+### Not done
+- The Workbench editor page (doda_page_registry.py was not read). Items are authored in the CSV for now.
+- The checks in the Workbench test suite, and a run of that suite.
+- Item 5, the Unity loader, and item 7, the copy script.
+- A commit in doda-core, and an Export All refresh of the department content.
+- The fixture holds placeholder names and numbers, and the final worn categories are not decided.
 ## Evidence checklist
 
 - [ ] Each numbered item above has recorded evidence.
