@@ -1,0 +1,57 @@
+# Ticket 28 - Player Interaction
+
+Date proposed: December 17, 2026
+Date approved: pending owner approval
+Status: PROPOSED (December 17, 2026)
+Depends on: Ticket 22 (input and the aim box), Ticket 23 (the aim ray and the hand circle) and Ticket 27 (the first use, pickup)
+
+## Deliverable
+
+A TestRoom interaction system. The player interacts with the object in front of them with the F key, or by holding right mouse to aim the box crosshair at an object and left-clicking while right mouse stays held. The reach is a half-reach hand movement, with the hand circle as the placeholder for the sprite.
+
+## Basis
+
+The source is the owner statements of December 11 and 16, 2026. The register records for these statements were not checked when this page was written.
+- F interacts. Q and E are lean controls and not weapon selection.
+- With empty hands, the player can hold right mouse to aim the box crosshair at an object and left-click, while still holding right mouse, to interact.
+- Interaction uses a half-reach animation, inspired by the keycard animation in Duke Nukem 3D. If the hands are occupied, the occupied hand briefly lowers and then rises empty. This repeats until the player fires or looks away from the interactable.
+- The aim ray, the aim box, the reticle and the hand circle exist from Tickets 03, 22 and 23.
+
+## Proposed work and acceptance criteria
+
+1. Read-only inspection of the input actions, the aim ray code and the hand circle. Done when the findings are in the register.
+2. An interactable contract in DoDA.Gameplay or the TestRoom: a name, whether it can be used now, and what happens when used. A few TestRoom test interactables (for example a switch that changes a color, and a Ticket 27 pickup).
+3. Targeting: the interactable in front of the player within a placeholder reach, found with the aim ray. With the aim box open, the reticle position chooses the target.
+4. Input: F interacts. Right mouse held with empty hands plus a left click interacts. Both paths reach the same code. The new action lives in the InputSystem_Actions asset (GDD-952).
+5. Half-reach: the hand circle moves partway toward the target position and back. With occupied hands, the occupied hand lowers and then rises empty, repeating until the player fires or looks away. The state rules are plain C# logic with EditMode tests for start, repeat, fire cancel, look-away cancel and finish.
+6. The full EditMode suite passes. Done when the owner reports a manual check of F, the aim and click path, an occupied hand and a look-away cancel.
+
+## Explicit exclusions
+
+- Final sprites and animations.
+- Interaction with NPCs, doors, containers and dialog beyond the test interactables.
+- Using inventory items.
+- Sound beyond what already exists.
+
+## Decisions already recorded
+
+- F is the interact key, and Q and E stay lean controls.
+- Aim and click with right mouse held and empty hands.
+- The half-reach animation and the occupied-hand rule described under Basis.
+- New input actions use the InputSystem_Actions asset (GDD-952).
+
+## Open questions
+
+- The placeholder reach distance, and what counts as looking away.
+- Which hand reaches, and how it relates to the hand circle letters R, L and C (GDD-971, GDD-972).
+- How the half-reach timing is tuned and whether it is per weapon or per hand.
+- Whether the register records for the interaction statements need to be added or amended.
+
+## Evidence checklist
+
+- [ ] Each numbered item above has recorded evidence.
+- [ ] Limitations and unresolved questions are recorded.
+
+## Export status
+
+Proposed December 17, 2026 with records GDD-976 and GDD-977. Not yet approved.
