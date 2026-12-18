@@ -2,7 +2,7 @@
 
 Date proposed: December 17, 2026
 Date approved: December 17, 2026 (GDD-978)
-Status: item 1 done and decisions recorded; build not started (December 17, 2026). Inspection: GDD-996. Decisions: GDD-997.
+Status: built and checked by the owner; awaiting owner acceptance (December 17, 2026). Inspection: GDD-996. Decisions: GDD-997, GDD-998. Results: GDD-999, GDD-1000.
 Depends on: Ticket 25 (inventory logic) and the existing Field and UI input modes
 
 ## Deliverable
@@ -38,22 +38,31 @@ A temporary inventory screen in the TestRoom that shows the grid from Ticket 25 
 - Tab opens the temporary screen in the field as the stand-in for TAPLINE; FOIMS-X is only at designated terminals, typically DoDA HQ locations (owner, GDD-997).
 - UI Toolkit with its own UIDocument, PanelSettings, UXML and USS, added by a menu item. FieldInputRouter gets a UiOwner property and the FOIMS-X controller shows only when it owns UI mode (GDD-997).
 - Interaction: click an item to select it, click an enabled cell to move it, R rotates, no drag. A move that does not fit is refused with a short message. Auto-sort and Auto-stack buttons (GDD-997).
-- Worn items stay with Ticket 27. This screen has capacity plus and minus buttons that call SetCapacity and list the items that no longer fit (GDD-997).
+- Worn items are in this ticket (owner, GDD-998, which reverses the deferral to Ticket 27 in GDD-997): a worn items table, Wear selected and Unequip, capacity as base plus worn, and a confirmation before items are dropped onto a floor list. Real floor drops stay with Ticket 27. Assumptions: GDD-999.
 - Fixture: colored multi-cell placeholder items defined in code plus the catalog items, with a Reset button. No Workbench data change (GDD-997).
 
 ## Open questions
 
-- Resolved (GDD-997): worn items stay with Ticket 27; this screen has capacity buttons instead.
+- Resolved (GDD-998): worn items are in this ticket, which reverses decision 5 of GDD-997.
 - Resolved (GDD-997): Tab opens the temporary screen. Open: the placeholder key that opens the FOIMS-X overlay in the TestRoom now that Tab is taken (proposed F1).
 - Resolved (GDD-997): UI Toolkit.
+- Open (GDD-998, GDD-999): whether a belt pouch needs a belt to be worn and whether taking off a belt takes its attachments with it; the held items part of the equipped table, which waits for the TAPLINE design; the base capacity with nothing worn (GDD-949), which is a fixture value of 20.
 
 ## Evidence checklist
 
 - [ ] Each numbered item above has recorded evidence.
 - [ ] Limitations and unresolved questions are recorded.
 
+## Results (December 17, 2026)
+
+- Item 1, inspection: GDD-996.
+- Items 2 to 6: built (GDD-999). The owner reported the first test successful (GDD-998).
+- Added at the owner request (GDD-998): click-and-drag, a move onto the clicked cell, a worn items table with wear and unequip, and a warning before items are dropped (GDD-999).
+- Automated tests: the owner reported all tests successful; no result file was shared (GDD-1000).
+- Not committed in Unity-DoDA.
+
 ## Export status
 
 Proposed December 17, 2026 with records GDD-976 and GDD-977. Approved as written by the owner on December 17, 2026 (GDD-978). The open questions stay open and the first item of the ticket is its read-only inspection.
 
-Item 1 done December 17, 2026 (GDD-996). Owner decisions recorded in GDD-997. The build of the screen has not started.
+Item 1 done December 17, 2026 (GDD-996). Owner decisions: GDD-997, GDD-998. Built and checked by the owner the same day (GDD-999, GDD-1000). Not yet accepted by the owner; nothing is committed in Unity-DoDA.
