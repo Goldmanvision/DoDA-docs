@@ -2,7 +2,7 @@
 
 Date proposed: December 17, 2026
 Date approved: December 17, 2026 (GDD-978)
-Status: built and checked by the owner; awaiting owner acceptance (December 17, 2026). Inspection: GDD-996. Decisions: GDD-997, GDD-998. Results: GDD-999, GDD-1000.
+Status: accepted by the owner (December 17, 2026, GDD-1001). Inspection: GDD-996. Decisions: GDD-997, GDD-998. Results: GDD-999, GDD-1000. Commits: GDD-1002.
 Depends on: Ticket 25 (inventory logic) and the existing Field and UI input modes
 
 ## Deliverable
@@ -59,10 +59,10 @@ A temporary inventory screen in the TestRoom that shows the grid from Ticket 25 
 - Items 2 to 6: built (GDD-999). The owner reported the first test successful (GDD-998).
 - Added at the owner request (GDD-998): click-and-drag, a move onto the clicked cell, a worn items table with wear and unequip, and a warning before items are dropped (GDD-999).
 - Automated tests: the owner reported all tests successful; no result file was shared (GDD-1000).
-- Not committed in Unity-DoDA.
+- Committed in Unity-DoDA (GDD-1002).
 
 ## Export status
 
 Proposed December 17, 2026 with records GDD-976 and GDD-977. Approved as written by the owner on December 17, 2026 (GDD-978). The open questions stay open and the first item of the ticket is its read-only inspection.
 
-Item 1 done December 17, 2026 (GDD-996). Owner decisions: GDD-997, GDD-998. Built and checked by the owner the same day (GDD-999, GDD-1000). Not yet accepted by the owner; nothing is committed in Unity-DoDA.
+Item 1 done December 17, 2026 (GDD-996). Owner decisions: GDD-997, GDD-998. Built and checked by the owner the same day (GDD-999, GDD-1000). Accepted by the owner (GDD-1001). Committed in Unity-DoDA (GDD-1002).
