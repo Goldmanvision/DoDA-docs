@@ -2,7 +2,7 @@
 
 Date proposed: December 17, 2026
 Date approved: December 17, 2026 (GDD-978)
-Status: built and tested; awaiting owner acceptance (December 17, 2026). Decisions: GDD-990. Inspection: GDD-991. Results: GDD-992.
+Status: accepted by the owner (December 17, 2026, GDD-993). Decisions: GDD-990. Inspection: GDD-991. Results: GDD-992. Commits: GDD-994.
 Depends on: Ticket 24 (item and gear schema and its loader)
 
 ## Deliverable
@@ -45,7 +45,7 @@ All items under Basis (GDD-946). Added December 17, 2026 (GDD-990): the partial 
 ## Open questions
 
 - What the auto-drop option changes, and the base capacity with nothing worn (GDD-949).
-- Cell enabling within a partial last row: built as the integer-grid rule of GDD-990 (centered, extra empty column on the left, cells fill from the right). The owner approval did not choose between two readings, so the owner is asked to confirm at acceptance.
+- Cell enabling within a partial last row: built as the integer-grid rule of GDD-990 (centered, extra empty column on the left, cells fill from the right). The owner approval did not choose between two readings, and the owner then accepted Ticket 25 as built (GDD-993), so the reading stands unless the owner changes it.
 - Resolved (GDD-990): largest footprint first, then item ID, for both auto-sort and repack.
 - Resolved (GDD-990): 90 degree steps only, and only for items whose canRotate is true.
 
@@ -65,4 +65,4 @@ All items under Basis (GDD-946). Added December 17, 2026 (GDD-990): the partial 
 
 Proposed December 17, 2026 with records GDD-976 and GDD-977. Approved as written by the owner on December 17, 2026 (GDD-978). The open questions stay open and the first item of the ticket is its read-only inspection.
 
-Built and tested December 17, 2026 (GDD-991, GDD-992) after the owner decisions of GDD-990. Not yet accepted by the owner. The open question on the auto-drop option and the base capacity stays open (GDD-949).
+Built and tested December 17, 2026 (GDD-991, GDD-992) after the owner decisions of GDD-990. Accepted by the owner December 17, 2026 (GDD-993). Commits: GDD-994. The open question on the auto-drop option and the base capacity stays open (GDD-949).
