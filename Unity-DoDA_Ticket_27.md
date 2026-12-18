@@ -2,7 +2,7 @@
 
 Date proposed: December 17, 2026
 Date approved: December 17, 2026 (GDD-978)
-Status: APPROVED, NOT STARTED (December 17, 2026)
+Status: IN PROGRESS (December 18, 2026): inspection recorded (GDD-1003) and design approved (GDD-1004); build not started
 Depends on: Tickets 24, 25 and 26
 
 ## Deliverable
@@ -44,6 +44,19 @@ TestRoom props that carry item data can be picked up into the inventory and drop
 - The base capacity with nothing worn, and the final footprint and slot values (GDD-949).
 - Which temporary command picks up, until Ticket 28 replaces it.
 - Whether the inventory is saved.
+
+## Inspection findings and decisions (December 18, 2026)
+
+Inspection (GDD-1003): Interact is bound to F in the InputSystem_Actions asset but FieldInputRouter does not read it yet. TestRoomShooter shows the ray cast pattern for targeting. There is no pickup or drop code, no prefabs and no custom physics layers. Ticket 27 item 4 (gear changes capacity) was built in Ticket 26 (GDD-998).
+
+Decisions approved by the owner (GDD-1004):
+
+- The auto-drop option is a serialized setting. On drops the overflow with no prompt; off shows the warning prompt first. Both repack first. This is a working reading of GDD-949.
+- Temporary pickup: F, a ray from the camera center or the aim reticle, 2.5 m placeholder reach. A pickup that does not fit leaves the prop; a partial stack leaves a prop with the remainder.
+- Drop selected drops the whole stack as a generated colored physics cube in front of the player. Overflow drops the same way.
+- The loadout moves into a shared player inventory component. Existing TestRoom props stay untouched and test pickups spawn at runtime.
+
+Questions that stay open are in GDD-1005.
 
 ## Evidence checklist
 
