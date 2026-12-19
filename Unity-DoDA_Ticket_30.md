@@ -51,3 +51,11 @@ Recorded in GDD-1026. The scope is locked as this page reads.
 - The build uses one grid per empty ROSE space, sized to the footprint of its ROSE (GDD-1019). Adopting a shared grid later is a scope change that needs the owner.
 - The questions in the Open questions section stay open, including wrong space accepted or refused, the order rule, where the space volumes are authored, and the remaining questions in GDD-858, GDD-860, GDD-930 and GDD-1018.
 - The scene has a third vase type, VASE_FILE_CABINET, beside the VASE_TABLE and VASE_DESK named above. The inspection (item 1) settles how the vases and the six ROSE objects pair up.
+
+## Inspection findings (December 19, 2026)
+
+Recorded in GDD-1027 (part 1; part 2 follows).
+
+- VASE_TABLE is the target of rose_A1 to rose_A3 (hard drives) and VASE_DESK of rose_B1 to rose_B3 (signed typed documents). VASE_FILE_CABINET exists in the scene and no ROSE targets it.
+- RoseObject and VaseObject hold only ids and a vase reference; neither is an interactable, and IInteractable lives in the TestRoom assembly, not the Data assembly.
+- PlayerInteraction ignores trigger colliders, so a space volume needs a normal collider; its message method is private.
