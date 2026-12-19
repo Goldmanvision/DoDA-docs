@@ -2,7 +2,7 @@
 
 Date proposed: December 17, 2026
 Date approved: December 17, 2026 (GDD-978)
-Status: IN PROGRESS (December 18, 2026): inspection recorded (GDD-1003) and design approved (GDD-1004); build not started
+Status: ACCEPTED (December 18, 2026): built, tested and accepted by the owner (GDD-1007); committed locally, not pushed (GDD-1008)
 Depends on: Tickets 24, 25 and 26
 
 ## Deliverable
@@ -60,8 +60,16 @@ Questions that stay open are in GDD-1005.
 
 ## Evidence checklist
 
-- [ ] Each numbered item above has recorded evidence.
-- [ ] Limitations and unresolved questions are recorded.
+- [x] Each numbered item above has recorded evidence (GDD-1003, GDD-1006 to GDD-1008).
+- [x] Limitations and unresolved questions are recorded (GDD-1005, GDD-1006, GDD-1007).
+
+## Result (December 18, 2026)
+
+Accepted by the owner on December 18, 2026 (GDD-1007). EditMode: 241 tests passed, 0 failed (TestResults_20261218_231804.xml). The owner reported the manual check of pickup, drop, wearing and removing gear, and a shrink with overflow as passed.
+
+A fixture loader defect that stopped every fixture item from being worn was found in this check and fixed (GDD-1006, Unity-DoDA 9d90fdc). The Ticket 27 code is Unity-DoDA d206309 (GDD-1008). Nothing is pushed.
+
+Limits: the manual steps were reported as one pass and not itemized, the aimed pickup path and both auto-drop cases were not reported separately, no test covers the fixture loader, and the open questions in GDD-1005 stay open.
 
 ## Export status
 
