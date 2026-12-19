@@ -102,3 +102,12 @@ Parts 5 to 7 are recorded in GDD-1033.
 
 - The scene has 6 ROSE objects (3 hard drives for one vase, 3 signed document binders for another) and 3 vases. The catalog links each evidence type to a ROSE item (2x3 and 3x4).
 - Only public Inventory methods are usable from TestRoom code. The Unity project has 3 uncommitted changes that are not part of Ticket 30.
+
+## Build record (December 19, 2026)
+
+Recorded in GDD-1035.
+
+- Built and committed in Unity-DoDA commit 253edd7 on main, pushed to origin/main: changes to Inventory, InventoryGridLayout and InventoryScreenController, and new RoseReturnBook, VaseReturn, RoseLocation, RoseReturnPanel, RoseReturnSystem and VaseReturnTests.
+- The commit leaves out the 3 unrelated uncommitted changes (TestRoom.unity and two ProjectSettings files).
+- The owner reported all tests successful. No test count and no manual play result for the return flow are recorded yet.
+- Still open: the real footprint positions (GDD-1032), and the unverified VASE_TABLE naming for the hard drives (GDD-1033).

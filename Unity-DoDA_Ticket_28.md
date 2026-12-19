@@ -14,7 +14,7 @@ A TestRoom interaction system. The player interacts with the object in front of 
 The source is the owner statements of December 11 and 16, 2026. The register records for these statements were not checked when this page was written.
 - F interacts. Q and E are lean controls and not weapon selection.
 - With empty hands, the player can hold right mouse to aim the box crosshair at an object and left-click, while still holding right mouse, to interact.
-- Interaction uses a half-reach animation, inspired by the keycard animation in Duke Nukem 3D. If the hands are occupied, the occupied hand briefly lowers and then rises empty. This repeats until the player fires or looks away from the interactable.
+- Interaction uses a half-reach animation, inspired by the keycard animation in Duke Nukem 3D. If the hands are occupied, the occupied hand briefly lowers and then rises empty. This repeats until the player fires or looks away from the interactable. (Superseded on December 19, 2026: see the Amendment and GDD-1034.)
 - The aim ray, the aim box, the reticle and the hand circle exist from Tickets 03, 22 and 23.
 
 ## Proposed work and acceptance criteria
@@ -23,7 +23,7 @@ The source is the owner statements of December 11 and 16, 2026. The register rec
 2. An interactable contract in DoDA.Gameplay or the TestRoom: a name, whether it can be used now, and what happens when used. A few TestRoom test interactables (for example a switch that changes a color, and a Ticket 27 pickup).
 3. Targeting: the interactable in front of the player within a placeholder reach, found with the aim ray. With the aim box open, the reticle position chooses the target.
 4. Input: F interacts. Right mouse held with empty hands plus a left click interacts. Both paths reach the same code. The new action lives in the InputSystem_Actions asset (GDD-952).
-5. Half-reach: the hand circle moves partway toward the target position and back. With occupied hands, the occupied hand lowers and then rises empty, repeating until the player fires or looks away. The state rules are plain C# logic with EditMode tests for start, repeat, fire cancel, look-away cancel and finish.
+5. Half-reach: the hand circle moves partway toward the target position and back. With occupied hands, the occupied hand lowers and then rises empty, repeating until the player fires or looks away (replaced by the four-step sequence, see the Amendment). The state rules are plain C# logic with EditMode tests for start, repeat, fire cancel, look-away cancel and finish.
 6. The full EditMode suite passes. Done when the owner reports a manual check of F, the aim and click path, an occupied hand and a look-away cancel.
 
 ## Explicit exclusions
@@ -68,6 +68,19 @@ Accepted by the owner (GDD-1012). The owner reported all manual tests successful
 Built: the half-reach timing rules (HalfReachLogic), the IInteractable contract, the PlayerInteraction controller, a test switch, WorldItem as the first interactable, a Holster action on H, a fire block while holstered, and the hand circle reach and lower-and-rise placeholder.
 
 Limitations and the animation trigger question that stays open are in GDD-1011 and GDD-1013.
+
+## Amendment (December 19, 2026)
+
+Owner decisions recorded in GDD-1034. They replace the repeating lower-and-rise described under Basis and in item 5.
+
+- One animation per F press. It no longer repeats while the player keeps looking at the target.
+- With the hand occupied, the animation has four steps: the hand lowers to put the held item away; it rises empty and the interaction happens at the top; it lowers to put the new item away; it rises holding what the player held before. The empty hand shows as a gray circle with the letter E (placeholder).
+- Looking away before the interaction raises the held item back and skips the other steps. After the interaction the sequence always plays through.
+- Firing is blocked from the first step to the last. Firing no longer cancels the sequence.
+- The empty-hand reach is unchanged. With the WhileLooking trigger, the occupied-hand sequence starts only on a press.
+- Timing is placeholder: lowers take 0.35 s (reachBackSeconds) and raises 0.25 s (reachOutSeconds), about 1.2 s in all. Tuning stays open.
+
+Built in Unity-DoDA commit 74b573f. The owner reported all tests successful on December 19, 2026.
 
 ## Evidence checklist
 
