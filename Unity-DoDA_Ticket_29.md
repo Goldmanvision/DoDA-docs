@@ -60,3 +60,12 @@ Recorded in GDD-1023, which resolves GDD-1022.
 - Weight is a weight_kg column exported as weightKg; the item catalog contract moves to 2026-12-19.1.
 - Two placeholder ROSE items are added: a hard drive (2 by 3 cells, 0.7 kg) and a signed typed document binder (3 by 4 cells, 1.5 kg, undecided).
 - The five existing items get placeholder weights; all new weights are tuning placeholders.
+
+## Implementation result (December 19, 2026)
+
+Recorded in GDD-1024. Local commits only; nothing is pushed.
+
+- doda-core commit 55c67a8: weight_kg and rose_evidence_id on items, two placeholder ROSE items, item catalog contract 2026-12-19.1, 8 new Workbench tests.
+- Unity-DoDA commit d82eb69: WeightKg and RoseEvidenceId on item data, dropped item mass from weight, Loadout.TotalWeightKg and the carried-weight label.
+- Owner checks passed in the editor: compile, EditMode tests, label and dropped stack mass.
+- Limits: placeholder weights, ten ROSE types without an item, no carry limit.
