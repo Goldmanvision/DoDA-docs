@@ -65,3 +65,10 @@ Part 2 is recorded in GDD-1028.
 - FieldInputRouter lets a panel name itself as the UI owner through SetMode(mode, owner). The Ticket 26 screen shows only for the TAPLINE owner, so a ROSE return panel can use its own owner. Tab in any UI mode returns to Field mode, so the panel closes on ModeChanged.
 - PlayerInventory has no public message hook, and an inventory entry has no identity or tag, so right space versus wrong space for identical ROSEs needs a design decision.
 - The Ticket 26 screen is bound to the player loadout grid, and InventoryGridLayout.Create sizes a grid from a capacity, so an exact width and height may need a new overload.
+
+Part 3 is recorded in GDD-1029. Item 1, the read-only inspection, is complete.
+
+- InventoryGridLayout sizes a grid from a capacity only (6 cells gives 3 by 2), so an exact 2 by 3 or 3 by 4 space grid needs a new rectangle factory with tests.
+- The Ticket 26 screen draws and drags inside one inventory and its helpers are private, so the dual panel is a new panel with two grid views and the accepted screen stays untouched.
+- Every drop, including the overflow drop, passes through WorldItems.Spawn, which is where a dropped ROSE can be recorded.
+- An inventory entry has no identity; tracking each ROSE piece by its own ItemDefinition instance needs a test before the build relies on it.
