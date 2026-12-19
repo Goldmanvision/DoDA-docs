@@ -88,3 +88,12 @@ Part 4 is recorded in GDD-1031.
 - An item definition instance survives every inventory operation read (Add, TryPlace, Clone, Repack, AutoSort, AutoStack, SetCapacity), so each ROSE piece can be tracked by its own item definition copy.
 - WorldItems.Spawn is the only place a world item is created, so a dropped ROSE is recorded there.
 - The scene has a UIDocument for FOIMS-X and one on the inventory screen object; the return panel can add its root to the inventory screen document.
+
+## Build decisions (December 19, 2026)
+
+Recorded in GDD-1032.
+
+- Target footprints come from a placeholder row layout in scene order with rotation 0 until the real positions are authored. The vase grids are 6x3 (hard drives) and 9x4 (book binders).
+- A model shows at a ROSE location while a piece sits in it. A piece placed in the vase grid fills the next empty location in scene order, so the world reveals nothing about correctness.
+- F on a shown model takes its piece out of the vase grid. F on an empty location opens the dual panel. R rotates the selected piece.
+- The vase grid starts holding the pieces at their target footprints. The check compares X, Y and rotation exactly and is not player facing; a development-only label shows the counts.
