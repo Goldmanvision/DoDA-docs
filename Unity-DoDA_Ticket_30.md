@@ -1,8 +1,9 @@
 # Ticket 30 - Vase Take and Return in the TestRoom
 
 Date proposed: December 19, 2026
-Status: PROPOSED / NOT APPROVED / SCOPE NOT LOCKED
-Depends on: Ticket 29 (ROSE items), Ticket 26 (the inventory screen), Ticket 27 (the player inventory) and Ticket 28 (the interactable contract)
+Date approved: December 19, 2026 (GDD-1026)
+Status: APPROVED / SCOPE LOCKED (December 19, 2026, GDD-1026)
+Depends on: Ticket 29 (accepted December 19, 2026, GDD-1025: ROSE items with footprint and weight), Ticket 26 (the inventory screen), Ticket 27 (the player inventory) and Ticket 28 (the interactable contract)
 
 ## Deliverable
 
@@ -13,7 +14,7 @@ In the TestRoom, the player takes a ROSE from a vase with F and its model leaves
 - The instant F take (GDD-859) stays. The carousel puzzle (GDD-861) is dropped to keep elements diegetic and in the first person view (GDD-1016).
 - After a take, the player interacts with the empty space, which shows the player inventory and the vase inventory for that space. Each test vase has 3 ROSEs, so each needs 3 interaction volumes (GDD-1016).
 - A ROSE takes room and weight (GDD-1015). A dropped ROSE counts as incorrectly returned (GDD-1015).
-- In the scene, VASE_TABLE holds rose_A1 to rose_A3 (hard drives, placeholder 2 by 3) and VASE_DESK holds rose_B1 to rose_B3 (log binders, placeholder 3 by 4) (GDD-1016).
+- In the scene, VASE_TABLE holds rose_A1 to rose_A3 (hard drives, item ITEM_ROSE_HARD_DRIVE, 2 by 3) and VASE_DESK holds rose_B1 to rose_B3 (signed typed documents, item ITEM_ROSE_SIGNED_DOCUMENT_BINDER, 3 by 4) (GDD-1016).
 
 ## Proposed work and acceptance criteria
 
@@ -41,3 +42,12 @@ In the TestRoom, the player takes a ROSE from a vase with F and its model leaves
 - The footprints are 2 by 3 (hard drive) and 3 by 4 (log binder) per ROSE (GDD-1019). The owner is leaning toward one shared grid for all the empty ROSE spaces of a vase, with the ROSEs returned in the same order and the same footprints, but is not sure (GDD-1020).
 - Whether a ROSE in a wrong space is accepted and recorded or refused, and whether the order rule of GDD-861 still applies.
 - Where the space volumes are authored, and the remaining questions in GDD-1018, GDD-858, GDD-860 and GDD-930.
+
+## Approval notes (December 19, 2026)
+
+Recorded in GDD-1026. The scope is locked as this page reads.
+
+- GDD-1020 asked for the shared grid questions to be settled before approval. The owner approved without settling them, so the shared grid idea stays open and tentative.
+- The build uses one grid per empty ROSE space, sized to the footprint of its ROSE (GDD-1019). Adopting a shared grid later is a scope change that needs the owner.
+- The questions in the Open questions section stay open, including wrong space accepted or refused, the order rule, where the space volumes are authored, and the remaining questions in GDD-858, GDD-860, GDD-930 and GDD-1018.
+- The scene has a third vase type, VASE_FILE_CABINET, beside the VASE_TABLE and VASE_DESK named above. The inspection (item 1) settles how the vases and the six ROSE objects pair up.
