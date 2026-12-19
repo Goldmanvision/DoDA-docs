@@ -1,7 +1,8 @@
 # Ticket 29 - Item Weight and ROSE Items
 
 Date proposed: December 19, 2026
-Status: PROPOSED / NOT APPROVED / SCOPE NOT LOCKED
+Date approved: December 19, 2026 (GDD-1019)
+Status: APPROVED / SCOPE LOCKED (December 19, 2026, GDD-1019)
 Depends on: Ticket 24 (the item schema and export), Ticket 25 and Ticket 26 (the inventory and its screen) and Ticket 27 (world items)
 
 ## Deliverable
@@ -37,9 +38,11 @@ Items and ROSE types carry a weight in kilograms. The weight and footprint flow 
 
 - ROSE room and weight, the item row link and no weight limit (GDD-1015).
 - Placeholder weights (GDD-868).
+- The scope of this ticket was approved by the owner as written (GDD-1019).
+- The footprints of the two current ROSE types are 2 by 3 cells for the hard drive and 3 by 4 cells for the log binder (GDD-1019).
 
 ## Open questions
 
-- The log binder weight and the final footprints (GDD-1018).
+- The log binder weight, and the final footprint values (GDD-949, GDD-1018).
 - The name of the ROSE link column, decided in the inspection.
 - Whether the weight is shown in the inventory screen per item as well as in total.

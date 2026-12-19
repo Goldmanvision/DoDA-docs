@@ -38,6 +38,6 @@ In the TestRoom, the player takes a ROSE from a vase with F and its model leaves
 
 ## Open questions
 
-- Whether the grid sizes are the footprint of one ROSE and the grid of one space, or one shared grid (GDD-1018).
+- The footprints are 2 by 3 (hard drive) and 3 by 4 (log binder) per ROSE (GDD-1019). The owner is leaning toward one shared grid for all the empty ROSE spaces of a vase, with the ROSEs returned in the same order and the same footprints, but is not sure (GDD-1020).
 - Whether a ROSE in a wrong space is accepted and recorded or refused, and whether the order rule of GDD-861 still applies.
 - Where the space volumes are authored, and the remaining questions in GDD-1018, GDD-858, GDD-860 and GDD-930.
