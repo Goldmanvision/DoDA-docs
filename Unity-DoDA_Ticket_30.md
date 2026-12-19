@@ -72,3 +72,13 @@ Part 3 is recorded in GDD-1029. Item 1, the read-only inspection, is complete.
 - The Ticket 26 screen draws and drags inside one inventory and its helpers are private, so the dual panel is a new panel with two grid views and the accepted screen stays untouched.
 - Every drop, including the overflow drop, passes through WorldItems.Spawn, which is where a dropped ROSE can be recorded.
 - An inventory entry has no identity; tracking each ROSE piece by its own ItemDefinition instance needs a test before the build relies on it.
+
+## Scope change (December 19, 2026)
+
+Recorded in GDD-1030, which changes the scope locked in GDD-1026 and settles the shared grid idea of GDD-1020.
+
+- Each vase has one grid with a footprint for each of its ROSEs (VASE_DESK: 3 book footprints; VASE_TABLE: 3 hard drive footprints). This replaces the grid per ROSE space wherever the Deliverable and items 3 to 5 speak of the grid of a space.
+- A returned ROSE counts as right only at the position and rotation of the footprint it came from. A ROSE in another footprint, at another position or rotation, or in another vase is not right.
+- The check is not player facing. The player gets no right or wrong feedback and learns the result at the debrief after the mission. The test label of counts stays as a development display.
+- F on a space that holds a piece takes it out. A dropped ROSE still counts as incorrectly returned (GDD-1015).
+- Still open: where each footprint position and rotation is authored (a placeholder row layout in scene order with rotation 0 is proposed), and what the world shows after a ROSE is placed.
