@@ -1,0 +1,43 @@
+# Ticket 30 - Vase Take and Return in the TestRoom
+
+Date proposed: December 19, 2026
+Status: PROPOSED / NOT APPROVED / SCOPE NOT LOCKED
+Depends on: Ticket 29 (ROSE items), Ticket 26 (the inventory screen), Ticket 27 (the player inventory) and Ticket 28 (the interactable contract)
+
+## Deliverable
+
+In the TestRoom, the player takes a ROSE from a vase with F and its model leaves the vase. The empty space becomes an interaction volume. Using it opens a dual panel, the player inventory beside the inventory of that space, where the player can place a ROSE back. The return is recorded as right, wrong space or dropped. There is no scoring and no carousel.
+
+## Basis
+
+- The instant F take (GDD-859) stays. The carousel puzzle (GDD-861) is dropped to keep elements diegetic and in the first person view (GDD-1016).
+- After a take, the player interacts with the empty space, which shows the player inventory and the vase inventory for that space. Each test vase has 3 ROSEs, so each needs 3 interaction volumes (GDD-1016).
+- A ROSE takes room and weight (GDD-1015). A dropped ROSE counts as incorrectly returned (GDD-1015).
+- In the scene, VASE_TABLE holds rose_A1 to rose_A3 (hard drives, placeholder 2 by 3) and VASE_DESK holds rose_B1 to rose_B3 (log binders, placeholder 3 by 4) (GDD-1016).
+
+## Proposed work and acceptance criteria
+
+1. Read-only inspection of the ROSE and vase objects in the scene, the Data components, the Ticket 26 screen code and the Ticket 28 interaction code. Done when the findings are in the register.
+2. Take: using F on a ROSE places its item in the player inventory and hides its model. If there is no room, a message shows and the ROSE stays.
+3. Spaces: each ROSE leaves an interaction volume at its original position, one per ROSE, 3 per test vase. An empty space shows its prompt through the interactable contract.
+4. Dual panel: using an empty space opens the player inventory beside the grid of that space, in UI mode like the inventory screen. The player drags a ROSE into the space grid or out of it. The model returns to the space when the ROSE is placed.
+5. Return record: a ROSE placed in its own space is right, in another space is wrong space, and a dropped ROSE is dropped. Plain logic with EditMode tests keeps the record. A test label shows the counts.
+6. The full EditMode suite passes. Done when the owner reports a manual check of take, no room, return to the right space, return to a wrong space and drop.
+
+## Explicit exclusions
+
+- The carousel and any camera change.
+- TOST, sending evidence, photos and the level exit block.
+- Penalties, points and hints.
+- Final sprites and sounds. An empty vase shows a text message in place of the grunt in GDD-862.
+
+## Decisions already recorded
+
+- The carousel is dropped, the F take stays, and the empty space opens a dual panel (GDD-1016).
+- A dropped ROSE counts as incorrectly returned (GDD-1015).
+
+## Open questions
+
+- Whether the grid sizes are the footprint of one ROSE and the grid of one space, or one shared grid (GDD-1018).
+- Whether a ROSE in a wrong space is accepted and recorded or refused, and whether the order rule of GDD-861 still applies.
+- Where the space volumes are authored, and the remaining questions in GDD-1018, GDD-858, GDD-860 and GDD-930.
