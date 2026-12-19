@@ -115,3 +115,4 @@ The owner set the order of work before the ROSE, VASE and TOST tasks: the player
 - Ticket 28 amended by the owner December 19, 2026 (GDD-1034): one animation per F press, and with the hand occupied a four-step sequence (lower, rise empty and interact, lower, rise holding the first item) with fire blocked while it plays. Unity-DoDA commit 74b573f.
 - Ticket 30 built and accepted by the owner December 19, 2026 (GDD-1035, GDD-1036): Unity-DoDA commit 253edd7, pushed to origin/main.
 - Ticket 31 proposed December 19, 2026 (GDD-1037, GDD-1038), scope not approved: a behavior-preserving clean-up and documentation pass over the Unity C# code (71 files), script reference pages and GDD updates.
+- Ticket 31 approved by the owner December 19, 2026 (GDD-1039), scope locked as the page reads: a behavior-preserving clean-up and documentation pass over the Unity C# code, starting with the documentation standard page.

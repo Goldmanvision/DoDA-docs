@@ -1,8 +1,8 @@
 # Ticket 31 - Code Clean-up and Documentation
 
 Date proposed: December 19, 2026
-Date approved: not yet approved
-Status: PROPOSED (December 19, 2026, GDD-1037, GDD-1038); scope not approved
+Date approved: December 19, 2026 (GDD-1039)
+Status: APPROVED / SCOPE LOCKED (December 19, 2026, GDD-1039)
 Depends on: Ticket 30 (accepted December 19, 2026, GDD-1036) and every earlier ticket, because it touches their code
 
 ## Deliverable
@@ -58,4 +58,4 @@ Owner decisions of December 19, 2026 (GDD-1038), all recommendations accepted:
 
 ## Export status
 
-Proposed December 19, 2026 with records GDD-1037 and GDD-1038. Not approved. The first item of the ticket is the documentation standard page.
+Proposed December 19, 2026 with records GDD-1037 and GDD-1038. Approved as written by the owner on December 19, 2026 (GDD-1039). The first item of the ticket is the documentation standard page.
