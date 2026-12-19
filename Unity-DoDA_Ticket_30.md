@@ -97,3 +97,8 @@ Recorded in GDD-1032.
 - A model shows at a ROSE location while a piece sits in it. A piece placed in the vase grid fills the next empty location in scene order, so the world reveals nothing about correctness.
 - F on a shown model takes its piece out of the vase grid. F on an empty location opens the dual panel. R rotates the selected piece.
 - The vase grid starts holding the pieces at their target footprints. The check compares X, Y and rotation exactly and is not player facing; a development-only label shows the counts.
+
+Parts 5 to 7 are recorded in GDD-1033.
+
+- The scene has 6 ROSE objects (3 hard drives for one vase, 3 signed document binders for another) and 3 vases. The catalog links each evidence type to a ROSE item (2x3 and 3x4).
+- Only public Inventory methods are usable from TestRoom code. The Unity project has 3 uncommitted changes that are not part of Ticket 30.
