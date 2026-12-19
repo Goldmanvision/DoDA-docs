@@ -82,3 +82,9 @@ Recorded in GDD-1030, which changes the scope locked in GDD-1026 and settles the
 - The check is not player facing. The player gets no right or wrong feedback and learns the result at the debrief after the mission. The test label of counts stays as a development display.
 - F on a space that holds a piece takes it out. A dropped ROSE still counts as incorrectly returned (GDD-1015).
 - Still open: where each footprint position and rotation is authored (a placeholder row layout in scene order with rotation 0 is proposed), and what the world shows after a ROSE is placed.
+
+Part 4 is recorded in GDD-1031.
+
+- An item definition instance survives every inventory operation read (Add, TryPlace, Clone, Repack, AutoSort, AutoStack, SetCapacity), so each ROSE piece can be tracked by its own item definition copy.
+- WorldItems.Spawn is the only place a world item is created, so a dropped ROSE is recorded there.
+- The scene has a UIDocument for FOIMS-X and one on the inventory screen object; the return panel can add its root to the inventory screen document.
