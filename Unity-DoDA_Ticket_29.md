@@ -2,7 +2,7 @@
 
 Date proposed: December 19, 2026
 Date approved: December 19, 2026 (GDD-1019)
-Status: APPROVED / SCOPE LOCKED (December 19, 2026, GDD-1019)
+Status: ACCEPTED (December 19, 2026): built, 254 EditMode tests passed and the manual tests passed (GDD-1025); committed locally, not pushed
 Depends on: Ticket 24 (the item schema and export), Ticket 25 and Ticket 26 (the inventory and its screen) and Ticket 27 (world items)
 
 ## Deliverable
