@@ -46,3 +46,7 @@ Items and ROSE types carry a weight in kilograms. The weight and footprint flow 
 - The log binder weight, and the final footprint values (GDD-949, GDD-1018).
 - The name of the ROSE link column, decided in the inspection.
 - Whether the weight is shown in the inventory screen per item as well as in total.
+
+## Inspection findings (December 19, 2026)
+
+Findings are in GDD-1021: the items table and its export have no weight, all 12 evidence types are ROSEs while only two item shapes exist, and the ROSE and vase rules and the item catalog are separate contracts. The decisions this ticket still needs are in GDD-1022, mainly the direction of the ROSE to item link.
