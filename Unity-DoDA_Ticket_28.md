@@ -2,7 +2,7 @@
 
 Date proposed: December 17, 2026
 Date approved: December 17, 2026 (GDD-978)
-Status: APPROVED, NOT STARTED (December 17, 2026)
+Status: IN PROGRESS (December 18, 2026): inspection recorded (GDD-1009) and design decisions recorded (GDD-1010); build not started
 Depends on: Ticket 22 (input and the aim box), Ticket 23 (the aim ray and the hand circle) and Ticket 27 (the first use, pickup)
 
 ## Deliverable
@@ -46,6 +46,18 @@ The source is the owner statements of December 11 and 16, 2026. The register rec
 - Which hand reaches, and how it relates to the hand circle letters R, L and C (GDD-971, GDD-972).
 - How the half-reach timing is tuned and whether it is per weapon or per hand.
 - Whether the register records for the interaction statements need to be added or amended.
+
+## Inspection findings and decisions (December 18, 2026)
+
+Inspection (GDD-1009): Interact already exists in the input asset on F with a Hold interaction, and the router exposes InteractPressed from Ticket 27. The hand circle is HandIndicator, an IMGUI disc created at runtime whose center the shot also uses. TestRoomShooter fires on every left click and has no weapon-held state. GDD-863 calls the half-reach hint an undecided second idea, while this page plays it as the interaction animation.
+
+Decisions approved by the owner (GDD-1010):
+
+- H is the holster key and toggles between hands and weapon, as a new Holster action in the input asset. Empty hands means holstered.
+- With the right mouse held, a left click interacts while holstered and fires while a weapon is out. The reach stays at 2.5 m.
+- The half-reach state rules are built once with a setting for when the animation starts, on F or click or while looking at an interactable. The default follows this page (on F or click). The final trigger stays open.
+
+Questions that stay open are in GDD-1011.
 
 ## Evidence checklist
 
