@@ -59,3 +59,9 @@ Recorded in GDD-1027 (part 1; part 2 follows).
 - VASE_TABLE is the target of rose_A1 to rose_A3 (hard drives) and VASE_DESK of rose_B1 to rose_B3 (signed typed documents). VASE_FILE_CABINET exists in the scene and no ROSE targets it.
 - RoseObject and VaseObject hold only ids and a vase reference; neither is an interactable, and IInteractable lives in the TestRoom assembly, not the Data assembly.
 - PlayerInteraction ignores trigger colliders, so a space volume needs a normal collider; its message method is private.
+
+Part 2 is recorded in GDD-1028.
+
+- FieldInputRouter lets a panel name itself as the UI owner through SetMode(mode, owner). The Ticket 26 screen shows only for the TAPLINE owner, so a ROSE return panel can use its own owner. Tab in any UI mode returns to Field mode, so the panel closes on ModeChanged.
+- PlayerInventory has no public message hook, and an inventory entry has no identity or tag, so right space versus wrong space for identical ROSEs needs a design decision.
+- The Ticket 26 screen is bound to the player loadout grid, and InventoryGridLayout.Create sizes a grid from a capacity, so an exact width and height may need a new overload.
