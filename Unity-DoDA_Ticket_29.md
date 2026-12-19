@@ -50,3 +50,13 @@ Items and ROSE types carry a weight in kilograms. The weight and footprint flow 
 ## Inspection findings (December 19, 2026)
 
 Findings are in GDD-1021: the items table and its export have no weight, all 12 evidence types are ROSEs while only two item shapes exist, and the ROSE and vase rules and the item catalog are separate contracts. The decisions this ticket still needs are in GDD-1022, mainly the direction of the ROSE to item link.
+
+## Approved design decisions (December 19, 2026)
+
+Recorded in GDD-1023, which resolves GDD-1022.
+
+- The ROSE link is an optional rose_evidence_id column on items.csv; the evidence file and the ROSE and vase contract do not change.
+- A ROSE evidence type with no item row is a warning, not an error.
+- Weight is a weight_kg column exported as weightKg; the item catalog contract moves to 2026-12-19.1.
+- Two placeholder ROSE items are added: a hard drive (2 by 3 cells, 0.7 kg) and a signed typed document binder (3 by 4 cells, 1.5 kg, undecided).
+- The five existing items get placeholder weights; all new weights are tuning placeholders.
