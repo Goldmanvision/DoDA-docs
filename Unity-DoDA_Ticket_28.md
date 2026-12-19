@@ -2,7 +2,7 @@
 
 Date proposed: December 17, 2026
 Date approved: December 17, 2026 (GDD-978)
-Status: IN PROGRESS (December 18, 2026): inspection recorded (GDD-1009) and design decisions recorded (GDD-1010); build not started
+Status: ACCEPTED (December 19, 2026): built, 252 EditMode tests passed and the manual tests passed (GDD-1012)
 Depends on: Ticket 22 (input and the aim box), Ticket 23 (the aim ray and the hand circle) and Ticket 27 (the first use, pickup)
 
 ## Deliverable
@@ -58,6 +58,16 @@ Decisions approved by the owner (GDD-1010):
 - The half-reach state rules are built once with a setting for when the animation starts, on F or click or while looking at an interactable. The default follows this page (on F or click). The final trigger stays open.
 
 Questions that stay open are in GDD-1011.
+
+## Result (December 19, 2026)
+
+Accepted by the owner (GDD-1012). The owner reported all manual tests successful, and the EditMode run passed 252 of 252 tests, including the 11 new HalfReachLogic tests. Unity-DoDA commit 
+9644260
+.
+
+Built: the half-reach timing rules (HalfReachLogic), the IInteractable contract, the PlayerInteraction controller, a test switch, WorldItem as the first interactable, a Holster action on H, a fire block while holstered, and the hand circle reach and lower-and-rise placeholder.
+
+Limitations and the animation trigger question that stays open are in GDD-1011 and GDD-1013.
 
 ## Evidence checklist
 
