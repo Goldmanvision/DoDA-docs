@@ -2,7 +2,7 @@
 
 Date proposed: December 19, 2026
 Date approved: December 19, 2026 (GDD-1026)
-Status: APPROVED / SCOPE LOCKED (December 19, 2026, GDD-1026)
+Status: ACCEPTED (December 19, 2026, GDD-1036): built in Unity-DoDA commit 253edd7 (GDD-1035) and accepted by the owner. Approved and scope locked December 19, 2026 (GDD-1026).
 Depends on: Ticket 29 (accepted December 19, 2026, GDD-1025: ROSE items with footprint and weight), Ticket 26 (the inventory screen), Ticket 27 (the player inventory) and Ticket 28 (the interactable contract)
 
 ## Deliverable
@@ -111,3 +111,9 @@ Recorded in GDD-1035.
 - The commit leaves out the 3 unrelated uncommitted changes (TestRoom.unity and two ProjectSettings files).
 - The owner reported all tests successful. No test count and no manual play result for the return flow are recorded yet.
 - Still open: the real footprint positions (GDD-1032), and the unverified VASE_TABLE naming for the hard drives (GDD-1033).
+
+## Result (December 19, 2026)
+
+Accepted by the owner (GDD-1036). The owner reported all tests successful. Unity-DoDA commit 253edd7, recorded in GDD-1035.
+
+Open after acceptance: the real footprint positions are not authored (GDD-1032), the VASE_TABLE naming for the hard drives is unverified (GDD-1033), and the open questions above that GDD-1030 and GDD-1032 did not settle.
