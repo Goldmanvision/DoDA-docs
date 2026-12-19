@@ -59,3 +59,7 @@ Owner decisions of December 19, 2026 (GDD-1038), all recommendations accepted:
 ## Export status
 
 Proposed December 19, 2026 with records GDD-1037 and GDD-1038. Approved as written by the owner on December 19, 2026 (GDD-1039). The first item of the ticket is the documentation standard page.
+
+## Progress (December 19, 2026)
+
+- Item 1 done (GDD-1040): the documentation standard page, source/code-documentation-standard.md, linked from the contents page.

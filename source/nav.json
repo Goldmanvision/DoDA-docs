@@ -3,6 +3,7 @@
   "pages": [
     { "id": "index", "title": "Home", "source": "source/index.md", "output": "index.html", "type": "markdown" },
     { "id": "contents", "title": "GDD Contents", "source": "source/contents.md", "output": "pages/contents.html", "type": "markdown" },
+    { "id": "code-documentation-standard", "title": "Code Documentation Standard", "source": "source/code-documentation-standard.md", "output": "pages/code-documentation-standard.html", "type": "markdown" },
     { "id": "feature-map", "title": "Feature Map", "source": "source/feature-map.md", "output": "pages/feature-map.html", "type": "markdown" },
     { "id": "development-plan", "title": "Development Plan", "source": "Unity-DoDA_Development_Plan.md", "output": "pages/development-plan.html", "type": "markdown" },
     { "id": "tickets", "title": "Ticket Hub", "source": "", "output": "pages/tickets.html", "type": "tickets" },
@@ -261,7 +262,7 @@
     { "id": "spellcasting-architecture", "title": "Spellcasting Architecture", "source": "source/gdd/SpellcastingArchitecture.md", "output": "pages/SpellcastingArchitecture.html", "type": "markdown", "parent": "mysticism" }
   ],
   "categories": [
-    { "name": "Design", "pages": [ "feature-map", "contents" ] },
+    { "name": "Design", "pages": [ "feature-map", "contents", "code-documentation-standard" ] },
     { "name": "GDD", "pages": [ "gdd-overview" ] },
     { "name": "Planning", "pages": [ "development-plan", "tickets", "native-applications" ] },
     { "name": "Records", "pages": [ "scaffold-acceptance", "documentation-policy", "workbench-data-review" ] }

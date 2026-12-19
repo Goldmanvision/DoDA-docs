@@ -20,6 +20,7 @@ Status: proposed organization. The topics below are coverage targets, not recove
 - Audio and presentation.
 - Workbench authoring, data validation, and import contracts.
 - Unity architecture and implementation constraints.
+- The [Code Documentation Standard](code-documentation-standard.html): how the Unity C# code is commented and documented.
 - Save/load, compatibility, and persistence.
 
 ## Planning and evidence
