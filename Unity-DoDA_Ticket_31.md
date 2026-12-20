@@ -50,6 +50,7 @@ Owner decisions of December 19, 2026 (GDD-1038), all recommendations accepted:
 
 - Whether the TutorialInfo template files should be removed.
 - Which assembly holds the shared grid helper.
+- Whether the three Inspector fields without a Tooltip (RoseObject.targetVase, RoseObject.evidenceInstanceId, VaseObject.vaseTypeId) get one now or are kept without (GDD-1041).
 
 ## Evidence checklist
 
@@ -63,3 +64,4 @@ Proposed December 19, 2026 with records GDD-1037 and GDD-1038. Approved as writt
 ## Progress (December 19, 2026)
 
 - Item 1 done (GDD-1040): the documentation standard page, source/code-documentation-standard.md, linked from the contents page.
+- Item 2 done (GDD-1041): pass 1, the Data assembly. XML documentation comments only, four local commits (4fc9cef, 62b415c, 1a837e8, f8ae740), EditMode suite 281 passed and 0 failed, Data tests still 85.
