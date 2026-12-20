@@ -65,3 +65,4 @@ Proposed December 19, 2026 with records GDD-1037 and GDD-1038. Approved as writt
 - Item 1 done (GDD-1040): the documentation standard page, source/code-documentation-standard.md, linked from the contents page.
 - Item 2 done (GDD-1041): pass 1, the Data assembly. XML documentation comments only, four local commits (4fc9cef, 62b415c, 1a837e8, f8ae740), EditMode suite 281 passed and 0 failed, Data tests still 85.
 - Item 2 completed (GDD-1042): the three Inspector fields without a Tooltip got one (Unity commit ea1ffef, attribute only); EditMode suite 281 passed and 0 failed. The open question about them is closed.
+- Item 3 done (GDD-1043): pass 2, the Gameplay assembly (runtime and tests). XML documentation comments only, two local commits (1836e1d, b8662c0), EditMode suite 281 passed and 0 failed, Data tests 85, Gameplay tests 196. Open: whether to rename 44 test methods to the Subject_Condition_Result form.
