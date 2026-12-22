@@ -2,7 +2,8 @@
 
 Date proposed: December 19, 2026
 Date approved: December 19, 2026 (GDD-1039)
-Status: APPROVED / SCOPE LOCKED (December 19, 2026, GDD-1039)
+Date accepted: December 21, 2026 (GDD-1054)
+Status: ACCEPTED (December 21, 2026, GDD-1054); scope locked December 19, 2026 (GDD-1039)
 Depends on: Ticket 30 (accepted December 19, 2026, GDD-1036) and every earlier ticket, because it touches their code
 
 ## Deliverable
@@ -49,7 +50,7 @@ Owner decisions of December 19, 2026 (GDD-1038), all recommendations accepted:
 ## Open questions
 
 - Whether the TutorialInfo template files should be removed.
-- Which assembly holds the shared grid helper.
+- Which assembly holds the shared grid helper. Answered by GDD-1046: Assembly-CSharp, in the TestRoom folder, next to the two screens.
 
 ## Evidence checklist
 
@@ -68,3 +69,12 @@ Proposed December 19, 2026 with records GDD-1037 and GDD-1038. Approved as writt
 - Item 3 done (GDD-1043): pass 2, the Gameplay assembly (runtime and tests). XML documentation comments only, two local commits (1836e1d, b8662c0), EditMode suite 281 passed and 0 failed, Data tests 85, Gameplay tests 196. Open: whether to rename 44 test methods to the Subject_Condition_Result form.
 - Item 4 done (GDD-1044): pass 3, the FoimsX assembly (XML documentation comments only, Unity commit a04ab68) and the shared build helper FoimsXTicketBuild (Unity commit b02a033; the Ticket 02 and 03 menu entries are kept). EditMode suite 281 passed and 0 failed, Data tests 85, Gameplay tests 196; both builds ran once after the refactor and succeeded. Open: there are no PlayMode tests yet.
 - Item 4 completed (GDD-1045): the three FoimsX build classes were checked and all 7 public, protected and internal declarations carry a summary; no Unity change was needed.
+- Item 5 done (GDD-1046): pass 4, the TestRoom assembly. The TestRoom scripts have no assembly definition, so the shared helper TestRoomUi (SetBorder and the full-screen overlay and panel builder) is in Assembly-CSharp next to the two screens (Unity commit 8e80cea). The code that matched exactly was 43 lines; the drag code is not shared, so nothing else moved. EditMode suite 281 passed and 0 failed, Data tests 85, Gameplay tests 196; the owner checked the inventory screen and the return panel by hand and both look as before. The 10 runtime Debug.Log calls were reviewed one by one and all are left unchanged. Open: keep or remove the per-shot Debug.Log in TestRoomShooter; Redraw and DrawGrid were not compared.
+- Item 5 completed (GDD-1047): the owner decided to keep the per-shot Debug.Log in TestRoomShooter, to rename the 44 test methods in their own commit after item 6, and to defer the PlayMode test assembly to a future ticket. The grid drawing was compared (Redraw and DrawGrid share only 8 loop lines and differ in every color, border and handler), so no grid helper is extracted and both methods are kept; no Unity change.
+- Item 6 done (GDD-1048): the remaining repeated blocks. One block was extracted: ParseCells moved into the test helper TestCells (Unity commit 0404d2f); EditMode suite 281 passed and 0 failed, Data tests 85, Gameplay tests 196. Kept with reasons: the Say method and the camera lines shared by PlayerInteraction and PlayerInventory, the TearDown of two Data tests, and the repeated setup inside single test files; the header lines the scans matched are not duplicate code.
+- Test renames done (GDD-1049): 45 test methods now carry an underscore in the name, in their own commit (Unity commit 0720da6): the 44 approved in GDD-1047 and one Data test, ItemCatalogTests.WeightKgAndRoseEvidenceIdParse. One underscore was inserted per name and no test body changed. EditMode suite 281 passed and 0 failed, Data tests 85, Gameplay tests 196. The old and new names are listed in step-i508-mapping.csv. Open: whether the standard page should accept the Subject_Result form.
+- Item 5 follow-up done (GDD-1050): the TestRoom scripts had no XML documentation comments (GDD-1046 recorded only the shared helper), so 21 types, 89 members and 2 interface members now have summaries, together with 16 FoimsX enum values (Unity commit 8d008d4). 9 stray comment lines that the item 4 commit a04ab68 had added were removed. Comments only; EditMode suite 281 passed and 0 failed, Data tests 85, Gameplay tests 196. Next: the script reference pages (item 7).
+- Item 7 done (GDD-1051): the Script Reference pages, one index and one page each for Data, Gameplay, FoimsX and TestRoom (source/script-reference*.md, in the Design category of the navigation). They list every type under Assets/DoDA with its summary and its public and protected members, at Unity commit 8d008d4. Next: item 8, the development plan entries and the correcting record for GDD-1032 and GDD-1033.
+- Item 8 done (GDD-1052): the development plan entries, and the correcting record for GDD-1032 and GDD-1033 with the old and the new values (the evidence_reference was corrected as well). Items 1 to 8 are done. Open: whether to correct the same values on GDD-1003 to GDD-1031, the wording decision of GDD-1049, and the owner acceptance of Ticket 31.
+- Register metadata corrected (GDD-1053): the Ticket 26 values on GDD-1003 to GDD-1031 were replaced by the docs commit times and ticket pages, as approved by the owner; the earlier range GDD-1002 to GDD-1031 was one row too wide.
+- Ticket 31 accepted by the owner December 21, 2026 (GDD-1054): items 1 to 8 are done, the standard page keeps the wording Subject_Condition_Result (owner reply: keep), and nothing is pushed.

@@ -4,6 +4,11 @@
     { "id": "index", "title": "Home", "source": "source/index.md", "output": "index.html", "type": "markdown" },
     { "id": "contents", "title": "GDD Contents", "source": "source/contents.md", "output": "pages/contents.html", "type": "markdown" },
     { "id": "code-documentation-standard", "title": "Code Documentation Standard", "source": "source/code-documentation-standard.md", "output": "pages/code-documentation-standard.html", "type": "markdown" },
+    { "id": "script-reference", "title": "Script Reference", "source": "source/script-reference.md", "output": "pages/script-reference.html", "type": "markdown" },
+    { "id": "script-reference-data", "title": "Script Reference: Data", "source": "source/script-reference-data.md", "output": "pages/script-reference-data.html", "type": "markdown", "parent": "script-reference" },
+    { "id": "script-reference-gameplay", "title": "Script Reference: Gameplay", "source": "source/script-reference-gameplay.md", "output": "pages/script-reference-gameplay.html", "type": "markdown", "parent": "script-reference" },
+    { "id": "script-reference-foimsx", "title": "Script Reference: FoimsX", "source": "source/script-reference-foimsx.md", "output": "pages/script-reference-foimsx.html", "type": "markdown", "parent": "script-reference" },
+    { "id": "script-reference-testroom", "title": "Script Reference: TestRoom", "source": "source/script-reference-testroom.md", "output": "pages/script-reference-testroom.html", "type": "markdown", "parent": "script-reference" },
     { "id": "feature-map", "title": "Feature Map", "source": "source/feature-map.md", "output": "pages/feature-map.html", "type": "markdown" },
     { "id": "development-plan", "title": "Development Plan", "source": "Unity-DoDA_Development_Plan.md", "output": "pages/development-plan.html", "type": "markdown" },
     { "id": "tickets", "title": "Ticket Hub", "source": "", "output": "pages/tickets.html", "type": "tickets" },
@@ -262,7 +267,7 @@
     { "id": "spellcasting-architecture", "title": "Spellcasting Architecture", "source": "source/gdd/SpellcastingArchitecture.md", "output": "pages/SpellcastingArchitecture.html", "type": "markdown", "parent": "mysticism" }
   ],
   "categories": [
-    { "name": "Design", "pages": [ "feature-map", "contents", "code-documentation-standard" ] },
+    { "name": "Design", "pages": [ "feature-map", "contents", "code-documentation-standard", "script-reference" ] },
     { "name": "GDD", "pages": [ "gdd-overview" ] },
     { "name": "Planning", "pages": [ "development-plan", "tickets", "native-applications" ] },
     { "name": "Records", "pages": [ "scaffold-acceptance", "documentation-policy", "workbench-data-review" ] }
