@@ -16,6 +16,7 @@
     { "id": "documentation-policy", "title": "Documentation Policy", "source": "source/documentation-policy.md", "output": "pages/documentation-policy.html", "type": "markdown" },
     { "id": "native-applications", "title": "Native Applications", "source": "source/native-applications.md", "output": "pages/native-applications.html", "type": "markdown" },
     { "id": "workbench-data-review", "title": "Workbench Data Review", "source": "source/workbench-data-review.md", "output": "pages/workbench-data-review.html", "type": "markdown" },
+    { "id": "year-end-report-2026", "title": "2026 Year-End Report", "source": "source/year-end-report-2026.md", "output": "pages/year-end-report-2026.html", "type": "markdown" },
     { "id": "unity-docs", "title": "Unity Docs", "source": "source/unity-docs.md", "output": "pages/unity-docs.html", "type": "markdown" },
     { "id": "unity-shell", "title": "Unity Reader Shell", "source": "", "output": "pages/unity-shell.html", "type": "viewer" },
     { "id": "gdd-overview", "title": "GDD Overview", "source": "source/gdd/GddOverview.md", "output": "pages/GddOverview.html", "type": "markdown" },
@@ -271,7 +272,7 @@
     { "name": "Design", "pages": [ "feature-map", "contents", "code-documentation-standard", "script-reference" ] },
     { "name": "GDD", "pages": [ "gdd-overview" ] },
     { "name": "Planning", "pages": [ "development-plan", "tickets", "native-applications" ] },
-    { "name": "Records", "pages": [ "scaffold-acceptance", "documentation-policy", "workbench-data-review" ] }
+    { "name": "Records", "pages": [ "scaffold-acceptance", "documentation-policy", "workbench-data-review", "year-end-report-2026" ] }
   ],
   "external": [
     { "title": "Unity Docs Home", "href": "pages/unity-docs.html" },
