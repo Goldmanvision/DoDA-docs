@@ -57,4 +57,4 @@ Owner decision: V is the weapon special action button and the hand swap key. It 
 - Page scope is not settled (GDD-1079).
 - Whether the Tier 5 shield and special use item decision in GDD-511 belongs on this page is not settled.
 
-Related: [Development plan](../../Unity-DoDA_Development_Plan.md)
+Related: [Development plan](development-plan.html)

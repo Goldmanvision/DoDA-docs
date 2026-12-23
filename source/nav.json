@@ -147,6 +147,7 @@
     { "id": "network-transfers", "title": "Network and Transfers", "source": "source/gdd/NetworkAndTransfers.md", "output": "pages/NetworkAndTransfers.html", "type": "markdown", "parent": "systems-and-rules" },
     { "id": "facilities-capabilities", "title": "Facilities and Capabilities", "source": "source/gdd/FacilitiesAndCapabilities.md", "output": "pages/FacilitiesAndCapabilities.html", "type": "markdown", "parent": "systems-and-rules" },
     { "id": "equipment-devices", "title": "Equipment and Devices", "source": "source/gdd/EquipmentAndDevices.md", "output": "pages/EquipmentAndDevices.html", "type": "markdown", "parent": "systems-and-rules" },
+    { "id": "player-equipment", "title": "Player Equipment", "source": "source/gdd/PlayerEquipment.md", "output": "pages/PlayerEquipment.html", "type": "markdown", "parent": "systems-and-rules" },
     { "id": "weapons-vehicles-collection", "title": "Weapons, Vehicles and Collection Gear", "source": "source/gdd/WeaponsVehiclesAndCollectionGear.md", "output": "pages/WeaponsVehiclesAndCollectionGear.html", "type": "markdown", "parent": "systems-and-rules" },
     { "id": "personnel-conditions", "title": "Personnel Conditions", "source": "source/gdd/PersonnelConditions.md", "output": "pages/PersonnelConditions.html", "type": "markdown", "parent": "systems-and-rules" },
     { "id": "sobriety", "title": "Sobriety", "source": "source/gdd/Sobriety.md", "output": "pages/Sobriety.html", "type": "markdown", "parent": "systems-and-rules" },
