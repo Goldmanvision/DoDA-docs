@@ -76,4 +76,3 @@ On December 23 the owner confirmed that no more work should be done on these thr
 - No record explains why 17 fields were expected when GDD-1068 found 18.
 - Commit `f2b26cd` has no register record yet.
 - GDD-1079 says the Player Equipment stub has no navigation entry beyond what the build generates. An entry was added later in docs commit `9aebb3e`.
-- `workbench-rag-notes.md` is not listed in `source/nav.json`.
